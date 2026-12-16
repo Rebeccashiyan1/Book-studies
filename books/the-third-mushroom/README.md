@@ -16,25 +16,17 @@ Ellie’s grandfather Melvin is a world-famous scientist who once turned himself
 
 ## Web Study Page
 
-Open [index.html](./index.html) for the English-first study page:
+Open [index.html](./index.html) for the study page.
 
-- Cover + story summary + 6-day reading plan
-- Character map (Mermaid)
-- 6 days: guide page + English excerpt + vocab notes + after-reading chat
-- Quick quiz (10 questions) + guided retelling + answer key
+- Cover, story summary, 6-day reading plan, and character map (Mermaid)
+- Sections 01–09: Chinese explanations with English excerpt blocks kept in English
+- Quick quiz (10 questions), guided retelling, and answer key in English
+- Built with HTML + Markdown + Mermaid, in the same style as the *What If* study page
 
 ## Files
 
 - `The-Third-Mushroom.md`: Full MinerU Markdown text
-- `index.html`: English-first study web page (HTML + Markdown + Mermaid)
+- `index.html`: Study web page (HTML + Markdown + Mermaid)
 - `README.md`: This book note
 
 Back to: [Repository index](../../README.md)
-
-## 仓库内容
-
-- `The-Third-Mushroom.md`：MinerU 生成的 Markdown 全文
-- `index.html`：拆书阅读网页（HTML + Markdown + Mermaid）
-- `README.md`：本书说明
-
-返回：[仓库总目录](../../README.md)
