@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>拆书阅读 · The Third Mushroom</title>
+  <style>
+    :root{--bg:#f6f8fc;--card:#fff;--ink:#1f2937;--muted:#64748b;--brand:#2563eb;--soft:#eff6ff;--line:#e5e7eb;--warm:#fff7ed;--accent:#b45309}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;line-height:1.75}
+    a{color:var(--brand)}
+    .hero{background:linear-gradient(135deg,#1e3a5f 0%,#4f8a6a 100%);color:#fff;padding:44px 20px}
+    .wrap{max-width:1120px;margin:0 auto}
+    .eyebrow{margin:0 0 8px;font-size:13px;letter-spacing:.1em;opacity:.85}
+    h1{margin:0 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.15}
+    .sub{margin:0;font-size:18px;opacity:.92}
+    .meta{margin-top:10px;font-size:14px;opacity:.85}
+    .actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-size:14px;background:rgba(255,255,255,.08)}
+    .btn.primary{background:#fff;color:#24543e;border-color:#fff;font-weight:700}
+    .layout{max-width:1120px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
+    .side{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-height:calc(100vh - 32px);overflow:auto}
+    .side h3{margin:0 0 10px;font-size:16px}
+    .side a{display:block;padding:7px 9px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
+    .side a:hover{background:var(--soft);color:var(--brand)}
+    .panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+    .panel h2,.card h2{margin-top:0}
+    .kicker{color:var(--muted);font-size:12px;margin-bottom:4px}
+    .tag{display:inline-block;background:var(--soft);color:var(--brand);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px}
+    .tag.warm{background:var(--warm);color:var(--accent)}
+    .cover-grid{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+    .cover-grid img{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+    .muted{color:var(--muted)}
+    .mermaid{background:#f8fafc;border-radius:12px;padding:12px;overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+    th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+    th{background:#f8fafc}
+    .day-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .pill{background:#ecfdf5;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    details{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
+    details>summary{cursor:pointer;padding:10px 12px;background:#f8fafc;font-weight:700;color:#334155;list-style:none}
+    details>summary::-webkit-details-marker{display:none}
+    details>summary::before{content:"▸ ";color:var(--brand)}
+    details[open]>summary::before{content:"▾ "}
+    .box{padding:14px}
+    .excerpt{background:#fbfdff;border:1px solid #dbeafe;border-radius:12px;padding:14px;margin:10px 0}
+    .excerpt .en{font-size:15px;line-height:1.85}
+    .excerpt .en p{margin:0 0 10px}
+    .excerpt .note{font-size:13px;color:var(--muted);margin-top:8px}
+    .vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+    .v{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+    .v b{color:#0f172a}
+    .v span{color:var(--brand);font-weight:700;margin-left:6px}
+    .v small{display:block;color:var(--muted);margin-top:2px}
+    .q-list{margin:0;padding-left:20px}
+    .q-list li{margin:8px 0}
+    .answer{background:#f8fafc;border-radius:10px;padding:10px 12px;margin-top:8px}
+    .check{margin:8px 0;padding:10px 12px;background:#f8fafc;border-radius:10px}
+    .check label{display:block;padding:3px 0;cursor:pointer}
+    .result{margin-top:10px;font-weight:700;color:#166534}
+    .prompt{background:var(--warm);border-left:4px solid #f59e0b;padding:10px 12px;border-radius:0 10px 10px 0}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.cover-grid{grid-template-columns:1fr}.cover-grid img{max-width:260px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">拆书网页 · HTML + Markdown + Mermaid</p>
+      <h1>The Third Mushroom</h1>
+      <p class="sub">一份给小读者的 6 天阅读计划：读故事，也读“科学家的思考方式”。</p>
+      <div class="meta">Jennifer L. Holm 著 · Children's Novel · 英文原文节选 + 中文导读</div>
+      <div class="actions">
+        <a class="btn primary" href="#plan">开始阅读计划</a>
+        <a class="btn" href="#day1">进入 Day 1</a>
+        <a class="btn" href="./The-Third-Mushroom.md">查看原始 Markdown</a>
+        <a class="btn" href="../../index.html">返回书架</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <h3>阅读导航</h3>
+      <a href="#cover">封面</a>
+      <a href="#plan">故事梗概 + 阅读计划</a>
+      <a href="#characters">人物表</a>
+      <a href="#day1">Day 1 蘑菇战争</a>
+      <a href="#day2">Day 2 命名与发现</a>
+      <a href="#day3">Day 3 意外的霉菌</a>
+      <a href="#day4">Day 4 普通的一天</a>
+      <a href="#day5">Day 5 没得奖也没关系</a>
+      <a href="#day6">Day 6 有趣的结果</a>
+      <a href="#quiz">读后小测（10题）</a>
+      <a href="#retell">半提示复述</a>
+      <a href="#answers">参考答案</a>
+    </aside>
+
+    <main>
+      <section id="cover" class="panel">
+        <div class="kicker">封面</div>
+        <div class="cover-grid">
+          <img src="https://cdn-mineru.openxlab.org.cn/result/2026-12-16/5beef094-8c81-4dbb-a323-871228d39cfe/2e7a0e4798d3fcc4e5ce1ad319708bc5fc4d34f6bce844b1fecb8e39660d6846.jpg" alt="The Third Mushroom cover image" />
+          <div>
+            <h2 style="margin-bottom:8px;">The Third Mushroom</h2>
+            <p><span class="tag">英文小说</span><span class="tag warm">科学探索</span><span class="tag">成长</span></p>
+            <p><b>作者：</b>Jennifer L. Holm</p>
+            <p><b>这本书适合谁：</b>喜欢科学小实验、校园故事、祖孙互动的读者。</p>
+            <p><b>一句话预告：</b>Ellie 的外公 Melvin 是科学家，但他把自己变成了 14 岁。一次“神秘标本”实验，让他们发现：失败和意外，可能正是科学的一部分。</p>
+            <p class="muted">说明：本页用于学习展示。英文原文只选短小节选，并配中文导读、词注和问题。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="plan" class="panel">
+        <h2>故事梗概 + 阅读计划</h2>
+        <p><b>故事梗概：</b>七年级的 Ellie 再次迎来外公 Melvin。Melvin 曾用稀有水母做实验，让自己从老人变成少年。回家后，他带来一个奇怪的 axolotl（蝾螈）标本。Ellie 提出用它做科学展实验：把标本喂给果蝇，观察会不会发生变化。实验看起来毫无进展，爷孙俩却在等待中学会耐心，也理解了青霉素“意外发现”的意义。最后，他们发现了一个真正惊人的“interesting result”。</p>
+
+        <pre class="mermaid">
+flowchart LR
+  A[Day 1\n回家与怪标本] --> B[Day 2\n查资料与起名字]
+  B --> C[Day 3\n做实验与等结果]
+  C --> D[Day 4\n生活中的科学]
+  D --> E[Day 5\n科学展与失望]
+  E --> F[Day 6\n意外真相]
+  F --> G[读后小测/复述]
+        </pre>
+
+        <table>
+          <thead><tr><th>天数</th><th>阅读重点</th><th>你要带着的问题</th></tr></thead>
+          <tbody>
+            <tr><td>Day 1</td><td>认识 Ellie 和 Melvin，进入故事</td><td>Melvin 为什么“奇怪”又有趣？</td></tr>
+            <tr><td>Day 2</td><td>学会给生物命名，提出假设</td><td>科学家为什么要先查资料？</td></tr>
+            <tr><td>Day 3</td><td>实验没有发生，学会耐心</td><td>“没结果”也是结果吗？</td></tr>
+            <tr><td>Day 4</td><td>科学也在日常生活里</td><td>Melvin 和同龄人哪里不一样？</td></tr>
+            <tr><td>Day 5</td><td>科学展没有获奖</td><td>没有奖品，就失败了吗？</td></tr>
+            <tr><td>Day 6</td><td>真相揭晓：interesting result</td><td>这个结果说明了什么？</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="characters" class="panel">
+        <h2>人物表</h2>
+        <pre class="mermaid">
+flowchart TD
+  Ellie[Ellie\n七年级 narrator] --> Melvin[Melvin\n外公/科学家\n外表像14岁]
+  Ellie --> Mom[Mom\n戏剧老师]
+  Ellie --> Raj[Raj\n最好的朋友\n知道秘密]
+  Ellie --> Brianna[Brianna\n以前的好朋友]
+  Melvin --> Ben[Ben\nMom的男友/安全意识强]
+  Ellie --> Ham[Mr. Ham\n科学老师]
+  Melvin --> Specimen[Axolotl specimen\n神秘标本]
+        </pre>
+        <table>
+          <thead><tr><th>人物</th><th>身份</th><th>特点</th><th>读的时候注意</th></tr></thead>
+          <tbody>
+            <tr><td>Ellie</td><td>主角，叙述者</td><td>好奇、会观察、愿意尝试</td><td>她怎样像科学家一样提问？</td></tr>
+            <tr><td>Melvin</td><td>Ellie 的外公</td><td>聪明、固执、爱科学、嘴硬心软</td><td>他为什么总说“数据”“假设”？</td></tr>
+            <tr><td>Mom</td><td>Ellie 的妈妈</td><td>戏剧老师，重视情感</td><td>她和 Melvin 的看法为什么不同？</td></tr>
+            <tr><td>Raj</td><td>Ellie 的朋友</td><td>可靠，知道 Melvin 的秘密</td><td>他怎样支持 Ellie？</td></tr>
+            <tr><td>Brianna</td><td>Ellie 的旧友</td><td>细心、友好</td><td>她和 Ellie 的关系怎么变化？</td></tr>
+            <tr><td>Mr. Ham</td><td>科学老师</td><td>鼓励学生参加 science fair</td><td>他怎样推动实验发生？</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- DAY 1 -->
+      <section id="day1" class="card">
+        <div class="day-head">
+          <div>
+            <div class="kicker">6天阅读 · Day 1</div>
+            <h2>蘑菇战争：故事从一个“讨厌的蘑菇”开始</h2>
+          </div>
+          <span class="pill">导读 + 原文节选 + 词注 + 聊天</span>
+        </div>
+
+        <details open>
+          <summary>导读页</summary>
+          <div class="box">
+            <p><b>今日目标：</b>认识 narrator（叙述者）Ellie，感受她幽默的语气。</p>
+            <p><b>阅读前想一想：</b>你有没有特别不喜欢吃的食物？家人有没有让你“再试一次”？</p>
+            <p><b>关注点：</b>第一人称 “I”；小细节如何让人物真实。</p>
+          </div>
+        </details>
+
+        <details open>
+          <summary>英文原文节选 + 词注</summary>
+          <div class="box">
+            <div class="excerpt">
+              <div class="en">
+                <p><i>Excerpt from “Mushroom War”</i></p>
+                <p>Maybe it’s because I’m an only child, but my parents have always been a little obsessed with my eating. ... I’m a pretty good eater.</p>
+                <p>My parents agree that I’ve never been really picky except when it comes to one thing.</p>
+                <p>Mushrooms.</p>
+                <p>The first time I tried a mushroom ... there were weird brown chunks. It tasted awful. Like dirt.</p>
+                <p>Then and there I resolved never to eat another mushroom.</p>
+                <p>That’s when the Mushroom War started.</p>
+              </div>
+              <div class="note">节选为简短学习片段，非完整章节；省略号表示有删减。</div>
+            </div>
+            <div class="vocab">
+              <div class="v"><b>only child</b><span>独生子女</span><small>Ellie 没有兄弟姐妹。</small></div>
+              <div class="v"><b>obsessed with</b><span>过于执着</span><small>一直盯着某件事。</small></div>
+              <div class="v"><b>picky</b><span>挑食的</span><small>只吃少数食物。</small></div>
+              <div class="v"><b>texture</b><span>口感/质地</span><small>食物在嘴里的感觉。</small></div>
+              <div class="v"><b>resolved</b><span>下定决心</span><small>决定不再做某事。</small></div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>读后聊页</summary>
+          <div class="box">
+            <ol class="q-list">
+              <li>Ellie 为什么讨厌蘑菇？是味道、口感，还是别的原因？</li>
+              <li>“Mushroom War”这个说法好玩吗？它让你觉得父母和 Ellie 的关系怎样？</li>
+              <li>你猜：这本书里“蘑菇”后来还会出现吗？</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- DAY 2 -->
+      <section id="day2" class="card">
+        <div class="day-head">
+          <div>
+            <div class="kicker">6天阅读 · Day 2</div>
+            <h2>命名与发现：科学家先把东西叫清楚</h2>
+          </div>
+          <span class="pill">导读 + 原文节选 + 词注 + 聊天</span>
+        </div>
+
+        <details open>
+          <summary>导读页</summary>
+          <div class="box">
+            <p><b>今日目标：</b>理解 Melvin 为什么坚持查书、查名字。</p>
+            <p><b>阅读前想一想：</b>为什么同一种动物会有“俗名”和“学名”？</p>
+            <p><b>关注点：</b>genus / species；“先调查，再下结论”。</p>
+          </div>
+        </details>
+
+        <details open>
+          <summary>英文原文节选 + 词注</summary>
+          <div class="box">
+            <div class="excerpt">
+              <div class="en">
+                <p><i>Excerpt from “Genus and Species”</i></p>
+                <p>“The internet is full of false information,” he insists. “Nothing is vetted. I trust books.”</p>
+                <p>“Genus and species are what scientists use to name living things. Genus is the category, and species is the classification. Naming is important. Without proper names, there’s no order in the universe.”</p>
+                <p>“In any event, I believe our specimen is, in fact, an axolotl.”</p>
+                <p>“But what about the extra legs?”</p>
+                <p>He shakes his head. “They could be either a genetic variation or an environmental variation.”</p>
+              </div>
+              <div class="note">节选为简短学习片段。</div>
+            </div>
+            <div class="vocab">
+              <div class="v"><b>vetted</b><span>核查过的</span><small>经过检查，确认可靠。</small></div>
+              <div class="v"><b>genus</b><span>属</span><small>生物分类中较大的类别。</small></div>
+              <div class="v"><b>species</b><span>种</span><small>更具体的分类。</small></div>
+              <div class="v"><b>specimen</b><span>标本</span><small>用来观察研究的样本。</small></div>
+              <div class="v"><b>variation</b><span>差异/变异</span><small>和普通情况不一样。</small></div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>读后聊页</summary>
+          <div class="box">
+            <ol class="q-list">
+              <li>Melvin 为什么不只相信网上的信息？你同意吗？</li>
+              <li>如果没有统一名字，科学研究会遇到什么麻烦？</li>
+              <li>“extra legs”可能来自哪里？猜一猜两种可能。</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- DAY 3 -->
+      <section id="day3" class="card">
+        <div class="day-head">
+          <div>
+            <div class="kicker">6天阅读 · Day 3</div>
+            <h2>意外的霉菌：没有发生，也是一种数据</h2>
+          </div>
+          <span class="pill">导读 + 原文节选 + 词注 + 聊天</span>
+        </div>
+
+        <details open>
+          <summary>导读页</summary>
+          <div class="box">
+            <p><b>今日目标：</b>理解“假设、数据、结论”和“意外发现”。</p>
+            <p><b>阅读前想一想：</b>如果实验没有出现你想要的结果，是不是白做了？</p>
+            <p><b>关注点：</b>penicillin（青霉素）是怎么被意外发现的。</p>
+          </div>
+        </details>
+
+        <details open>
+          <summary>英文原文节选 + 词注</summary>
+          <div class="box">
+            <div class="excerpt">
+              <div class="en">
+                <p><i>Excerpt from “Accidental Mold”</i></p>
+                <p>“This is so boring.”</p>
+                <p>“Hollywood always gets science wrong,” he scoffs. “They want explosions and puffs of smoke!”</p>
+                <p>“The point of having a hypothesis is not to be right. It’s about the data. Sometimes the data takes you in a direction you never imagined, and you have an interesting result. Like with penicillin.”</p>
+                <p>“Alexander Fleming was growing bacteria in petri dishes and didn’t bother to clean them before he went on vacation. When he returned to his lab, the bacteria had been replaced by mold. The accidental mold—penicillin—had killed the bacteria.”</p>
+                <p>“Good scientists learn from their data.”</p>
+              </div>
+              <div class="note">节选为简短学习片段。</div>
+            </div>
+            <div class="vocab">
+              <div class="v"><b>hypothesis</b><span>假设</span><small>实验前的猜想。</small></div>
+              <div class="v"><b>data</b><span>数据/证据</span><small>观察到的信息。</small></div>
+              <div class="v"><b>bacteria</b><span>细菌</span><small>很小的微生物。</small></div>
+              <div class="v"><b>mold</b><span>霉菌</span><small>潮湿地方可能长出来的真菌。</small></div>
+              <div class="v"><b>accidental</b><span>意外的</span><small>不是故意计划出来的。</small></div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>读后聊页</summary>
+          <div class="box">
+            <ol class="q-list">
+              <li>Ellie 希望实验像电影一样“爆炸”，Melvin 为什么不同意？</li>
+              <li>青霉素的发现为什么叫“accidental”？</li>
+              <li>当你做题做错时，能不能也从“数据”里学到东西？</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- DAY 4 -->
+      <section id="day4" class="card">
+        <div class="day-head">
+          <div>
+            <div class="kicker">6天阅读 · Day 4</div>
+            <h2>汉堡和奶昔：科学家也有普通生活</h2>
+          </div>
+          <span class="pill">导读 + 原文节选 + 词注 + 聊天</span>
+        </div>
+
+        <details open>
+          <summary>导读页</summary>
+          <div class="box">
+            <p><b>今日目标：</b>看到 Melvin 不只是“实验机器”，他也有怀旧、快乐和朋友。</p>
+            <p><b>阅读前想一想：</b>一个很聪明的人，也会有普通的快乐吗？</p>
+            <p><b>关注点：</b>对话怎样表现人物性格。</p>
+          </div>
+        </details>
+
+        <details open>
+          <summary>英文原文节选 + 词注</summary>
+          <div class="box">
+            <div class="excerpt">
+              <div class="en">
+                <p><i>Excerpt from “Burgers and Malteds”</i></p>
+                <p>“What’s a malted?” I ask.</p>
+                <p>My grandfather perks up. “They have malteds? I haven’t had one in years! They’re delicious.”</p>
+                <p>...</p>
+                <p>My grandfather takes a sip of the malted, and a look of utter happiness crosses his face.</p>
+                <p>“What’s this picture about, anyway?” my grandfather asks.</p>
+                <p>“It’s an end-of-the-world apocalyptic thing. Everyone turns into zombies,” Raj says.</p>
+                <p>“Humph,” my grandfather says. “Sounds like middle school.”</p>
+              </div>
+              <div class="note">节选为简短学习片段。</div>
+            </div>
+            <div class="vocab">
+              <div class="v"><b>perks up</b><span>突然精神起来</span><small>原本普通，听到喜欢的事就来劲。</small></div>
+              <div class="v"><b>utter happiness</b><span>完全的快乐</span><small>非常开心。</small></div>
+              <div class="v"><b>apocalyptic</b><span>末日的</span><small>世界快毁灭那种故事。</small></div>
+              <div class="v"><b>zombies</b><span>丧尸</span><small>恐怖电影里的怪物。</small></div>
+              <div class="v"><b>Humph</b><span>哼</span><small>表示不以为然或吐槽。</small></div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>读后聊页</summary>
+          <div class="box">
+            <ol class="q-list">
+              <li>一杯 malted 为什么能让 Melvin 这么开心？</li>
+              <li>“Sounds like middle school.” 这句吐槽说明他怎么看学校？</li>
+              <li>这段让你更喜欢 Melvin 了吗？为什么？</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- DAY 5 -->
+      <section id="day5" class="card">
+        <div class="day-head">
+          <div>
+            <div class="kicker">6天阅读 · Day 5</div>
+            <h2>奖品与耐心：真正的科学不急着得奖</h2>
+          </div>
+          <span class="pill">导读 + 原文节选 + 词注 + 聊天</span>
+        </div>
+
+        <details open>
+          <summary>导读页</summary>
+          <div class="box">
+            <p><b>今日目标：</b>理解科学展没得奖时，Ellie 和 Melvin 的不同感受。</p>
+            <p><b>阅读前想一想：</b>如果你努力了却没得奖，你会怎么想？</p>
+            <p><b>关注点：</b>过程价值 vs 奖品价值。</p>
+          </div>
+        </details>
+
+        <details open>
+          <summary>英文原文节选 + 词注</summary>
+          <div class="box">
+            <div class="excerpt">
+              <div class="en">
+                <p><i>Excerpt from “Prizes”</i></p>
+                <p>In the end, we don’t get a prize. We don’t even get an honorable mention. Some kid who made a battery using a potato wins. ...</p>
+                <p>“It’s not fair,” I say. “We grew an appendix.”</p>
+                <p>“Real scientists are never recognized in their time. Did you know that nobody paid much attention to Alexander Fleming when he first discovered penicillin?”</p>
+                <p>“Really?”</p>
+                <p>“It’s true,” he says. “And he wasn’t honored with a Nobel until seventeen years later.”</p>
+              </div>
+              <div class="note">节选为简短学习片段。</div>
+            </div>
+            <div class="vocab">
+              <div class="v"><b>honorable mention</b><span>荣誉提名</span><small>没得大奖，但被表扬。</small></div>
+              <div class="v"><b>recognized</b><span>被认可</span><small>别人看见你的价值。</small></div>
+              <div class="v"><b>Nobel</b><span>诺贝尔奖</span><small>非常有名的科学奖项。</small></div>
+              <div class="v"><b>appendix</b><span>阑尾</span><small>身体里的一个器官。</small></div>
+              <div class="v"><b>fair</b><span>公平的</span><small>让人觉得合理。</small></div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>读后聊页</summary>
+          <div class="box">
+            <ol class="q-list">
+              <li>Ellie 为什么觉得“不公平”？</li>
+              <li>Melvin 举 Fleming 的例子，是想安慰 Ellie 什么？</li>
+              <li>你觉得“得奖”重要，还是“真正发现了东西”重要？</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- DAY 6 -->
+      <section id="day6" class="card">
+        <div class="day-head">
+          <div>
+            <div class="kicker">6天阅读 · Day 6</div>
+            <h2>有趣的结果：失败后面藏着真相</h2>
+          </div>
+          <span class="pill">导读 + 原文节选 + 词注 + 聊天</span>
+        </div>
+
+        <details open>
+          <summary>导读页</summary>
+          <div class="box">
+            <p><b>今日目标：</b>看懂故事的关键转折：实验结果到底意味着什么。</p>
+            <p><b>阅读前想一想：</b>如果一个药让果蝇“长得更快”，会有什么风险？</p>
+            <p><b>关注点：</b>证据如何推出结论。</p>
+          </div>
+        </details>
+
+        <details open>
+          <summary>英文原文节选 + 词注</summary>
+          <div class="box">
+            <div class="excerpt">
+              <div class="en">
+                <p><i>Excerpt from “25 / Interesting Result”</i></p>
+                <p>“I guess you could say this is an interesting result.”</p>
+                <p>“The fruit flies didn’t die from mold,” he says. “Our axolotl made everything grow faster.”</p>
+                <p>“The fruit flies died of old age,” I say slowly.</p>
+                <p>“Correct.”</p>
+                <p>“Because fruit flies don’t live very long to begin with. Losing a week for them is like losing twenty years for us.”</p>
+                <p>Science is weird. It can make you young. It can make you old. It can make you bald.</p>
+              </div>
+              <div class="note">节选为简短学习片段。</div>
+            </div>
+            <div class="vocab">
+              <div class="v"><b>result</b><span>结果</span><small>实验最后得出的情况。</small></div>
+              <div class="v"><b>grow faster</b><span>长得更快</span><small>生长速度变快。</small></div>
+              <div class="v"><b>old age</b><span>衰老</span><small>因为变老而死亡。</small></div>
+              <div class="v"><b>calculation</b><span>计算</span><small>用数字推算。</small></div>
+              <div class="v"><b>genetics</b><span>遗传</span><small>来自基因的影响。</small></div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>读后聊页</summary>
+          <div class="box">
+            <ol class="q-list">
+              <li>Melvin 为什么会“变老”？用一句话解释原因。</li>
+              <li>这个结果危险吗？为什么？</li>
+              <li>书名里的“Third Mushroom”/实验精神，和“意外结果”有什么关系？</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <section id="quiz" class="panel">
+        <h2>读后小测（10题）</h2>
+        <p class="muted">先自己做，再看参考答案。每题 1 分。</p>
+        <ol class="q-list">
+          <li>Ellie 最不喜欢吃什么？<br />A. Sushi　B. Mushrooms　C. Pizza　D. Rice</li>
+          <li>Melvin 真正的身份是？<br />A. Ellie 的 cousin　B. Ellie 的老师　C. Ellie 的 grandfather　D. 警察</li>
+          <li>他们研究的神秘标本是？<br />A. jellyfish　B. axolotl　C. frog　D. mouse</li>
+          <li>Melvin 为什么更信任书？<br />A. 书更便宜　B. 书上网快　C. 网上信息不一定被核查　D. 图书馆有空调</li>
+          <li>Ellie 和 Melvin 用标本做了什么实验？<br />A. 喂果蝇　B. 种蘑菇　C. 做披萨　D. 养猫</li>
+          <li>青霉素的发现被称为？<br />A. accidental mold　B. magic stone　C. lucky pizza　D. secret code</li>
+          <li>科学展上他们拿到了一等奖吗？<br />A. 拿到了　B. 没拿到　C. 没参加　D. 被取消资格</li>
+          <li>Melvin 用 Alexander Fleming 的故事想告诉 Ellie 什么？<br />A. 要放弃科学　B. 科学不需要时间　C. 真正的发现可能很久才被认可　D. 土豆电池最好</li>
+          <li>果蝇最后为什么死了？<br />A. mold　B. old age　C. cold　D. noise</li>
+          <li>这本书想告诉我们的一个道理是？<br />A. 失败没用　B. 科学只靠运气　C. 观察、耐心和从数据学习很重要　D. 不要问问题</li>
+        </ol>
+        <button class="btn" style="color:#24543e;border-color:#93c5fd;background:#eff6ff" type="button" onclick="checkQuiz()">查看我的选择提示</button>
+        <div id="quizResult" class="result" aria-live="polite"></div>
+      </section>
+
+      <section id="retell" class="panel">
+        <h2>半提示复述</h2>
+        <p>用下面的提示词，口头或写 6-8 句话，把故事讲出来。不会的地方可以回看对应 Day。</p>
+        <div class="prompt">
+          <p><b>开头：</b>Ellie 的外公 Melvin 回来了，他看起来像 ________，但其实 ________。</p>
+          <p><b>问题：</b>他们拿到一个神秘的 ________，想知道它为什么 ________。</p>
+          <p><b>实验：</b>他们把它喂给 ________，但是一开始 ________。</p>
+          <p><b>转折：</b>Melvin 偷偷 ________，后来发现果蝇是因为 ________ 死的。</p>
+          <p><b>结尾：</b>这个“interesting result”让 Ellie 明白：科学需要 ________、________ 和 ________。</p>
+        </div>
+        <details>
+          <summary>小提示（需要时再打开）</summary>
+          <div class="box">
+            <p>可用词：teenager / scientist / axolotl / extra legs / fruit flies / nothing happened / took the specimen / old age / patience / data / curiosity</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="answers" class="panel">
+        <h2>参考答案</h2>
+        <details>
+          <summary>读后小测答案</summary>
+          <div class="box">
+            <table>
+              <thead><tr><th>题号</th><th>答案</th><th>一句话解释</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>B</td><td>Ellie 讨厌 mushrooms。</td></tr>
+                <tr><td>2</td><td>C</td><td>Melvin 是她外公，只是外表变年轻。</td></tr>
+                <tr><td>3</td><td>B</td><td>他们研究的是 axolotl specimen。</td></tr>
+                <tr><td>4</td><td>C</td><td>Melvin 认为网上信息不一定 vetted。</td></tr>
+                <tr><td>5</td><td>A</td><td>实验是把 axolotl 当果蝇食物。</td></tr>
+                <tr><td>6</td><td>A</td><td>Fleming 意外发现了 penicillin mold。</td></tr>
+                <tr><td>7</td><td>B</td><td>他们没得奖，土豆电池赢了。</td></tr>
+                <tr><td>8</td><td>C</td><td>科学发现可能很久以后才被认可。</td></tr>
+                <tr><td>9</td><td>B</td><td>果蝇是 old age，不是 mold。</td></tr>
+                <tr><td>10</td><td>C</td><td>故事强调观察、耐心和从数据学习。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>半提示复述参考（示例）</summary>
+          <div class="box">
+            <p>Ellie 的外公 Melvin 回来了，他看起来像 teenager，但其实是 a scientist grandfather。 他们拿到一个神秘的 axolotl specimen，想知道它为什么有 extra legs。 他们把它喂给 fruit flies，但是一开始 nothing happened。 后来 Melvin 偷偷 took the specimen，最后发现果蝇是因为 old age 死的。 这个 interesting result 让 Ellie 明白：科学需要 patience、data 和 curiosity。</p>
+          </div>
+        </details>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    function checkQuiz(){
+      var msg = '小测答案在下方“参考答案”里。建议先自己写一遍，再对照：1B 2C 3B 4C 5A 6A 7B 8C 9B 10C。';
+      document.getElementById('quizResult').textContent = msg;
+    }
+  </script>
+</body>
+</html>

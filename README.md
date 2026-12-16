@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | [WHAT IF YOU HAD Animal Hair!?](books/what-if-you-had-animal-hair/README.md) | Sandra Markle | 少儿科普 | [Markdown](books/what-if-you-had-animal-hair/What-If-You-Had-Animal-Hair.md) · [网页展示](books/what-if-you-had-animal-hair/index.html) |
 | [稻草人](books/daocaoren/README.md) | 叶圣陶 | 中国童话 | [Markdown](books/daocaoren/稻草人.md) · [网页展示](books/daocaoren/index.html) |
-| [The Third Mushroom](books/the-third-mushroom/README.md) | Jennifer L. Holm | 儿童小说 | [Markdown](books/the-third-mushroom/The-Third-Mushroom.md) |
+| [The Third Mushroom](books/the-third-mushroom/README.md) | Jennifer L. Holm | 儿童小说 | [Markdown](books/the-third-mushroom/The-Third-Mushroom.md) · [网页展示](books/the-third-mushroom/index.html) |
 
 ## 目录结构
 
@@ -27,7 +27,8 @@ books/
 │   └── animation.html
 └── the-third-mushroom/
     ├── README.md
-    └── The-Third-Mushroom.md
+    ├── The-Third-Mushroom.md
+    └── index.html
 ```
 
 ## 网页展示

@@ -16,9 +16,19 @@ Ellie 的外公 Melvin 是世界知名科学家，但他通过实验把自己变
 
 这份 Markdown 保留了 MinerU 解析出的正文与图片链接，适合继续做拆书阅读、章节整理或网页展示。
 
+## 网页展示
+
+打开 [index.html](./index.html) 可以查看这本书的拆书阅读页：
+
+- 封面 + 故事梗概 + 6 天阅读计划
+- 人物表（Mermaid 关系图）
+- 6 天拆读：导读页 + 英文原文节选 + 词注 + 读后聊页
+- 读后小测（10 题）+ 半提示复述 + 参考答案
+
 ## 仓库内容
 
 - `The-Third-Mushroom.md`：MinerU 生成的 Markdown 全文
+- `index.html`：拆书阅读网页（HTML + Markdown + Mermaid）
 - `README.md`：本书说明
 
 返回：[仓库总目录](../../README.md)
