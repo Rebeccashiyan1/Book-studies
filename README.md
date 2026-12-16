@@ -30,13 +30,13 @@ books/
 GitHub Pages 首页：
 
 ```text
-https://rebeccashiyan1.github.io/What-If-/
+https://rebeccashiyan1.github.io/Book-studies/
 ```
 
 每本书的网页展示放在自己的文件夹里，例如：
 
 ```text
-https://rebeccashiyan1.github.io/What-If-/books/daocaoren/
+https://rebeccashiyan1.github.io/Book-studies/books/daocaoren/
 ```
 
 ## 以后新增一本书
