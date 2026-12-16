@@ -1,35 +1,61 @@
-# WHAT IF YOU HAD Animal Hair!?
+# 拆书仓库总目录
 
-一本关于动物毛发与自然适应的少儿科普绘本。
+这个仓库按 **“一本书一个文件夹”** 的方式收录拆书 Markdown、网页展示和读书说明。根目录的 `index.html` 是书架首页；本文件是总目录。
 
-## 基本信息
+## 书目
 
-- **书名**：WHAT IF YOU HAD Animal Hair!?
-- **作者**：Sandra Markle
-- **插图**：Howard McWilliam
-- **出版社**：Scholastic Inc.
-- **出版年份**：2014
-- **ISBN**：978-0-545-63085-6
+| 书名 | 作者 | 类型 | 入口 |
+| --- | --- | --- | --- |
+| [WHAT IF YOU HAD Animal Hair!?](books/what-if-you-had-animal-hair/README.md) | Sandra Markle | 少儿科普 | [Markdown](books/what-if-you-had-animal-hair/What-If-You-Had-Animal-Hair.md) · [网页展示](books/what-if-you-had-animal-hair/index.html) |
+| [稻草人](books/daocaoren/README.md) | 叶圣陶 | 中国童话 | [Markdown](books/daocaoren/稻草人.md) · [网页展示](books/daocaoren/index.html) |
 
-## 简介
+## 目录结构
 
-《WHAT IF YOU HAD Animal Hair!?》从一个充满想象的问题开始：如果某天早晨醒来，你头上的头发变成了某种野生动物的毛发，会发生什么？
-
-全书用轻松幽默的方式，带孩子认识不同动物毛发的特殊功能：北极熊的毛发如何在寒冷环境中保暖，驯鹿的中空毛发如何帮助它在水中漂浮，麝牛的长毛如何抵御严寒和虫子，斑马条纹如何迷惑捕食者，树懒毛发上的藻类如何帮助伪装，北极狐如何随季节换毛等。
-
-每节都配有生动插图和简短的 “fact” 小知识，让小朋友在“如果我有这种头发”的趣味设定中，理解动物如何适应环境，以及毛发在保温、伪装、防护、散热和生存中的作用。
+```text
+README.md                      ← 总目录
+index.html                     ← 书架首页
+books/
+├── what-if-you-had-animal-hair/
+│   ├── README.md
+│   ├── What-If-You-Had-Animal-Hair.md
+│   └── index.html
+└── daocaoren/
+    ├── README.md
+    ├── 稻草人.md
+    └── index.html
+```
 
 ## 网页展示
 
-打开 [index.html](./index.html) 可以查看拆书网页展示：
+GitHub Pages 首页：
 
-- 左侧目录可跳转到每个动物/知识点，并显示原书页码
-- 正文由 Markdown 渲染，图片来自 MinerU 解析结果
-- 顶部 Mermaid 知识图用于快速理解全书主线
-- 每张卡片附带学习包：中文大意、生词表、小知识中文翻译、适合小学生的开放思考题
-- 支持搜索、展开/收起全部、显示/隐藏学习包
+```text
+https://rebeccashiyan1.github.io/What-If-/
+```
 
-## 仓库内容
+每本书的网页展示放在自己的文件夹里，例如：
 
-- `index.html`：拆书网页展示页（HTML + Markdown + Mermaid）
-- `What-If-You-Had-Animal-Hair.md`：由 MinerU 解析结果生成的 Markdown 全文，包含正文、标题与图片链接，便于阅读、检索和后续整理。
+```text
+https://rebeccashiyan1.github.io/What-If-/books/daocaoren/
+```
+
+## 以后新增一本书
+
+1. 在 `books/` 下新建一个文件夹，例如 `books/book-slug/`。
+2. 把 Markdown 全文放进去。
+3. 写一个该书的 `README.md`，说明书名、作者、简介和仓库内容。
+4. 如果需要网页展示，在该文件夹里放一个 `index.html`。
+5. 回到根目录，更新本 `README.md` 的书目表格和 `index.html` 的书架卡片。
+6. 提交并推送：
+
+```powershell
+git add .
+git commit -m "Add new book: Book Title"
+git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push origin main
+```
+
+如果不需要代理，最后一步直接用：
+
+```powershell
+git push origin main
+```

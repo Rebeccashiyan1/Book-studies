@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>拆书展示 · WHAT IF YOU HAD Animal Hair!?</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --brand: #2563eb;
+      --brand-soft: #eff6ff;
+      --line: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: var(--brand); }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: #fff;
+      padding: 54px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: .12em;
+      opacity: .85;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.15;
+    }
+
+    .sub {
+      margin: 0 0 12px;
+      font-size: 18px;
+      opacity: .92;
+    }
+
+    .meta {
+      font-size: 14px;
+      opacity: .82;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.55);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .btn.primary {
+      background: #fff;
+      color: #1d4ed8;
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .side {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .side-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    #toc button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    #toc button:hover,
+    #toc button.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .side-tools {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .side-tools button,
+    .fold {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .side-tools button {
+      flex: 1;
+    }
+
+    .side-tools button:hover,
+    .fold:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .search-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .panel,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+    }
+
+    .panel h2,
+    .card h2 {
+      margin-top: 0;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .mermaid {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      overflow: auto;
+      font-size: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-head h2 {
+      margin: 5px 0 0;
+      font-size: 21px;
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    .page-chip {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .markdown-body p {
+      margin: 10px 0;
+    }
+
+    .markdown-body h3 {
+      color: #1e40af;
+      font-size: 18px;
+      margin: 18px 0 6px;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 14px auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--brand);
+      background: var(--brand-soft);
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    code {
+      background: #f1f5f9;
+      border-radius: 5px;
+      padding: 2px 5px;
+    }
+
+    .card[hidden] { display: none; }
+
+    .study {
+      margin-top: 18px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #f8fbff;
+      overflow: hidden;
+    }
+
+    .study > summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      list-style: none;
+    }
+
+    .study > summary::-webkit-details-marker { display: none; }
+
+    .study > summary::before {
+      content: "▸ ";
+      display: inline-block;
+      transition: transform .15s ease;
+    }
+
+    .study[open] > summary::before { transform: rotate(90deg); }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .study-block {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .study-block.wide { grid-column: 1 / -1; }
+
+    .study-block h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #1e40af;
+    }
+
+    .study-block p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .zh-translation {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .words { display: grid; gap: 6px; }
+
+    .word {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 8px;
+      align-items: baseline;
+      font-size: 14px;
+    }
+
+    .word b { color: #111827; }
+    .word span { color: var(--brand); font-weight: 700; }
+    .word small { grid-column: 1 / -1; color: var(--muted); }
+
+    .questions {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .questions li { margin: 4px 0; }
+
+    #toTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--brand);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; max-height: none; }
+      .hero { padding: 36px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">拆书展示 · HTML + Markdown + Mermaid</p>
+      <h1>WHAT IF YOU HAD Animal Hair!?</h1>
+      <p class="sub">如果某天早上醒来，你头上长出了野生动物的毛发，会发生什么？</p>
+      <div class="meta">Sandra Markle 著 · Howard McWilliam 绘 · Scholastic Inc. · 2014</div>
+      <div class="actions">
+        <a class="btn primary" href="#map">看知识地图</a>
+        <a class="btn" href="./What-If-You-Had-Animal-Hair.md">查看原始 Markdown</a>
+        <a class="btn" href="../../index.html">返回书架</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-title">目录</div>
+      <nav id="toc"></nav>
+      <div class="side-tools">
+        <button id="expandAll" type="button">展开全部</button>
+        <button id="collapseAll" type="button">收起全部</button>
+      </div>
+      <div class="side-tools">
+        <button id="toggleStudy" type="button">隐藏学习包</button>
+      </div>
+      <label class="search-label" for="search">搜索内容</label>
+      <input id="search" type="search" placeholder="例如：polar bear / 保暖" />
+    </aside>
+
+    <main>
+      <section id="map" class="panel">
+        <h2>一图看懂这本书</h2>
+        <p>先记住主线：动物毛发有三个关键词——<strong>结构、功能、环境</strong>。</p>
+        <pre class="mermaid">
+flowchart TD
+    A["如果长出野生动物毛发？"] --> B["10 种动物毛发案例"]
+    B --> C{"毛发在做什么？"}
+    C --> D["保暖 / 浮力"]
+    D --> D1["北极熊、驯鹿、麝牛"]
+    C --> E["防晒 / 沙漠"]
+    E --> E1["剑羚"]
+    C --> F["伪装 / 外观"]
+    F --> F1["狮子、斑马、树懒"]
+    C --> G["换毛 / 季节"]
+    G --> G1["北极狐"]
+    C --> H["盔甲 / 防御"]
+    H --> H1["穿山甲、豪猪"]
+    C --> I["隧道生活"]
+    I --> I1["星鼻鼹"]
+    B --> J["回到人类头发"]
+    J --> K["头发如何生长"]
+    J --> L["如何护理头发"]
+        </pre>
+      </section>
+
+      <section class="panel">
+        <h2>怎么读这一页？</h2>
+        <ol>
+          <li>左侧目录可直接跳到任一动物。</li>
+          <li>正文由 Markdown 渲染，图片来自 MinerU 解析结果。</li>
+          <li>蓝色“小知识”对应原书中的 <code>fact</code> 段落。</li>
+          <li>每张卡片下方都有学习包：中文大意、生词表、中文翻译和思考题。</li>
+          <li>搜索框可以同时搜中文标签、英文原文和生词。</li>
+        </ol>
+      </section>
+
+      <div id="book"></div>
+    </main>
+  </div>
+
+  <button id="toTop" type="button" title="回到顶部" hidden>↑</button>
+
+  <script id="book-markdown" type="text/markdown"># WHAT IF YOU HAD Animal Hair!?
+
+> 由 MinerU 解析结果生成：MinerU_What If You Had Animal Hair (Sandra Markle, Howard McWilliam) (z-library.sk, 1lib.sk, z-lib.sk)__20261216065304.json
+
+<!-- page 0 -->
+
+### WHAT IF YOU HAD Animal Hair!?
+
+by Sandra Markle
+Illustrated by Howard McWilliam
+
+Scholastic Inc.
+
+<!-- page 1 -->
+
+### With love for Piper Rose Jeffrey
+
+No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without written permission of the publisher. For information regarding permission, write to Scholastic Inc., Attention: Permissions Department, 557 Broadway, New York, NY 10012.
+
+Text copyright © 2014 by Sandra Markle
+Illustrations copyright © 2014 by Howard McWilliam
+
+All rights reserved. Published by Scholastic Inc. SCHOLASTIC and associated logos are trademarks and/or registered trademarks of Scholastic Inc.
+
+ISBN 978-0-545-63085-6
+
+12 11 10 9 8 7 6 5 4 3 2 1
+
+14 15 16 17 18 19/0
+
+Printed in the U.S.A.
+First printing, January 2014
+Art direction by Paul W. Banks
+Design by Kay Petronio
+
+40
+
+<!-- page 2 -->
+
+What if one day when you woke up, the hair on your head wasn't yours? What if, overnight, a wild animal's hair grew in, instead?
+
+<!-- page 3 -->
+
+### polar bear
+
+A polar bear has a double coat of hair to
+
+keep it warm. There's a woolly undercoat
+
+close to the bear's skin. Above that is
+
+a top coat made of six-inch-long,
+
+stiff, oil-coated hairs. A polar
+
+bear's hair looks as white as
+
+Arctic snow because the
+
+top-coat hairs are
+
+hollow and clear.
+
+They reflect
+
+the light just
+
+like snow!
+
+### fact
+
+Each May or June, a polar bear sheds its hair and grows a whole new coat in less than a month.
+
+<!-- page 4 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/8f38063cfbaae063acdb18ddcddcce397de1837362442b1ef509b568206ad3d9.jpg)
+
+If you had
+polar bear hair on
+your head, you could
+play outdoors in cold,
+wet weather and
+never need a hat.
+
+<!-- page 5 -->
+
+### reindeer
+
+A reindeer has a double coat, too. It also has a lot of hair—as many as 5,000 outer hairs per square inch of skin. Each long, stiff outer hair has a hollow core. These hairs trap air. In addition to keeping the reindeer warm, its hair helps this heavy animal float in the water.
+
+### fact
+
+A reindeer's hollow hairs keep its body heat from escaping. In fact, if a reindeer lies on the ground, the snow under it doesn't melt.
+
+<!-- page 6 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/62f082404755390e2ba051e41128b5305fc5fbb418558aff6fc603c24899fd35.jpg)
+
+If you had reindeer hair, swimming would always be easy, even in the roughest of
+
+waters.
+
+<!-- page 7 -->
+
+### MUSK OX
+
+A musk ox has the longest hair of any wild animal. Some hairs are as long as two feet! Its shaggy coat hangs down to its hooves. This coat is also double thick and so tough it acts like a suit of armor.
+
+### fact
+
+Each spring, a musk ox sheds its woolly undercoat—as much as seven pounds of hair.
+
+<!-- page 8 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/16356d7cb4bf0c21e6300c13a16b7bfdd2e176e6bfd93b8b3271658b4f72b727.jpg)
+
+If you had
+musk ox hair, you could
+play outside day or night, in
+winter or summer, without
+worrying about frostbite,
+sunburn, or bug
+bites.
+
+<!-- page 9 -->
+
+### oryx
+
+A scimitar-horned oryx has hair that is just right for its African desert home. The oryx's pale-colored coat reflects sunlight and keeps it from overheating. The hairs are also so short that any cool breezes easily reach its skin.
+
+### fact
+
+Oryx calves are born with solid yellow coats. They develop distinctive markings and pale-white-and-red coats as they grow up.
+
+<!-- page 10 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/670cf124e89bee21dff847c65b4df8a8f8cef12ca0c13840a50f6700c5ccba91.jpg)
+
+If you had
+scimitar-horned oryx
+hair, you'd never need a
+comb or a brush. Even if you
+rolled on the ground, your
+hair would be too short to
+tangle or collect dirt.
+
+<!-- page 11 -->
+
+### Lion
+
+A male lion has a mane—long, thick hair on the back of its head, neck, and shoulders. When it comes to having a mane, size matters. Scientists learned that female lions, called lionesses, prefer males with big manes. That could be because the healthiest males usually have the largest manes.
+
+### fact
+
+A lion's mane needs regular cleaning and grooming. Luckily, a group of lions, called a pride, will groom one another. These big cats have a built-in comb—their rough tongues.
+
+<!-- page 12 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/d8cd21f15e9ccff8f191091b39de175cfc2a61bf44a7aea84f2c98b1c5f9ac91.jpg)
+
+If you had
+a lion's mane, you'd
+stand out in a crowd.
+you'd look big
+and bold.
+
+<!-- page 13 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/d337c56c443fb8bbc8b1752b8624bb26327ec7f32249c539458c4bc614aa7afe.jpg)
+
+### zebra
+
+A zebra's hair grows in black and white stripes. These stripes help it stay safe. Whether standing still or running, zebras usually stick together in a herd. Seeing so many stripes confuses hunters such as lions and hyenas.
+
+A zebra's hair shows if it's healthy or sick. The short hair on a healthy zebra's mane stands up straight. A sick zebra's mane flops over to the side.
+
+<!-- page 14 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/f5da2184915dca655f10c4b0d2d6bb4c7dc106280afd885154be46d3bd1dcce7.jpg)
+
+If you had zebra hair, you wouldn't have to work at being one of a kind. Each zebra has a stripe pattern that is completely unique.
+
+<!-- page 15 -->
+
+### three-toed sloth
+
+A three-toed sloth's hair often looks green because little plants, called algae, grow all over it. Sloths live in damp rain forests and rarely move, making their bodies a good place for algae to live. However, having green hair isn't a bad thing. Green hair helps sloths blend into their homes in the treetops and hide from predators such as jaguars and harpy eagles.
+
+### fact
+
+Three-toed sloths spend most of their lives upside down, so their hair grows differently than other hairy animals. When a three-toed sloth hangs upside down, its hair falls over its body. So even upside down, the sloth's hair keeps its skin dry when it rains.
+
+<!-- page 16 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/fd099cdf32fb3d867463993c8824051f14d17f9ca245d72ac7139d1909522ca2.jpg)
+
+If you had three-toed sloth hair, you'd never be alone. Because of the algae, your hair would be home to many different kinds of harmless insects.
+
+<!-- page 17 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/f0a038d53a9498b8bf4db726f72340dc99862cc4dabf505c51d4734b8be76ba2.jpg)
+
+### Arctic Fox
+
+An Arctic fox's hair is snow-white in winter. Each hair is also fat, helping make its coat thick and warm. As the days grow longer and heat up, an Arctic fox sheds its wintertime hair and grows a new brown coat. Now each hair is skinny, helping make its coat thin and keeping the fox from overheating. Besides staying comfortable, changing its coat keeps an Arctic fox perfectly colored to sneak up on prey such as lemmings and voles.
+
+### fact
+
+When getting ready for winter, Arctic foxes also grow long hair between their toes and on the soles of their feet. Their furry feet help them run on ice without slipping.
+
+<!-- page 18 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/75dcd2e8e168e21e1b87aeb7bb15785295589b0600d03c36baf70bef75369572.jpg)
+
+If you had Arctic fox hair, you'd never get tired of your hair color because it would change with the seasons.
+
+<!-- page 19 -->
+
+### Giant pangolin
+
+A giant pangolin's body is covered with scales, which consist of the same substance as hair. Like hair, the scales are made of tough keratin and grow out of the skin. A giant pangolin's scales also start small and grow longer until, at last, they fall out. New scales grow in to replace the ones that are lost.
+
+### fact
+
+The back edges of a giant pangolin's scalelike hairs are razor-sharp. So if it's attacked, a giant pangolin just curls up tight to stay safe.
+
+<!-- page 20 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/406bfdad7e9344e817831c15909f37774d2c2f5f2ce2354f399f9ca9d3369a32.jpg)
+
+If you had a giant pangolin's scales, you wouldn't need to put on a helmet to ride your bike.
+
+<!-- page 21 -->
+
+### porcupine
+
+A porcupine has a normal coat but it also has special hairs, too, called quills. Quills are stiff, needlelike hairs. If attacked, barbs on the end of each quill poke into the enemy's skin. Then even when they separate, the porcupine's quills stay stuck in the enemy.
+
+### fact
+
+A porcupine's skin gives off a fatty substance that coats each quill. This fatty substance contains a germ-killing chemical. So if a porcupine accidentally pokes itself, it won't get an infection.
+
+<!-- page 22 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/d5fcf5f2f87a07e4d7fb0643c183057c5f680b9b002d05084a0c2132208d8460.jpg)
+
+If you had a porcupine's quills, bullies would never bother you.
+
+<!-- page 23 -->
+
+### star-Nosed Mole
+
+A star-nosed mole's hair, unlike most animal hair, can lie flat in any direction. Pushed forward, sideways, or straight back, its hair will never stick up. It will always lie flat against its body. This lets a star-nosed mole slip easily through its underground tunnels whether it's going forward or backing up.
+
+### fact
+
+A star-nosed mole has comblike claws to spread oil through its hair. That makes its coat waterproof. That's important since it lives in damp tunnels.
+
+<!-- page 24 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/423cab432ed16dacd3ab20bef6c058d49e15c3eb419573f5b641731a66e10091.jpg)
+
+If you had star-nosed mole hair, your hair would stay put whatever direction you comb it.
+
+<!-- page 25 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/d195ffeeec6174de3b5afd2453e1d9800b2ba6b92214efad29aa6443747391f7.jpg)
+
+Wild-animal hair could be cool for a while. But you don't use your hair to stay afloat or confuse predators. You don't need your hair to change with the seasons, be a helmet, or lie flat in every direction.
+
+<!-- page 26 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/474b5fc3d6308e23ec2b9d5083360f2103dc3802ee8120ecfe759370a0e8eddc.jpg)
+
+And you'll never defend yourself with your hair—no matter what. So if you could keep wild-animal hair for more than a day, which kind would be right for you?
+
+<!-- page 27 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/90a86f36194c673d82cfa5f4c84d65ce06174f19632bcdcc65d49b29287980f6.jpg)
+
+Luckily, you don't have to choose. The hair that grows on top of your head may look wild from time to time, but it will always be people hair.
+
+<!-- page 28 -->
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/aa3b8f2298422e2685e1021c46d4891fbab8f987807edf9c8e59a40c3f237c5f.jpg)
+
+It will be what you need to protect your head from heat, chills, and bumps; and make you look your best when it's clean and brushed.
+
+<!-- page 29 -->
+
+## How Does Hair Grow?
+
+Hair growth starts in the root. The root is a cluster of cells, living building blocks, inside a tiny, saclike hole in the skin, called the hair follicle. This cluster of cells produces layer after layer of new hair cells. As these layers build up, the old dead cells—making up the hair shaft—are pushed out of the skin. As long as the root is alive, a hair on your head will continue to grow at a rate of about five inches a year, up to a maximum of about three feet.
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/c9497442a75c07647c2f17e3a7e92dd5f559cfcad043acaa001bbdc0caa66554.jpg)
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/c412b4daf3f172fc6397a29d395eb3ab78d6a5d40e000b8fedae2928a3aced09.jpg)
+
+Check out one of your hairs by gently pulling it free. Don't worry about losing this hair. Every day, you naturally lose as many as one hundred hairs. Then each old hair that is lost is replaced by a new one.
+
+Take a close look at a single hair's shaft with a magnifying glass. The shape determines whether, as the hair grows, it's straight, wavy, or curly. Straight hair has a round shaft, wavy hair has an oval shaft, and curly hair has a flat shaft.
+
+<!-- page 30 -->
+
+### How Do You Take
+
+## care of Your Hair?
+
+The best way to keep your hair healthy and growing well is to eat right. Healthy hair needs a diet that includes protein from meat, fish, milk, cheese, beans, nuts, or eggs. It also needs vitamin B from foods including yogurt and whole grains, and iron, copper, and iodine from foods such as shellfish and leafy green vegetables.
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/5e8febb32e9a891d981f46798a70cd922edaa245d9fd9cee74b373ed1a48d025.jpg)
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/f47d936e519e8562ae006645f9765bae807159544e6c375cdba058fa76480f49.jpg)
+
+It's important to clean hair regularly. Wild animals spend a lot of time and effort caring for their hair. Many animals—cats, for example—lick their fur to wash and comb it. Some
+
+![插图](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/16248ca5-ac03-41c5-83d6-2d5614bb93d9/c18c432a9668c00ce89b6e0d7971d276b4d790e8f0040d748d1f7618de3e5eab.jpg)
+
+animals that live in groups, such as
+monkeys, help each other care for their hair.
+
+The most important thing to remember is that hair is part of your body. As long as you take good care of yourself, your hair will stay healthy.
+
+<!-- page 31 -->
+
+PHOTO CREDITS
+front cover: Dudarev Mikhail/
+Shutterstock; 4: Wayne R Bilenduke/
+Gettyimages; 4 inset: Sergey Uryadnikov/
+Shutterstock; 6: Chlaus Lotscher/Gettyimages;
+6 inset: Tyler Olson/Shutterstock; 8: Peter Krejzl/
+Shutterstock; 8 inset: Paul Fell/Shutterstock;
+10: Tom Brakefield/Gettyimages; 10 inset: Peter
+Vrabel/Shutterstock; 12: Dariush M/Shutterstock; 12
+inset: Karen Hadley/Shutterstock; 14: Jamen Percy/
+Shutterstock; 14 inset: Albie Venter/Shutterstock;
+16: Kjersti Joergensen/Shutterstock; 16 inset: Cuson/
+Shutterstock; 18: Jean-Edouard Rozey/Shutterstock;
+18 inset: BMJ/Shutterstock; 20: George Steinmetz/
+Corbis; 20 inset: Daryl Balfour/Gettyimages; 22:
+Eric Isselee/Shutterstock; 22 inset: Tony Rix/
+Shutterstock; 24: Visuals Unlimited, Inc./Ken
+Catania/Gettyimages; 24 inset: Dembinsky
+Photo Ass./FLPA/Gettyimages; back
+cover: Shutterstock.
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var source = document.getElementById("book-markdown").textContent.trim();
+      var pendingPages = [];
+      var lines = [];
+      source.split(/\r?\n/).forEach(function (line) {
+        var pageMatch = line.match(/<!--\s*page\s*(\d+)\s*-->/);
+        if (pageMatch) {
+          pendingPages.push(parseInt(pageMatch[1], 10) + 1);
+          return;
+        }
+        lines.push(line);
+      });
+
+      var display = {
+        "polar bear": "北极熊 Polar Bear",
+        "reindeer": "驯鹿 Reindeer",
+        "musk ox": "麝牛 Musk Ox",
+        "oryx": "剑羚 Oryx",
+        "lion": "狮子 Lion",
+        "zebra": "斑马 Zebra",
+        "three-toed sloth": "三趾树懒 Three-toed Sloth",
+        "arctic fox": "北极狐 Arctic Fox",
+        "giant pangolin": "大穿山甲 Giant Pangolin",
+        "porcupine": "豪猪 Porcupine",
+        "star-nosed mole": "星鼻鼹 Star-nosed Mole",
+        "how does hair grow?": "头发是怎么长出来的？",
+        "how do you take care of your hair?": "怎样护理头发？"
+      };
+
+      var tagMap = {
+        "intro": ["导读"],
+        "polar bear": ["保暖"],
+        "reindeer": ["保暖", "浮力"],
+        "musk ox": ["防护", "保暖"],
+        "oryx": ["防晒", "沙漠"],
+        "lion": ["外观", "群体"],
+        "zebra": ["伪装", "条纹"],
+        "three-toed sloth": ["伪装", "共生"],
+        "arctic fox": ["换毛", "季节"],
+        "giant pangolin": ["盔甲", "鳞片"],
+        "porcupine": ["防御", "棘刺"],
+        "star-nosed mole": ["隧道", "防水"],
+        "how does hair grow?": ["科普", "毛发生长"],
+        "how do you take care of your hair?": ["护理", "健康"],
+        "photo credits": ["附录"]
+      };
+
+      var notes = {
+        "intro": {
+          summary: "全书从一个想象问题开始：如果一觉醒来，你头上长出的是野生动物的毛发，会怎样？这本书随后用 10 种动物来回答。",
+          words: [
+            { en: "wild animal", zh: "野生动物", tip: "不是家养的动物，比如北极熊、斑马。" },
+            { en: "hair", zh: "毛发", tip: "动物身体表面细细长长的丝状物。" },
+            { en: "overnight", zh: "一夜之间", tip: "晚上发生变化，早上就看到了。" },
+            { en: "imagine", zh: "想象", tip: "在脑子里想出没有真实发生的画面。" }
+          ],
+          factZh: "",
+          questions: [
+            "如果你能拥有一种动物毛发，你最想拥有哪一种？为什么？",
+            "除了保暖，你觉得毛发还可能有什么本领？"
+          ]
+        },
+        "polar bear": {
+          summary: "北极熊有两层毛：贴近皮肤的绒毛保暖，外层又长又硬的毛发中空透明，看起来像雪一样白。",
+          words: [
+            { en: "double coat", zh: "双层毛", tip: "两层毛发叠在一起。" },
+            { en: "undercoat", zh: "内层绒毛", tip: "靠近皮肤的细软毛。" },
+            { en: "hollow", zh: "中空的", tip: "里面是空的，像小管子。" },
+            { en: "reflect", zh: "反射", tip: "把光弹回来，看起来更亮更白。" },
+            { en: "shed", zh: "脱落", tip: "旧毛掉下来，换上新毛。" }
+          ],
+          factZh: "每年五月或六月，北极熊会脱落毛发，并在不到一个月的时间里长出一身全新的毛。",
+          questions: [
+            "北极熊的毛看起来是白色，其实却是透明中空的，你觉得“白”是怎么来的？",
+            "如果你要在雪地里玩一整天，北极熊毛发的哪个本领最有用？"
+          ]
+        },
+        "reindeer": {
+          summary: "驯鹿也有双层毛。每平方英寸皮肤上可能有 5000 根外层长毛，这些中空的毛能留住空气，既保暖又帮助驯鹿在水里漂浮。",
+          words: [
+            { en: "hollow core", zh: "中空核心", tip: "毛发中间有一根小空管。" },
+            { en: "trap air", zh: "留住空气", tip: "把空气关在里面，不容易跑掉。" },
+            { en: "float", zh: "漂浮", tip: "停在水面上不下沉。" },
+            { en: "escape", zh: "散失", tip: "热量跑掉。" },
+            { en: "square inch", zh: "平方英寸", tip: "一个很小的面积单位。" }
+          ],
+          factZh: "驯鹿的中空毛发能防止身体热量散失。事实上，如果驯鹿躺在地上，它身下的雪都不会融化。",
+          questions: [
+            "为什么“中空”的毛既能保暖，又能帮驯鹿漂浮？",
+            "如果毛发能让你浮在水面上，你最想在哪里试一试？"
+          ]
+        },
+        "musk ox": {
+          summary: "麝牛拥有野生动物中最长的毛，有些长达两英尺。它的毛又厚又韧，像盔甲一样保护身体。",
+          words: [
+            { en: "shaggy", zh: "蓬乱的", tip: "毛发长而乱蓬蓬的。" },
+            { en: "hooves", zh: "蹄子", tip: "牛、马等动物脚底的硬壳。" },
+            { en: "tough", zh: "坚韧的", tip: "不容易破或断。" },
+            { en: "armor", zh: "盔甲", tip: "保护身体的坚硬外衣。" },
+            { en: "undercoat", zh: "内层绒毛", tip: "贴身的细软毛。" }
+          ],
+          factZh: "每年春天，麝牛会脱落绒毛般的内层毛，最多可达七磅。",
+          questions: [
+            "麝牛的长毛像盔甲，你觉得它还能帮你抵挡什么？",
+            "如果你有一件“毛发盔甲”，你想用它来做什么？"
+          ]
+        },
+        "oryx": {
+          summary: "剑羚生活在非洲沙漠。浅色毛发能反射阳光，短毛让凉风容易吹到皮肤，所以不容易过热，也不容易打结。",
+          words: [
+            { en: "desert", zh: "沙漠", tip: "又干又热、沙子很多的地方。" },
+            { en: "pale-colored", zh: "浅色的", tip: "颜色很淡，接近白色。" },
+            { en: "reflect sunlight", zh: "反射阳光", tip: "把阳光弹走，不让它全照进来。" },
+            { en: "overheat", zh: "过热", tip: "身体太热了。" },
+            { en: "tangle", zh: "打结", tip: "毛发缠在一起。" }
+          ],
+          factZh: "剑羚幼崽出生时全身是黄色的。随着长大，它们会长出独特的斑纹，以及浅白色和红色相间的毛色。",
+          questions: [
+            "为什么浅色、短短的毛发适合住在沙漠里？",
+            "如果头发永远不会打结，你能省下哪些麻烦？"
+          ]
+        },
+        "lion": {
+          summary: "雄狮有又长又厚的鬃毛。科学家发现，母狮更喜欢鬃毛大的雄狮，因为最健康的雄狮通常鬃毛最大。",
+          words: [
+            { en: "mane", zh: "鬃毛", tip: "狮子头颈部的长毛。" },
+            { en: "lioness", zh: "母狮", tip: "雌性的狮子。" },
+            { en: "groom", zh: "梳理", tip: "整理毛发，让它干净整齐。" },
+            { en: "pride", zh: "狮群", tip: "生活在一起的一群狮子。" },
+            { en: "rough tongue", zh: "粗糙的舌头", tip: "像梳子一样的舌头。" }
+          ],
+          factZh: "雄狮的鬃毛需要定期清洁和梳理。幸运的是，一群狮子（叫作狮群）会互相梳理毛发。这些大型猫科动物自带一把“梳子”——它们粗糙的舌头。",
+          questions: [
+            "为什么大鬃毛可能让雄狮看起来更健康？",
+            "你身边有谁会互相帮助、互相照顾？可以举个例子吗？"
+          ]
+        },
+        "zebra": {
+          summary: "斑马的黑白条纹能混淆狮子、鬣狗等捕食者。每只斑马的条纹都独一无二，就像自己的“身份证”。",
+          words: [
+            { en: "stripe", zh: "条纹", tip: "一条一条的花纹。" },
+            { en: "herd", zh: "兽群", tip: "一群生活在一起的同种动物。" },
+            { en: "confuse", zh: "使困惑", tip: "让对方看不清或想不明白。" },
+            { en: "predator", zh: "捕食者", tip: "捕杀其他动物的动物。" },
+            { en: "unique", zh: "独一无二的", tip: "非常特别，没有完全一样的。" }
+          ],
+          factZh: "斑马的黑白条纹会混淆狮子、鬣狗等捕食者；每只斑马的条纹都是独一无二的。",
+          questions: [
+            "如果你有斑马条纹，同学们会怎样认出你？",
+            "为什么“大家都长得很像”有时反而能保护自己？"
+          ]
+        },
+        "three-toed sloth": {
+          summary: "三趾树懒的毛发上常长着藻类，所以看起来是绿色的。绿色帮助它藏在树梢间，躲开美洲豹等捕食者。",
+          words: [
+            { en: "algae", zh: "藻类", tip: "很小的绿色植物，常长在潮湿地方。" },
+            { en: "damp", zh: "潮湿的", tip: "有点湿，但不全是水。" },
+            { en: "blend in", zh: "融入环境", tip: "颜色和周围很像，不容易被发现。" },
+            { en: "upside down", zh: "倒挂着", tip: "头朝下、脚朝上。" },
+            { en: "predator", zh: "捕食者", tip: "会捕捉其他动物的动物。" }
+          ],
+          factZh: "三趾树懒一生中大部分时间都倒挂着，所以它们的毛发和其他多毛动物长得不一样。当三趾树懒倒挂时，毛发会垂盖在身体上。因此即使倒挂着，下雨时毛发也能保持皮肤干燥。",
+          questions: [
+            "树懒的“绿头发”为什么反而是一种保护？",
+            "如果你身上能长一点点小植物，你愿意吗？为什么？"
+          ]
+        },
+        "arctic fox": {
+          summary: "北极狐冬天换上又白又厚的毛，夏天换成较薄的棕色毛。换毛既帮助它保暖或散热，也帮助它隐藏自己。",
+          words: [
+            { en: "season", zh: "季节", tip: "春、夏、秋、冬。" },
+            { en: "shed", zh: "换毛 / 脱落", tip: "旧毛掉下，长出新毛。" },
+            { en: "skinny", zh: "细的", tip: "很细很薄。" },
+            { en: "overheat", zh: "过热", tip: "身体太热。" },
+            { en: "sneak up", zh: "悄悄靠近", tip: "轻轻地接近，不让对方发现。" }
+          ],
+          factZh: "准备过冬时，北极狐还会在脚趾之间和脚掌上长出长毛。这些毛茸茸的脚帮助它们在冰面上奔跑而不打滑。",
+          questions: [
+            "如果毛发会随季节换颜色，你希望夏天和冬天分别是什么颜色？",
+            "为什么冬天脚掌上长毛很重要？"
+          ]
+        },
+        "giant pangolin": {
+          summary: "大穿山甲身体覆盖着鳞片。鳞片和毛发都由角蛋白构成，会从小长大、脱落后再长新的。",
+          words: [
+            { en: "scale", zh: "鳞片", tip: "像鱼鳞一样的硬片。" },
+            { en: "keratin", zh: "角蛋白", tip: "构成毛发、指甲和鳞片的坚硬物质。" },
+            { en: "razor-sharp", zh: "锋利如剃刀", tip: "像剃刀一样锋利。" },
+            { en: "curl up", zh: "蜷缩", tip: "把身体卷成一团。" },
+            { en: "helmet", zh: "头盔", tip: "保护头部的帽子。" }
+          ],
+          factZh: "大穿山甲鳞片状毛发的后缘像剃刀一样锋利。所以遇到攻击时，大穿山甲只需紧紧蜷成一团就能保护自己。",
+          questions: [
+            "鳞片和毛发有什么相同的地方？",
+            "遇到危险时，为什么把身体蜷起来会有用？"
+          ]
+        },
+        "porcupine": {
+          summary: "豪猪有特别的硬毛，叫作棘刺。棘刺末端有倒钩，刺进敌人皮肤后会牢牢留在那里。",
+          words: [
+            { en: "quill", zh: "棘刺", tip: "又硬又尖的长毛。" },
+            { en: "barb", zh: "倒钩", tip: "像小钩子一样，扎进去就不容易拔出。" },
+            { en: "stiff", zh: "坚硬的", tip: "不容易弯曲。" },
+            { en: "infection", zh: "感染", tip: "细菌进入身体引起生病。" },
+            { en: "bully", zh: "欺负人的人", tip: "总想吓唬或伤害别人的人。" }
+          ],
+          factZh: "豪猪的皮肤会分泌一种油脂，覆盖在每根棘刺上。这种油脂含有杀菌化学物质。所以即使豪猪不小心刺到自己，也不会感染。",
+          questions: [
+            "豪猪的棘刺和穿山甲的鳞片有什么不同？",
+            "如果完全不用担心被欺负，你会更敢做哪些事？"
+          ]
+        },
+        "star-nosed mole": {
+          summary: "星鼻鼹的毛发能向任何方向伏平，所以它能在地下隧道里前进或后退都很顺畅。它还会用梳子状的爪子把油脂梳到毛上，让毛发防水。",
+          words: [
+            { en: "tunnel", zh: "隧道", tip: "地下挖出来的通道。" },
+            { en: "lie flat", zh: "伏平", tip: "平平地贴着，不竖起来。" },
+            { en: "comblike", zh: "梳子状的", tip: "像梳子一样有一排齿。" },
+            { en: "waterproof", zh: "防水的", tip: "水不容易渗进去。" },
+            { en: "damp", zh: "潮湿的", tip: "有点湿。" }
+          ],
+          factZh: "星鼻鼹有像梳子一样的爪子，可以把油脂梳到毛发上，使毛发防水。这很重要，因为它住在潮湿的隧道里。",
+          questions: [
+            "为什么毛发向任何方向都能伏平很有用？",
+            "如果你能在地下隧道里自由前进后退，你想去哪里看看？"
+          ]
+        },
+        "how does hair grow?": {
+          summary: "头发从皮肤里的毛囊开始生长。毛根不断制造新细胞，把旧细胞推出来形成发干。头发每年约长 5 英寸，最长约 3 英尺；发干形状决定头发是直的、波浪的还是卷的。",
+          words: [
+            { en: "follicle", zh: "毛囊", tip: "皮肤里长出头发的小囊。" },
+            { en: "root", zh: "毛根", tip: "头发生长的底端。" },
+            { en: "shaft", zh: "发干", tip: "露在皮肤外面的那一段头发。" },
+            { en: "maximum", zh: "最大", tip: "最多能达到的数量或长度。" },
+            { en: "magnifying glass", zh: "放大镜", tip: "能把小东西放大的工具。" }
+          ],
+          factZh: "头发从毛囊里的毛根开始生长，每年大约长 5 英寸，最长约 3 英尺。每天自然会掉多达约 100 根头发，之后会有新头发长出来。直发、波浪发和卷发，取决于发干是圆形、椭圆形还是扁形。",
+          questions: [
+            "拔下一根头发会不会疼？为什么？",
+            "直发、波浪发、卷发和发干形状有什么关系？"
+          ]
+        },
+        "how do you take care of your hair?": {
+          summary: "健康头发需要吃得好：蛋白质、维生素 B、铁、铜和碘。还要定期清洗。动物也会互相梳理毛发；照顾好自己，头发就会更健康。",
+          words: [
+            { en: "protein", zh: "蛋白质", tip: "帮助身体生长的营养，比如肉、鱼、蛋、豆类里有。" },
+            { en: "vitamin", zh: "维生素", tip: "身体需要的一点点营养。" },
+            { en: "iron", zh: "铁", tip: "一种身体需要的矿物质。" },
+            { en: "copper", zh: "铜", tip: "一种身体需要的矿物质。" },
+            { en: "iodine", zh: "碘", tip: "一种身体需要的矿物质。" }
+          ],
+          factZh: "保持头发健康最好的办法是吃好：需要肉、鱼、奶、奶酪、豆类、坚果或蛋里的蛋白质，需要酸奶和全谷物里的维生素 B，也需要贝类和绿叶蔬菜里的铁、铜、碘。定期清洁也很重要。",
+          questions: [
+            "为什么“吃得好”也会影响头发？",
+            "你能想出三种照顾头发的好习惯吗？"
+          ]
+        }
+      };
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function slug(value) {
+        return String(value).toLowerCase().replace(/[^\w\u4e00-\u9fff]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      }
+
+      function noteFor(section) {
+        return notes[section.noteKey] || null;
+      }
+
+      function noteSearchText(section) {
+        var note = noteFor(section);
+        if (!note) return "";
+        return [
+          note.summary || "",
+          note.factZh || "",
+          (note.words || []).map(function (word) {
+            return word.en + " " + word.zh + " " + word.tip;
+          }).join(" "),
+          (note.questions || []).join(" ")
+        ].join(" ");
+      }
+
+      function buildNoteHtml(section) {
+        var note = noteFor(section);
+        if (!note) return "";
+
+        var wordHtml = (note.words || []).map(function (word) {
+          return '<div class="word"><b>' + esc(word.en) + "</b><span>" + esc(word.zh) + "</span><small>" + esc(word.tip) + "</small></div>";
+        }).join("");
+
+        var questionHtml = (note.questions || []).map(function (question) {
+          return "<li>" + esc(question) + "</li>";
+        }).join("");
+
+        var translationHtml = note.factZh
+          ? '<div class="study-block wide"><h4>' + (section.hasFact ? "小知识中文翻译" : "重点句中文翻译") + '</h4><p class="zh-translation">' + esc(note.factZh) + "</p></div>"
+          : "";
+
+        return '<details class="study" open>' +
+          "<summary>本页学习包：生词 · 中文翻译 · 思考题</summary>" +
+          '<div class="study-grid">' +
+            (note.summary ? '<div class="study-block wide"><h4>中文大意</h4><p>' + esc(note.summary) + "</p></div>" : "") +
+            (wordHtml ? '<div class="study-block"><h4>生词表</h4><div class="words">' + wordHtml + "</div></div>" : "") +
+            translationHtml +
+            (questionHtml ? '<div class="study-block wide"><h4>开放性思考题</h4><ol class="questions">' + questionHtml + "</ol></div>" : "") +
+          "</div>" +
+          "</details>";
+      }
+
+      var sections = [];
+      var current = {
+        title: "开篇：一个大胆的问题",
+        key: "intro",
+        tags: tagMap.intro,
+        noteKey: "intro",
+        pages: [],
+        hasFact: false,
+        lines: []
+      };
+      var inFact = false;
+
+      function adoptPages() {
+        pendingPages.forEach(function (page) {
+          if (current.pages.indexOf(page) === -1) current.pages.push(page);
+        });
+        pendingPages = [];
+      }
+
+      function saveCurrent() {
+        var text = current.lines.join("\n").trim();
+        if (text) {
+          sections.push({
+            title: current.title,
+            key: current.key,
+            tags: current.tags,
+            noteKey: current.noteKey,
+            pages: current.pages.slice(),
+            hasFact: current.hasFact,
+            lines: [text]
+          });
+        }
+      }
+
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].trim();
+        var match;
+
+        if ((match = line.match(/^###\s+(.+)$/))) {
+          var h3 = match[1].trim();
+          var h3Key = h3.toLowerCase();
+          inFact = false;
+
+          if (/what if you had animal hair/i.test(h3)) {
+            adoptPages();
+            continue;
+          }
+
+          if (/^with love/i.test(h3)) {
+            adoptPages();
+            current.lines.push("*" + h3 + "*", "");
+            continue;
+          }
+
+          if (h3Key === "fact") {
+            adoptPages();
+            current.hasFact = true;
+            current.lines.push("> **🔎 小知识**", ">");
+            inFact = true;
+            continue;
+          }
+
+          saveCurrent();
+          current = {
+            title: display[h3Key] || h3,
+            key: slug(h3),
+            tags: tagMap[h3Key] || ["知识点"],
+            noteKey: h3Key,
+            pages: pendingPages.slice(),
+            hasFact: false,
+            lines: []
+          };
+          pendingPages = [];
+          continue;
+        }
+
+        if ((match = line.match(/^##\s+(.+)$/))) {
+          var h2 = match[1].trim();
+          var h2Key = h2.toLowerCase();
+          inFact = false;
+
+          if (current.title === "How Do You Take" && /^care of your hair/i.test(h2)) {
+            adoptPages();
+            current.title = display["how do you take care of your hair?"];
+            current.key = slug("How Do You Take Care of Your Hair?");
+            current.tags = tagMap["how do you take care of your hair?"];
+            current.noteKey = "how do you take care of your hair?";
+            continue;
+          }
+
+          saveCurrent();
+          current = {
+            title: display[h2Key] || h2,
+            key: slug(h2),
+            tags: tagMap[h2Key] || ["知识点"],
+            noteKey: h2Key,
+            pages: pendingPages.slice(),
+            hasFact: false,
+            lines: []
+          };
+          pendingPages = [];
+          continue;
+        }
+
+        if (/^#\s+/.test(line)) continue;
+
+        if (line === "PHOTO CREDITS") {
+          saveCurrent();
+          current = {
+            title: "图片版权",
+            key: "photo-credits",
+            tags: tagMap["photo credits"],
+            noteKey: "photo credits",
+            pages: pendingPages.slice(),
+            hasFact: false,
+            lines: []
+          };
+          pendingPages = [];
+          continue;
+        }
+
+        if (line === "") {
+          current.lines.push(inFact ? ">" : "");
+          continue;
+        }
+
+        adoptPages();
+
+        if (inFact && line.indexOf("![") !== 0) {
+          current.lines.push("> " + line);
+          continue;
+        }
+
+        if (line.indexOf("![") === 0) {
+          inFact = false;
+        }
+
+        current.lines.push(line);
+      }
+      saveCurrent();
+
+      if (window.marked) {
+        marked.setOptions({ gfm: true, breaks: true });
+      }
+
+      var book = document.getElementById("book");
+      var toc = document.getElementById("toc");
+      var navButtons = [];
+
+      sections.forEach(function (section, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.dataset.target = "sec-" + section.key;
+        button.textContent = String(index + 1).padStart(2, "0") + " " + section.title;
+        button.addEventListener("click", function () {
+          var target = document.getElementById(button.dataset.target);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        toc.appendChild(button);
+        navButtons.push(button);
+
+        var card = document.createElement("section");
+        card.className = "card";
+        card.id = "sec-" + section.key;
+        card.dataset.text = (
+          section.title + " " +
+          section.tags.join(" ") + " " +
+          section.lines.join(" ") + " " +
+          noteSearchText(section)
+        ).toLowerCase();
+
+        var bodyHtml = window.marked
+          ? marked.parse(section.lines.join("\n"))
+          : "<pre>" + esc(section.lines.join("\n")) + "</pre>";
+
+        var pageText = section.pages.length
+          ? "原书第 " + section.pages.join("、") + " 页"
+          : "";
+
+        card.innerHTML =
+          '<div class="card-head">' +
+            '<div>' +
+              '<div class="kicker">' +
+                String(index + 1).padStart(2, "0") +
+                ' · ' + section.tags.map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("") +
+                (pageText ? ' · <span class="page-chip">' + esc(pageText) + "</span>" : "") +
+              "</div>" +
+              "<h2>" + esc(section.title) + "</h2>" +
+            "</div>" +
+            '<button class="fold" type="button" aria-expanded="true">收起</button>' +
+          "</div>" +
+          '<div class="card-body markdown-body">' + bodyHtml + "</div>" +
+          buildNoteHtml(section);
+
+        book.appendChild(card);
+      });
+
+      document.querySelectorAll(".fold").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var body = button.closest(".card").querySelector(".card-body");
+          var willHide = !body.hidden;
+          body.hidden = willHide;
+          button.textContent = willHide ? "展开" : "收起";
+          button.setAttribute("aria-expanded", String(!willHide));
+        });
+      });
+
+      function setAll(hidden) {
+        document.querySelectorAll(".card-body").forEach(function (body) { body.hidden = hidden; });
+        document.querySelectorAll(".fold").forEach(function (button) {
+          button.textContent = hidden ? "展开" : "收起";
+          button.setAttribute("aria-expanded", String(!hidden));
+        });
+      }
+
+      document.getElementById("expandAll").addEventListener("click", function () { setAll(false); });
+      document.getElementById("collapseAll").addEventListener("click", function () { setAll(true); });
+
+      var studyOpen = true;
+      document.getElementById("toggleStudy").addEventListener("click", function () {
+        studyOpen = !studyOpen;
+        document.querySelectorAll(".study").forEach(function (detail) { detail.open = studyOpen; });
+        this.textContent = studyOpen ? "隐藏学习包" : "显示学习包";
+      });
+
+      document.getElementById("search").addEventListener("input", function (event) {
+        var query = event.target.value.trim().toLowerCase();
+        document.querySelectorAll(".card").forEach(function (card) {
+          card.hidden = !!query && card.dataset.text.indexOf(query) === -1;
+        });
+      });
+
+      function activate(id) {
+        navButtons.forEach(function (button) {
+          button.classList.toggle("active", button.dataset.target === id);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) activate(entry.target.id);
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        document.querySelectorAll(".card").forEach(function (card) { observer.observe(card); });
+      }
+
+      var toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", function () {
+        toTop.hidden = window.scrollY < 400;
+      });
+      toTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: "default" });
+      }
+    })();
+  </script>
+</body>
+</html>
