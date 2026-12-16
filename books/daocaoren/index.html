@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>拆书展示 · 稻草人</title>
+  <title>拆书展示 · 稻草人（完整版）</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -12,8 +12,9 @@
       --muted: #64748b;
       --brand: #2563eb;
       --brand-soft: #eff6ff;
-      --line: #e5e7eb;
       --amber: #b45309;
+      --amber-soft: #fff7ed;
+      --line: #e5e7eb;
     }
     * { box-sizing: border-box; }
     body {
@@ -46,6 +47,7 @@
       background: rgba(255,255,255,.08);
     }
     .btn.primary { background: #fff; color: #b45309; border-color: #fff; font-weight: 700; }
+
     .layout {
       max-width: 1180px;
       margin: 24px auto;
@@ -65,7 +67,8 @@
       border-radius: 16px;
       padding: 16px;
     }
-    .side-title { font-weight: 800; margin-bottom: 10px; }
+    .side-title { font-weight: 800; margin-bottom: 8px; }
+    .side-hint { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
     #toc button {
       display: block;
       width: 100%;
@@ -73,10 +76,10 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 7px 9px;
+      padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.35;
     }
     #toc button:hover, #toc button.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
@@ -102,6 +105,7 @@
       outline: none;
     }
     input[type="search"]:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+
     .panel, .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -112,6 +116,11 @@
     }
     .panel h2 { margin-top: 0; }
     .mermaid { background: #f8fafc; border-radius: 12px; padding: 12px; overflow: auto; font-size: 14px; }
+    .mini-flow { font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; }
+
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -125,7 +134,7 @@
     .kicker { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
     .tag {
       display: inline-block;
-      background: #fff7ed;
+      background: var(--amber-soft);
       color: var(--amber);
       border-radius: 999px;
       padding: 2px 8px;
@@ -133,17 +142,105 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .markdown-body p { margin: 10px 0; }
+    .tag.blue { background: var(--brand-soft); color: var(--brand); }
+    .lead {
+      background: var(--amber-soft);
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .lead b { color: #92400e; }
+
+    details.sub {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 10px 0;
+      overflow: hidden;
+      background: #fff;
+    }
+    details.sub > summary {
+      cursor: pointer;
+      padding: 9px 12px;
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      list-style: none;
+    }
+    details.sub > summary::-webkit-details-marker { display: none; }
+    details.sub > summary::before {
+      content: "▸ ";
+      display: inline-block;
+      transition: transform .15s ease;
+      color: var(--brand);
+    }
+    details.sub[open] > summary::before { transform: rotate(90deg); }
+    .sub-body { padding: 12px; }
+
+    .three {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+      font-size: 14px;
+    }
+    .mini h4 { margin: 0 0 5px; color: #1e40af; font-size: 14px; }
+    .mini p { margin: 0; }
+    .mini .ask { color: var(--muted); margin-top: 6px; }
+
+    .words { display: flex; flex-wrap: wrap; gap: 8px; }
+    .word {
+      background: var(--brand-soft);
+      color: #1e40af;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+    .word small { color: var(--muted); margin-left: 6px; }
+    .quote {
+      margin: 10px 0 0;
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+    .quote .why { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    .questions { margin: 0; padding-left: 20px; font-size: 14px; }
+    .questions li { margin: 4px 0; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .gallery img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
     .markdown-body img {
       max-width: 100%;
       height: auto;
       display: block;
-      margin: 14px auto;
-      border-radius: 12px;
+      margin: 12px auto;
+      border-radius: 10px;
       border: 1px solid var(--line);
     }
+    .markdown-body p { margin: 10px 0; }
     code { background: #f1f5f9; border-radius: 5px; padding: 2px 5px; }
     .card[hidden] { display: none; }
+
     #toTop {
       position: fixed;
       right: 22px;
@@ -158,10 +255,12 @@
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
     }
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
       .side { position: static; max-height: none; }
+      .three { grid-template-columns: 1fr; }
       .hero { padding: 36px 18px; }
+      table { font-size: 13px; }
     }
   </style>
 </head>
@@ -169,12 +268,14 @@
   <header class="hero">
     <div class="wrap">
       <p class="eyebrow">拆书展示 · HTML + Markdown + Mermaid</p>
-      <h1>稻草人</h1>
-      <p class="sub">叶圣陶童话集：在清澈的想象里，看见自然、社会与人心。</p>
-      <div class="meta">叶圣陶 著 · MinerU Markdown · 多本书仓库</div>
+      <h1>稻草人 · 分章拆书</h1>
+      <p class="sub">先看全书骨架，再一篇一篇读：故事走向、小节分析、好词好句、问题思考。</p>
+      <div class="meta">叶圣陶 著 · 32 篇童话 · 含插图</div>
       <div class="actions">
-        <a class="btn primary" href="#map">看篇目地图</a>
-        <a class="btn" href="./稻草人.md">查看原始 Markdown</a>
+        <a class="btn primary" href="#skeleton">全书骨架</a>
+        <a class="btn" href="#book">分章拆解</a>
+        <a class="btn" href="#after">读后思考</a>
+        <a class="btn" href="./稻草人.md">原始 Markdown</a>
         <a class="btn" href="../../index.html">返回书架</a>
       </div>
     </div>
@@ -182,44 +283,76 @@
 
   <div class="layout">
     <aside class="side">
-      <div class="side-title">篇目目录</div>
+      <div class="side-title">章节目录</div>
+      <p class="side-hint">📷 表示这一篇有插图</p>
       <nav id="toc"></nav>
       <div class="side-tools">
         <button id="expandAll" type="button">展开全部</button>
-        <button id="collapseAll" type="button">收起全部</button>
+        <button id="collapseAll" type="button">收起正文</button>
       </div>
-      <label class="search-label" for="search">搜索篇目或关键词</label>
-      <input id="search" type="search" placeholder="例如：稻草人 / 小溪 / 皇帝" />
+      <label class="search-label" for="search">搜索篇名 / 词语 / 问题</label>
+      <input id="search" type="search" placeholder="例如：稻草人 / 小溪 / 工作" />
     </aside>
 
     <main>
-      <section id="map" class="panel">
-        <h2>篇目地图</h2>
-        <p>这本书是童话集。下面按主题把篇目粗略分组，帮助孩子先建立一个整体印象。</p>
+      <section id="skeleton" class="panel">
+        <h2>全书骨架总结</h2>
+        <p>这本书是童话集。先记住四条线：自然、社会、动物、成长。读每一篇时，都可以问自己：它属于哪一条线？</p>
         <pre class="mermaid">
 flowchart TD
-    A[稻草人 · 叶圣陶童话集] --> B[自然与想象]
+    A[《稻草人》全书骨架] --> B[自然与想象]
     A --> C[社会与人生]
     A --> D[动物寓言]
     A --> E[幻想与成长]
-    B --> B1[小白船 / 燕子 / 一粒种子 / 地球 / 芳儿的梦]
-    C --> C1[傻子 / 旅行家 / 富翁 / 眼泪 / 跛乞丐 / 快乐的人]
-    D --> D1[稻草人 / 鲤鱼的遇险 / 画眉鸟 / 熊夫人幼稚园 / 蚕和蚂蚁]
-    E --> E1[新的表 / 梧桐子 / 克宜的经历 / 古代英雄的石像 / 书的夜话]
+    B --> B1[小白船 / 一粒种子 / 梧桐子 / 地球]
+    C --> C1[傻子 / 富翁 / 眼泪 / 皇帝的新衣]
+    D --> D1[燕子 / 鲤鱼的遇险 / 稻草人 / 聪明的野牛]
+    E --> E1[新的表 / 祥哥的胡琴 / 古代英雄的石像]
         </pre>
+        <table>
+          <thead>
+            <tr><th>主题</th><th>代表篇目</th><th>阅读重点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>自然与想象</td><td>小白船、一粒种子、梧桐子</td><td>看景物怎样变成故事，感受优美画面。</td></tr>
+            <tr><td>社会与人生</td><td>傻子、富翁、眼泪、皇帝的新衣</td><td>看人物怎样选择，想一想公平与真诚。</td></tr>
+            <tr><td>动物寓言</td><td>燕子、鲤鱼的遇险、稻草人</td><td>看动物遇到困难时怎么办，体会善良与勇敢。</td></tr>
+            <tr><td>幻想与成长</td><td>新的表、祥哥的胡琴、古代英雄的石像</td><td>看人物怎样学本领、懂道理、明白自己。</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section class="panel">
-        <h2>怎么读这一页？</h2>
+        <h2>怎么读一篇童话？</h2>
         <ol>
-          <li>左侧目录可以直接跳到任意一篇童话。</li>
-          <li>正文由 Markdown 渲染，图片来自 MinerU 解析结果。</li>
-          <li>搜索框可以同时搜篇名和正文里的关键词。</li>
-          <li>每篇可以单独收起，方便一次只看一篇。</li>
+          <li>先看“一句话梗概”，知道大概讲什么。</li>
+          <li>再看“故事走向”图，把情节连成一条线。</li>
+          <li>读“小节分析”，想一想开头、发展、结尾各写了什么。</li>
+          <li>摘抄“好词好句”，最后试着回答“问题思考”。</li>
         </ol>
       </section>
 
       <div id="book"></div>
+
+      <section id="after" class="panel">
+        <h2>读后思考</h2>
+        <p>读完整本书，不要急着合上。按下面五步走，就能把“读过”变成“读懂”。</p>
+        <pre class="mermaid">
+flowchart LR
+    A[读一遍] --> B[圈好词]
+    B --> C[画故事线]
+    C --> D[提问题]
+    D --> E[写一小段感想]
+        </pre>
+        <ol class="questions">
+          <li>你最喜欢哪一篇？把理由说给同学听。</li>
+          <li>哪一篇让你想到自己的生活或身边的人？</li>
+          <li>故事里的“好”和“不好”是谁决定的？</li>
+          <li>如果给这本书加一篇新童话，你想写什么动物或植物？</li>
+          <li>你摘抄了哪一句好句？能照着它的样子仿写一句吗？</li>
+          <li>读完以后，你想对叶圣陶爷爷说什么？</li>
+        </ol>
+      </section>
     </main>
   </div>
 
@@ -2771,26 +2904,319 @@ flowchart TD
     (function () {
       "use strict";
 
-      var source = document.getElementById("book-markdown").textContent.trim();
+      var notes = {
+        '小白船': {
+          theme: '自然与想象',
+          summary: '两个孩子在小白船上唱歌游玩，被大风吹到陌生地方，最后平安回到小溪。',
+          beats: ['小溪边景物热闹可爱', '两个孩子上船唱歌', '大风把船吹向远方', '得到帮助回到小溪'],
+          words: [['可爱', '让人喜欢'], ['舞蹈', '有节奏地动'], ['奇异', '特别而少见'], ['漂浮', '停在水面上']],
+          sentence: '一条小溪是各种可爱东西的家。',
+          why: '把小溪写成“家”，景物一下子有了温度。',
+          questions: ['如果你在小白船上，最想和谁一起唱歌？', '大风吹来时，你会害怕还是兴奋？为什么？']
+        },
+        '傻子': {
+          theme: '社会与人生',
+          summary: '一个被叫作“傻子”的孩子总是愿意帮助别人，最后大家才明白他的可贵。',
+          beats: ['在育婴堂长大', '总愿意替别人着想', '做了别人不肯做的事', '牌楼成了他的成绩'],
+          words: [['育婴堂', '收留孩子的地方'], ['成绩', '做出来的成果'], ['指点', '指给别人看'], ['专心一意', '一心一意']],
+          sentence: '凡是走过牌楼下的，总指点说：“这是傻子的成绩。”',
+          why: '结尾一句话，让“傻子”这个名字有了新的意思。',
+          questions: ['“傻子”真的傻吗？说说你的理由。', '你身边有没有默默帮助别人的人？']
+        },
+        '燕子': {
+          theme: '动物寓言',
+          summary: '一只受伤的燕子被孩子们救下，养好伤后飞走，后来又回到旧居。',
+          beats: ['受伤燕子落在花丛旁', '青子和玉儿细心救护', '燕子养好伤飞走', '春天后重回旧居'],
+          words: [['受伤', '身体受了损害'], ['悲哀', '很难过'], ['爱抚', '疼爱地摸'], ['旧居', '以前住的地方']],
+          sentence: '一丛棠棣花在柳树下开得多美丽呀，仿佛天空的繁星放出闪闪的光。',
+          why: '用“繁星”比花，画面明亮又好看。',
+          questions: ['孩子们是怎样照顾燕子的？', '如果你是那只燕子，会怎样感谢朋友？']
+        },
+        '一粒种子': {
+          theme: '自然与想象',
+          summary: '大家都想得到奇特的种子，却只有平常耐心照料它的人真正看见花开。',
+          beats: ['人人听说种子很稀奇', '国王富人只想占有', '农人按平常方法种植', '花开后大家共享香味'],
+          words: [['稀奇', '少见而特别'], ['尊贵', '地位高'], ['香气', '好闻的气味'], ['和平', '安静美好']],
+          sentence: '世界上有一粒种子，像核桃那样大，绿色的外皮非常可爱。',
+          why: '先写外形，再写神奇，让人想继续读。',
+          questions: ['为什么很多人种不出花？', '“平常心”在故事里为什么重要？']
+        },
+        '地球': {
+          theme: '自然与想象',
+          summary: '故事用想象解释地球为什么会有山、平地和大海。',
+          beats: ['大地原来像皮球', '人们想改变地面', '山海平地慢慢形成', '柔弱者变小寄居草木'],
+          words: [['光滑', '表面平整'], ['浑圆', '圆圆的'], ['凹下去', '中间低'], ['柔弱', '不强壮']],
+          sentence: '很久很久以前，大地光滑浑圆，跟皮球一样儿。',
+          why: '一句比喻就让人想象出远古地球的样子。',
+          questions: ['你喜欢故事里的解释吗？为什么？', '如果地球会说话，它会讲什么故事？']
+        },
+        '芳儿的梦': {
+          theme: '自然与想象',
+          summary: '芳儿想给母亲送一份特别的礼物，在梦里把星星做成项链，醒来看见母亲的笑。',
+          beats: ['看见姐姐做花球', '想送母亲礼物', '梦见星星项链', '醒来见到母亲微笑'],
+          words: [['凤仙花', '一种常见花草'], ['碎锦', '彩色碎片像锦缎'], ['慈爱', '温柔关爱'], ['梦醒', '从梦里醒来']],
+          sentence: '她扎好了，挂在窗前看着，只是笑。',
+          why: '一个“笑”字，写出了心里的满足。',
+          questions: ['你想送给妈妈或爸爸什么礼物？', '为什么梦里的礼物特别珍贵？']
+        },
+        '新的表': {
+          theme: '幻想与成长',
+          summary: '愚儿因为不懂表而闹笑话，学会看时间以后，把事情都安排得很好。',
+          beats: ['大家都会看钟表', '愚儿不懂表闹笑话', '他学会看时间', '做事变得有条理'],
+          words: [['钟', '看时间的工具'], ['机关', '这里指表里的装置'], ['匆忙', '很急'], ['耽误', '因拖延误事']],
+          sentence: '我们大家看见过钟，看见过表，而且能够懂得钟和表告诉我们的。',
+          why: '从生活常见物说起，读者容易进入故事。',
+          questions: ['你有没有因为不看时间而着急过？', '你会怎样安排一天的时间？']
+        },
+        '梧桐子': {
+          theme: '自然与想象',
+          summary: '一颗梧桐子羡慕会飞的事物，离开窗沿去旅行，最后落地生长。',
+          beats: ['窗沿上快乐唱歌', '羡慕鸟儿和云', '离开母亲去远行', '落地后向上生长'],
+          words: [['帷幕', '像帘子一样的遮挡'], ['羡慕', '希望像别人一样'], ['银河', '夜空中的星带'], ['笔挺', '直直地立着']],
+          sentence: '他们穿着碧绿的新衣，都站在窗沿上游戏。',
+          why: '把梧桐子写成穿新衣的孩子，很可爱。',
+          questions: ['你最羡慕谁能自由来往？为什么？', '离开家时需要准备什么？']
+        },
+        '大喉咙': {
+          theme: '社会与人生',
+          summary: '工厂汽笛像“大喉咙”一样支配人们的生活，人们求助后它终于不再喊叫。',
+          beats: ['烟囱冒出黑烟', '汽笛喊叫支配作息', '三类人去商量', '大喉咙真的不喊了'],
+          words: [['烟囱', '排烟的高管子'], ['职司', '职责'], ['十里', '很远的距离'], ['商量', '一起想办法']],
+          sentence: '浓黑的烟从烟囱里涌出来，好像魔怪的头发，越伸越长，越长越乱。',
+          why: '把烟比作魔怪头发，写出了污染的可怕。',
+          questions: ['“大喉咙”让你想到什么声音？', '如果没人听它的话，生活会怎样？']
+        },
+        '旅行家': {
+          theme: '社会与人生',
+          summary: '外星旅行家来到地球，看见地球人用钱交换东西，也让地球人重新思考生活。',
+          beats: ['旅行家决定来地球', '地球人隆重欢迎', '他看见金钱和交换', '人们渐渐忘记钱和箱子'],
+          words: [['星球', '天上的大天体'], ['隆重', '很郑重热闹'], ['器具', '用具'], ['收藏', '保存起来']],
+          sentence: '在很远很远的一个星球上，住着一位大旅行家。',
+          why: '开头一句就把读者带到很远的地方。',
+          questions: ['如果你去外星球，最想介绍地球上的什么？', '没有钱的世界会是什么样？']
+        },
+        '富翁': {
+          theme: '社会与人生',
+          summary: '一个人人想当富翁的地方，最后大家都守着金子却饿得没有力气。',
+          beats: ['从小被教要赚钱', '人人成为富翁', '没人再愿意劳动', '守着金子饿倒'],
+          words: [['克勤克俭', '勤劳节俭'], ['尊贵', '地位高'], ['仓库', '存放东西的房子'], ['念诵', '反复念']],
+          sentence: '钱越多越好，装满你的钱袋，装满你的箱子，装满你的仓库，你就成为富翁了。',
+          why: '反复的句式写出长辈信念的强烈。',
+          questions: ['富翁为什么还会饿？', '钱和劳动，哪个更重要？']
+        },
+        '鲤鱼的遇险': {
+          theme: '动物寓言',
+          summary: '一直平静生活的鲤鱼遇到危险，被救回后更懂得同伴与家园。',
+          beats: ['小河里生活安逸', '鲤鱼不懂防备', '遭遇捕捞受惊', '同伴重聚流泪'],
+          words: [['清澈', '水干净透明'], ['安逸', '舒服安定'], ['防备', '提前小心'], ['激动', '心情很强烈']],
+          sentence: '清澈见底的小河是鲤鱼们的家。',
+          why: '简单一句写出安全、美好的家园。',
+          questions: ['鲤鱼为什么一开始不懂得害怕？', '经历危险后，它们会怎样生活？']
+        },
+        '眼泪': {
+          theme: '社会与人生',
+          summary: '有人寻找丢失的宝贵东西，最后发现那是同情的眼泪，并想把它送给所有人。',
+          beats: ['有人四处寻找', '快活人不断猜测', '原来是同情的眼泪', '他要把礼物送给大家'],
+          words: [['无休无歇', '不停'], ['叹息', '叹气'], ['宝贵', '很珍贵'], ['礼物', '送人的东西']],
+          sentence: '他第一个要找的就是快活人，因为快活人不相信自己丢失了这样宝贵的一件东西。',
+          why: '设置悬念，让人想知道眼泪为什么宝贵。',
+          questions: ['你什么时候流过眼泪？', '同情的眼泪为什么珍贵？']
+        },
+        '画眉鸟': {
+          theme: '自然与想象',
+          summary: '画眉鸟住在金笼里，后来用歌声安慰辛苦的人们。',
+          beats: ['金笼生活舒适', '画眉被细心照料', '它把歌唱给众人', '劳累的人得到安慰'],
+          words: [['耀眼', '光很强'], ['绸缎', '光滑漂亮的布'], ['灵敏', '反应快'], ['愁苦', '忧愁痛苦']],
+          sentence: '一个黄金的鸟笼里，养着一只画眉。',
+          why: '“黄金”一词写出笼子华贵，也埋下疑问。',
+          questions: ['画眉住得好，就一定快乐吗？', '歌声为什么能让人们忘记劳累？']
+        },
+        '玫瑰和金鱼': {
+          theme: '动物寓言',
+          summary: '玫瑰和金鱼都被“爱”着，却因为离开适合自己的生活而凋谢。',
+          beats: ['玫瑰感谢青年照料', '金鱼感谢女郎照料', '被移离原来的环境', '最后枯萎死去'],
+          words: [['含苞', '花快要开'], ['胸饰', '胸前的装饰'], ['赏赐', '给予的好处'], ['悼歌', '哀悼的歌']],
+          sentence: '含苞的玫瑰开放了，仿佛从睡梦中醒过来。',
+          why: '用“醒过来”写花开，很有生命力。',
+          questions: ['“爱”是不是就是按自己的想法照顾别人？', '玫瑰和金鱼需要的是什么？']
+        },
+        '花园之外': {
+          theme: '社会与人生',
+          summary: '长儿被春天的花园吸引，却始终没有真正进去，只留下怅怅的回望。',
+          beats: ['春景吸引人', '长儿想逛花园', '园门虽开却难进入', '马车远去留下怅惘'],
+          words: [['嫩黄', '浅浅的黄色'], ['倒影', '水中映出的影子'], ['怅怅', '失望的样子'], ['围墙', '挡住内外的墙']],
+          sentence: '春风来了，细细的柳丝上，不知从什么地方送来些嫩黄色。',
+          why: '把春天写得像悄悄送来的礼物。',
+          questions: ['长儿为什么没有真正逛成花园？', '你有没有“看得见却进不去”的经历？']
+        },
+        '祥哥的胡琴': {
+          theme: '幻想与成长',
+          summary: '祥儿用父亲留下的胡琴，向大自然学习，最后用琴声安慰许多人。',
+          beats: ['破屋里住着祥儿母子', '父亲留下胡琴', '大自然教他拉琴', '琴声安慰劳动者'],
+          words: [['窟窿', '洞'], ['嘱咐', '叮嘱'], ['精致', '精巧细致'], ['安慰', '使心里好受']],
+          sentence: '一条碧清的小溪边，有一所又小又破的屋子。',
+          why: '美景和破屋对比，让人想知道里面住着谁。',
+          questions: ['祥儿的琴声为什么打动人？', '你学过什么本领？谁是你的老师？']
+        },
+        '瞎子和聋子': {
+          theme: '社会与人生',
+          summary: '瞎子和聋子希望治好自己，却在互换感官后看见、听见了不想面对的现实。',
+          beats: ['两人都想治疗', '神异风车让他们互换', '新瞎子听见真相', '新聋子看见真相'],
+          words: [['残废', '身体有缺陷'], ['仙丹', '想象中的灵药'], ['神异', '神奇特别'], ['恢复', '变回原状']],
+          sentence: '他们俩一个是瞎子，一个是聋子。',
+          why: '一句简单交代，让后面的互换更清楚。',
+          questions: ['为什么他们最后不敢放手？', '你最珍惜自己的哪一种感觉？']
+        },
+        '克宜的经历': {
+          theme: '社会与人生',
+          summary: '农家孩子克宜听人说都市快乐，经历之后重新看见田野的美好。',
+          beats: ['克宜在田野快乐成长', '都市被说成快乐地', '他走进陌生生活', '重新想起田野'],
+          words: [['农事', '种田的事'], ['肥料', '帮助植物生长的东西'], ['缭乱', '复杂让人看不清'], ['幸福', '快乐满足']],
+          sentence: '克宜是农家的孩子。',
+          why: '开头朴素直接，把主人公放在生活里。',
+          questions: ['你向往城市还是田野？为什么？', '“别人说好”就一定是好吗？']
+        },
+        '跛乞丐': {
+          theme: '社会与人生',
+          summary: '被人嫌弃的老乞丐，曾经是帮助别人送信的人，他的过去让人重新理解他。',
+          beats: ['街上老乞丐被嫌弃', '回忆过去送信', '为帮助别人受伤', '后来成了乞丐'],
+          words: [['蓬乱', '乱蓬蓬'], ['沙哑', '声音不清亮'], ['叨光', '请人帮忙的客气话'], ['脉络', '血管的纹路']],
+          sentence: '街上那个跛乞丐，我们天天看见的，年纪已经很老了。',
+          why: '像聊天一样开头，让人物靠近读者。',
+          questions: ['你知道了他的过去，还会讨厌他吗？', '我们该怎样对待陌生人？']
+        },
+        '快乐的人': {
+          theme: '社会与人生',
+          summary: '快乐的人靠一层透明的幕挡住痛苦，幕被刺破后，他再也不能快乐。',
+          beats: ['他被认为最快乐', '透明幕隔开烦恼', '恶神刺破幕', '他失去快乐'],
+          words: [['透明', '能看见里面'], ['无质', '没有实体'], ['游行', '到处走'], ['刺破', '用尖东西戳破']],
+          sentence: '世界上有快乐的人吗？谁是最快乐的人？',
+          why: '连续发问，让人马上想知道答案。',
+          questions: ['完全看不见痛苦，算真的快乐吗？', '你愿意知道真相吗？为什么？']
+        },
+        '小黄猫的恋爱故事': {
+          theme: '动物寓言',
+          summary: '小黄猫为了恋爱常常独自出门，最后失败，也让孩子尝到孤寂。',
+          beats: ['小黄猫常陪孩子', '它开始独自外出', '孩子感到孤寂', '小黄猫终于失败'],
+          words: [['孤寂', '孤单寂寞'], ['亲昵', '很亲近'], ['异样', '和平常不同'], ['心事', '心里想着的事']],
+          sentence: '孩子很奇怪，这几天里那只小黄猫常常找不到。',
+          why: '一句疑问引出后面的变化。',
+          questions: ['小黄猫为什么让孩子难过？', '朋友有了秘密，你会怎么办？']
+        },
+        '稻草人': {
+          theme: '动物寓言',
+          summary: '稻草人夜里看见许多苦事，心里很想帮忙，却因为不能动而倒下。',
+          beats: ['夜间田野由他守护', '看见老妇遭虫灾', '看见渔妇和病孩子', '想救却不能动而倒下'],
+          words: [['田野', '种田的大片土地'], ['骨架', '支撑身体的架子'], ['详细', '很清楚'], ['嘈杂', '声音杂乱']],
+          sentence: '田野里白天的风景和情形，有诗人把它写成美妙的诗，有画家把它画成生动的画。',
+          why: '先写白天之美，更显出夜里的沉重。',
+          questions: ['稻草人最让你难过的是什么？', '如果你能帮他动一下，会先做什么？']
+        },
+        '牧羊儿': {
+          theme: '动物寓言',
+          summary: '孩子和羊群像家人一样生活，后来草场上只剩下沉默的仙人掌和老榕树。',
+          beats: ['孩子与羊群亲密', '夜里一起做梦', '变故突然发生', '草场变得空寂'],
+          words: [['草场', '长草的地方'], ['亲热', '亲近热情'], ['叹息', '叹气'], ['默默', '不出声']],
+          sentence: '草场的一角有一座小屋子，住着一个孩子和三十多头羊。',
+          why: '一句话写出一个温暖的小世界。',
+          questions: ['孩子和羊为什么像一家人？', '结尾为什么让人难过？']
+        },
+        '聪明的野牛': {
+          theme: '动物寓言',
+          summary: '野牛收到城市同族的邀请，保持警惕后发现城市生活并不自由。',
+          beats: ['树林里野牛快乐', '收到城市来信', '发现城市牛被束缚', '回到树林生活'],
+          words: [['成群结队', '一群一群'], ['邮差', '送信的人'], ['束缚', '被捆住不自由'], ['安适', '舒服安定']],
+          sentence: '在很远很远的树林子里，住着一群野牛。',
+          why: '“很远很远”让故事像传说一样开始。',
+          questions: ['野牛“聪明”在哪里？', '面对邀请，该怎样判断？']
+        },
+        '古代英雄的石像': {
+          theme: '幻想与成长',
+          summary: '石像因被人崇拜而骄傲，最后倒塌，和石块一起铺成真正有用的路。',
+          beats: ['大家雕刻英雄石像', '石像渐渐骄傲', '石块说出不同看法', '一起铺成真实的路'],
+          words: [['纪念', '记住并尊敬'], ['骄傲', '自以为了不起'], ['崇拜', '非常敬佩'], ['真实', '真正实在']],
+          sentence: '为了纪念一位古代的英雄，大家请雕刻家给这位英雄雕一个石像。',
+          why: '开头交代事情起因，清楚明白。',
+          questions: ['石像为什么骄傲？', '“铺成路”为什么比“被崇拜”更有意义？']
+        },
+        '书的夜话': {
+          theme: '社会与人生',
+          summary: '月光下的书店里，书们说起自己的主人，最后破书为主人的命运叹息。',
+          beats: ['店主熄灯睡觉', '月光照进店堂', '书们互相讲述', '破书发出叹息'],
+          words: [['店堂', '商店里面'], ['神奇', '奇妙特别'], ['朴素', '不华丽'], ['伤悼', '悲伤怀念']],
+          sentence: '年老的店主吹熄了灯，一步一步走上楼梯，预备去睡了。',
+          why: '安静的开头，为后面的“夜话”做准备。',
+          questions: ['如果书会说话，它会讲什么？', '你最想和哪本书聊天？']
+        },
+        '皇帝的新衣': {
+          theme: '社会与人生',
+          summary: '叶圣陶接着安徒生写下去：众人仍不敢说真话，最后人民不再害怕皇帝。',
+          beats: ['重讲骗子织衣', '众人假装看得见', '孩子说出真话', '人民站到一边'],
+          words: [['骗子', '骗人的人'], ['称职', '配得上职位'], ['大礼', '隆重仪式'], ['瘫倒', '软倒在地']],
+          sentence: '从前安徒生写过一篇故事，叫《皇帝的新衣》，想来看过的人很不少。',
+          why: '从读者熟悉的故事接起，容易理解。',
+          questions: ['为什么大人不敢说真话？', '说真话需要什么勇气？']
+        },
+        '蚕和蚂蚁': {
+          theme: '动物寓言',
+          summary: '蚕只会吃桑叶，听见蚂蚁唱“工作”的歌后，明白了工作的意义。',
+          beats: ['蚕忙着吃桑叶', '蚂蚁唱歌工作', '蚕开始思考', '它终于相信工作有意义'],
+          words: [['脉络', '叶子的纹路'], ['紧急', '很急'], ['赞美', '夸奖'], ['道理', '明白的道理']],
+          sentence: '撒撒，撒，像秋天细雨的声音，所有的蚕都在那里吃桑叶。',
+          why: '用声音开头，像把读者带到蚕房里。',
+          questions: ['“工作”和“白做”有什么不同？', '你做过什么有意义的事？']
+        },
+        '熊夫人幼稚园': {
+          theme: '动物寓言',
+          summary: '熊夫人不知道该按哪个孩子的希望来教，最后关掉幼稚园。',
+          beats: ['连环画引出幼稚园', '孩子们各说希望', '熊夫人拿不定主意', '牌子被摘下'],
+          words: [['连环画', '连续的小画故事'], ['淘气', '调皮'], ['训诫', '教导告诫'], ['拿定主意', '做出决定']],
+          sentence: '现在讲的是那个幼稚园最末了的故事。',
+          why: '“最末了”让故事带一点舍不得的感觉。',
+          questions: ['如果你在幼稚园，会希望学什么？', '为什么不能胡乱教下去？']
+        },
+        '月姑娘的亲事': {
+          theme: '自然与想象',
+          summary: '月姑娘想找最有用的丈夫，嫌太阳无用，最后默默同意月下老人的建议。',
+          beats: ['月姑娘要挑丈夫', '她嫌太阳无用', '月下老人提出建议', '月姑娘默默同意'],
+          words: [['亲事', '婚事'], ['懦弱', '软弱'], ['呆呆', '不灵活'], ['建议', '提出的办法']],
+          sentence: '月姑娘要挑选一个最有用的丈夫。',
+          why: '一句话点出故事的核心问题。',
+          questions: ['“有用”应该怎样判断？', '你同意月姑娘的选择吗？']
+        },
+        '“鸟言兽语”': {
+          theme: '社会与人生',
+          summary: '麻雀和松鼠谈起人类的世界，听见战争和逃难，担心彼此的命运。',
+          beats: ['麻雀松鼠相遇', '交换新闻', '听见战争与逃难', '担心朋友安危'],
+          words: [['新闻', '新消息'], ['逃难', '离开家乡躲灾难'], ['镇静', '不慌张'], ['血肉模糊', '场面很惨']],
+          sentence: '一只麻雀和一只松鼠在一棵柏树上遇见了。',
+          why: '用动物对话开头，让沉重话题更容易进入。',
+          questions: ['动物眼中的人类世界是什么样的？', '读完这篇，你想对战争说什么？']
+        }
+      };
+
+      var source = document.getElementById('book-markdown').textContent.trim();
       var lines = source.split(/\r?\n/);
       var sections = [];
-      var current = { title: "开篇", key: "start", lines: [] };
+      var current = { title: '开篇', key: 'start', lines: [] };
 
       function esc(value) {
         return String(value).replace(/[&<>"']/g, function (c) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
         });
       }
 
+      function escMermaid(value) {
+        return String(value).replace(/"/g, '#quot;').replace(/\[/g, '（').replace(/\]/g, '）').replace(/\|/g, '／');
+      }
+
       function slug(value) {
-        return String(value).toLowerCase().replace(/[^\w\u4e00-\u9fff]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+        return String(value).toLowerCase().replace(/[^\w\u4e00-\u9fff]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
       }
 
       function saveCurrent() {
-        var text = current.lines.join("\n").trim();
-        if (text) {
-          sections.push({ title: current.title, key: current.key, lines: [text] });
-        }
+        var text = current.lines.join('\n').trim();
+        if (text) sections.push({ title: current.title, key: slug(current.title), lines: current.lines.slice() });
       }
 
       lines.forEach(function (raw) {
@@ -2799,12 +3225,10 @@ flowchart TD
 
         if (match) {
           var title = match[1].trim();
-
           if (/道：$/.test(title)) {
-            current.lines.push("**" + title + "**", "");
+            current.lines.push('**' + title + '**', '');
             return;
           }
-
           saveCurrent();
           current = { title: title, key: slug(title), lines: [] };
           return;
@@ -2815,97 +3239,217 @@ flowchart TD
       });
       saveCurrent();
 
+      function noteFor(section) {
+        return notes[section.title] || {
+          theme: '其他',
+          summary: '读一读这一篇，看看它讲了什么。',
+          beats: ['故事开始', '发生冲突', '解决问题', '留下思考'],
+          words: [['童话', '想象出来的故事'], ['故事', '有情节的叙述']],
+          sentence: '读完后，把最打动你的句子抄下来。',
+          why: '好句要自己慢慢发现。',
+          questions: ['这一篇主要讲了什么？', '你最喜欢哪一句？']
+        };
+      }
+
+      function extractImages(lines) {
+        var images = [];
+        lines.forEach(function (line) {
+          var match = line.trim().match(/^!\[[^\]]*\]\(([^)]+)\)$/);
+          if (match) images.push(match[1]);
+        });
+        return images;
+      }
+
+      function textLines(lines) {
+        return lines.filter(function (line) {
+          return !/^!\[[^\]]*\]\(([^)]+)\)$/.test(line.trim());
+        });
+      }
+
+      function noteSearchText(note) {
+        return [
+          note.theme,
+          note.summary,
+          note.beats.join(' '),
+          note.words.map(function (w) { return w[0] + ' ' + w[1]; }).join(' '),
+          note.sentence,
+          note.questions.join(' ')
+        ].join(' ').toLowerCase();
+      }
+
+      function flowHtml(note) {
+        var beats = note.beats || [];
+        if (!beats.length) return '';
+        var body = beats.map(function (beat, i) {
+          return 'n' + i + '["' + escMermaid(beat) + '"]';
+        }).join('\n');
+        var chain = beats.map(function (_, i) { return 'n' + i; }).join(' --> ');
+        return '<pre class="mermaid mini-flow">' + body + '\n' + chain + '</pre>';
+      }
+
+      function sectionsHtml(note) {
+        var beats = note.beats || [];
+        var defs = [
+          { name: '小节一 · 开头', focus: beats[0] || '故事开始', ask: '这一节先把谁放在什么地方？你读到了什么气氛？' },
+          { name: '小节二 · 发展', focus: (beats[1] || '') + ' → ' + (beats[2] || ''), ask: '主人公遇到了什么难题？它怎样选择？' },
+          { name: '小节三 · 结尾', focus: beats[beats.length - 1] || '故事结束', ask: '结尾和开头比，有什么变化？你有什么感觉？' }
+        ];
+        return defs.map(function (d) {
+          return '<div class="mini"><h4>' + esc(d.name) + '</h4>' +
+            '<p><b>写了什么：</b>' + esc(d.focus) + '</p>' +
+            '<p class="ask"><b>想一想：</b>' + esc(d.ask) + '</p></div>';
+        }).join('');
+      }
+
+      function wordsHtml(note) {
+        return (note.words || []).map(function (w) {
+          return '<span class="word"><b>' + esc(w[0]) + '</b><small>' + esc(w[1]) + '</small></span>';
+        }).join('');
+      }
+
+      function questionsHtml(note) {
+        return (note.questions || []).map(function (q) {
+          return '<li>' + esc(q) + '</li>';
+        }).join('');
+      }
+
+      function imagesHtml(images) {
+        return images.map(function (url) {
+          return '<img src="' + esc(url) + '" alt="本章插图" loading="lazy" />';
+        }).join('');
+      }
+
       if (window.marked) marked.setOptions({ gfm: true, breaks: true });
 
-      var book = document.getElementById("book");
-      var toc = document.getElementById("toc");
+      var book = document.getElementById('book');
+      var toc = document.getElementById('toc');
       var navButtons = [];
 
       sections.forEach(function (section, index) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.dataset.target = "sec-" + section.key;
-        button.textContent = String(index + 1).padStart(2, "0") + " " + section.title;
-        button.addEventListener("click", function () {
+        var note = noteFor(section);
+        var images = extractImages(section.lines);
+        var plainLines = textLines(section.lines);
+        var bodyHtml = window.marked
+          ? marked.parse(plainLines.join('\n'))
+          : '<pre>' + esc(plainLines.join('\n')) + '</pre>';
+
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.target = 'sec-' + section.key;
+        button.textContent = String(index + 1).padStart(2, '0') + ' ' + section.title + (images.length ? ' 📷' : '');
+        button.addEventListener('click', function () {
           var target = document.getElementById(button.dataset.target);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         toc.appendChild(button);
         navButtons.push(button);
 
-        var card = document.createElement("section");
-        card.className = "card";
-        card.id = "sec-" + section.key;
-        card.dataset.text = (section.title + " " + section.lines.join(" ")).toLowerCase();
-
-        var bodyHtml = window.marked
-          ? marked.parse(section.lines.join("\n"))
-          : "<pre>" + esc(section.lines.join("\n")) + "</pre>";
+        var card = document.createElement('section');
+        card.className = 'card';
+        card.id = 'sec-' + section.key;
+        card.dataset.text = (section.title + ' ' + plainLines.join(' ') + ' ' + noteSearchText(note)).toLowerCase();
 
         card.innerHTML =
           '<div class="card-head">' +
-            "<div>" +
+            '<div>' +
               '<div class="kicker">' +
-                String(index + 1).padStart(2, "0") +
-                ' · <span class="tag">童话</span>' +
-              "</div>" +
-              "<h2>" + esc(section.title) + "</h2>" +
-            "</div>" +
-            '<button class="fold" type="button" aria-expanded="true">收起</button>' +
-          "</div>" +
-          '<div class="card-body markdown-body">' + bodyHtml + "</div>";
+                String(index + 1).padStart(2, '0') +
+                ' · <span class="tag">' + esc(note.theme) + '</span>' +
+                (images.length ? '<span class="tag blue">📷 ' + images.length + ' 张插图</span>' : '') +
+              '</div>' +
+              '<h2>' + esc(section.title) + '</h2>' +
+            '</div>' +
+            '<button class="fold" type="button" aria-expanded="true">收起正文</button>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="lead"><b>一句话梗概：</b>' + esc(note.summary) + '</div>' +
+
+            '<details class="sub" open>' +
+              '<summary>故事走向</summary>' +
+              '<div class="sub-body">' + flowHtml(note) + '</div>' +
+            '</details>' +
+
+            '<details class="sub" open>' +
+              '<summary>小节分析</summary>' +
+              '<div class="sub-body"><div class="three">' + sectionsHtml(note) + '</div></div>' +
+            '</details>' +
+
+            '<details class="sub" open>' +
+              '<summary>好词好句积累</summary>' +
+              '<div class="sub-body">' +
+                '<div class="words">' + wordsHtml(note) + '</div>' +
+                '<blockquote class="quote">“' + esc(note.sentence) + '”' +
+                  '<div class="why">为什么好：' + esc(note.why) + '</div>' +
+                '</blockquote>' +
+              '</div>' +
+            '</details>' +
+
+            '<details class="sub" open>' +
+              '<summary>问题思考</summary>' +
+              '<div class="sub-body"><ol class="questions">' + questionsHtml(note) + '</ol></div>' +
+            '</details>' +
+
+            (images.length
+              ? '<details class="sub" open><summary>本章插图</summary><div class="sub-body"><div class="gallery">' + imagesHtml(images) + '</div></div></details>'
+              : '') +
+
+            '<details class="sub">' +
+              '<summary>读原文（Markdown 渲染）</summary>' +
+              '<div class="sub-body markdown-body">' + bodyHtml + '</div>' +
+            '</details>' +
+          '</div>';
 
         book.appendChild(card);
       });
 
-      document.querySelectorAll(".fold").forEach(function (button) {
-        button.addEventListener("click", function () {
-          var body = button.closest(".card").querySelector(".card-body");
+      document.querySelectorAll('.fold').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var body = button.closest('.card').querySelector('.card-body');
           var willHide = !body.hidden;
           body.hidden = willHide;
-          button.textContent = willHide ? "展开" : "收起";
-          button.setAttribute("aria-expanded", String(!willHide));
+          button.textContent = willHide ? '展开正文' : '收起正文';
+          button.setAttribute('aria-expanded', String(!willHide));
         });
       });
 
       function setAll(hidden) {
-        document.querySelectorAll(".card-body").forEach(function (body) { body.hidden = hidden; });
-        document.querySelectorAll(".fold").forEach(function (button) {
-          button.textContent = hidden ? "展开" : "收起";
-          button.setAttribute("aria-expanded", String(!hidden));
+        document.querySelectorAll('.card-body').forEach(function (body) { body.hidden = hidden; });
+        document.querySelectorAll('.fold').forEach(function (button) {
+          button.textContent = hidden ? '展开正文' : '收起正文';
+          button.setAttribute('aria-expanded', String(!hidden));
         });
       }
 
-      document.getElementById("expandAll").addEventListener("click", function () { setAll(false); });
-      document.getElementById("collapseAll").addEventListener("click", function () { setAll(true); });
+      document.getElementById('expandAll').addEventListener('click', function () { setAll(false); });
+      document.getElementById('collapseAll').addEventListener('click', function () { setAll(true); });
 
-      document.getElementById("search").addEventListener("input", function (event) {
+      document.getElementById('search').addEventListener('input', function (event) {
         var query = event.target.value.trim().toLowerCase();
-        document.querySelectorAll(".card").forEach(function (card) {
+        document.querySelectorAll('.card').forEach(function (card) {
           card.hidden = !!query && card.dataset.text.indexOf(query) === -1;
         });
       });
 
       function activate(id) {
         navButtons.forEach(function (button) {
-          button.classList.toggle("active", button.dataset.target === id);
+          button.classList.toggle('active', button.dataset.target === id);
         });
       }
 
-      if ("IntersectionObserver" in window) {
+      if ('IntersectionObserver' in window) {
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) activate(entry.target.id);
           });
-        }, { rootMargin: "-15% 0px -75% 0px" });
-        document.querySelectorAll(".card").forEach(function (card) { observer.observe(card); });
+        }, { rootMargin: '-15% 0px -75% 0px' });
+        document.querySelectorAll('.card').forEach(function (card) { observer.observe(card); });
       }
 
-      var toTop = document.getElementById("toTop");
-      window.addEventListener("scroll", function () { toTop.hidden = window.scrollY < 400; });
-      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      var toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', function () { toTop.hidden = window.scrollY < 400; });
+      toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-      if (window.mermaid) mermaid.initialize({ startOnLoad: true, theme: "default" });
+      if (window.mermaid) mermaid.initialize({ startOnLoad: true, theme: 'default' });
     })();
   </script>
 </body>
