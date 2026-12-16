@@ -5,546 +5,1124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Book Study · The Third Mushroom</title>
   <style>
-    :root{--bg:#f6f8fc;--card:#fff;--ink:#1f2937;--muted:#64748b;--brand:#2563eb;--soft:#eff6ff;--line:#e5e7eb;--warm:#fff7ed;--accent:#b45309}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.75}
-    a{color:var(--brand)}
-    .hero{background:linear-gradient(135deg,#1e3a5f 0%,#4f8a6a 100%);color:#fff;padding:44px 20px}
-    .wrap{max-width:1120px;margin:0 auto}
-    .eyebrow{margin:0 0 8px;font-size:13px;letter-spacing:.1em;opacity:.85}
-    h1{margin:0 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.15}
-    .sub{margin:0;font-size:18px;opacity:.92}
-    .meta{margin-top:10px;font-size:14px;opacity:.85}
-    .actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
-    .btn{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-size:14px;background:rgba(255,255,255,.08);cursor:pointer}
-    .btn.primary{background:#fff;color:#24543e;border-color:#fff;font-weight:700}
-    .layout{max-width:1120px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
-    .side{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-height:calc(100vh - 32px);overflow:auto}
-    .side h3{margin:0 0 10px;font-size:16px}
-    .side a{display:block;padding:7px 9px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
-    .side a:hover{background:var(--soft);color:var(--brand)}
-    .panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
-    .panel h2,.card h2{margin-top:0}
-    .kicker{color:var(--muted);font-size:12px;margin-bottom:4px}
-    .tag{display:inline-block;background:var(--soft);color:var(--brand);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px}
-    .tag.warm{background:var(--warm);color:var(--accent)}
-    .cover-grid{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
-    .cover-grid img{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
-    .muted{color:var(--muted)}
-    .mermaid{background:#f8fafc;border-radius:12px;padding:12px;overflow:auto}
-    table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
-    th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
-    th{background:#f8fafc}
-    .day-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
-    .pill{background:#ecfdf5;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
-    details{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
-    details>summary{cursor:pointer;padding:10px 12px;background:#f8fafc;font-weight:700;color:#334155;list-style:none}
-    details>summary::-webkit-details-marker{display:none}
-    details>summary::before{content:"▸ ";color:var(--brand)}
-    details[open]>summary::before{content:"▾ "}
-    .box{padding:14px}
-    .excerpt{background:#fbfdff;border:1px solid #dbeafe;border-radius:12px;padding:14px;margin:10px 0}
-    .excerpt .en{font-size:15px;line-height:1.85}
-    .excerpt .en p{margin:0 0 10px}
-    .excerpt .note{font-size:13px;color:var(--muted);margin-top:8px}
-    .vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
-    .v{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
-    .v b{color:#0f172a}
-    .v span{color:var(--brand);font-weight:700;margin-left:6px}
-    .v small{display:block;color:var(--muted);margin-top:2px}
-    .q-list{margin:0;padding-left:20px}
-    .q-list li{margin:8px 0}
-    .result{margin-top:10px;font-weight:700;color:#166534}
-    .prompt{background:var(--warm);border-left:4px solid #f59e0b;padding:10px 12px;border-radius:0 10px 10px 0}
-    @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.cover-grid{grid-template-columns:1fr}.cover-grid img{max-width:260px}}
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --brand: #2563eb;
+      --brand-soft: #eff6ff;
+      --line: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: var(--brand); }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: #fff;
+      padding: 54px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: .12em;
+      opacity: .85;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.15;
+    }
+
+    .sub {
+      margin: 0 0 12px;
+      font-size: 18px;
+      opacity: .92;
+    }
+
+    .meta {
+      font-size: 14px;
+      opacity: .82;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.55);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .btn.primary {
+      background: #fff;
+      color: #1d4ed8;
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .side {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .side-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    #toc button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    #toc button:hover,
+    #toc button.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .side-tools {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .side-tools button,
+    .fold {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .side-tools button {
+      flex: 1;
+    }
+
+    .side-tools button:hover,
+    .fold:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .search-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .panel,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+    }
+
+    .panel h2,
+    .card h2 {
+      margin-top: 0;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .mermaid {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      overflow: auto;
+      font-size: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-head h2 {
+      margin: 5px 0 0;
+      font-size: 21px;
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    .page-chip {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .markdown-body p {
+      margin: 10px 0;
+    }
+
+    .markdown-body h3 {
+      color: #1e40af;
+      font-size: 18px;
+      margin: 18px 0 6px;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 14px auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--brand);
+      background: var(--brand-soft);
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .markdown-body th { background: #f8fafc; }
+
+    code {
+      background: #f1f5f9;
+      border-radius: 5px;
+      padding: 2px 5px;
+    }
+
+    .card[hidden] { display: none; }
+
+    .study {
+      margin-top: 18px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #f8fbff;
+      overflow: hidden;
+    }
+
+    .study > summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      list-style: none;
+    }
+
+    .study > summary::-webkit-details-marker { display: none; }
+
+    .study > summary::before {
+      content: "? ";
+      display: inline-block;
+      transition: transform .15s ease;
+    }
+
+    .study[open] > summary::before { transform: rotate(90deg); }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .study-block {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .study-block.wide { grid-column: 1 / -1; }
+
+    .study-block h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #1e40af;
+    }
+
+    .study-block p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .zh-translation {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .words { display: grid; gap: 6px; }
+
+    .word {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 8px;
+      align-items: baseline;
+      font-size: 14px;
+    }
+
+    .word b { color: #111827; }
+    .word span { color: var(--brand); font-weight: 700; }
+    .word small { grid-column: 1 / -1; color: var(--muted); }
+
+    .questions {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .questions li { margin: 4px 0; }
+
+    .btn-inline {
+      display: inline-block;
+      border: 1px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .result {
+      margin-top: 10px;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    #toTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--brand);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; max-height: none; }
+      .hero { padding: 36px 18px; }
+      .study-grid { grid-template-columns: 1fr; }
+      .study-block.wide { grid-column: auto; }
+    }
   </style>
 </head>
 <body>
   <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Book Study Page · HTML + Markdown + Mermaid</p>
+    <div class="hero-inner">
+      <p class="eyebrow">Book Study · HTML + Markdown + Mermaid</p>
       <h1>The Third Mushroom</h1>
-      <p class="sub">A simple 6-day reading plan: read the story, think like a scientist.</p>
-      <div class="meta">By Jennifer L. Holm · Children's novel · English excerpts + vocab notes + discussion</div>
+      <p class="sub">Read the story like a scientist: ask questions, collect data, and learn from surprises.</p>
+      <div class="meta">Jennifer L. Holm · Children's novel · English-first study page</div>
       <div class="actions">
-        <a class="btn primary" href="#plan">Start the Reading Plan</a>
-        <a class="btn" href="#day1">Go to Day 1</a>
-        <a class="btn" href="./The-Third-Mushroom.md">Open Full Markdown</a>
-        <a class="btn" href="../../index.html">Back to Shelf</a>
+        <a class="btn primary" href="#map">See the whole book map</a>
+        <a class="btn" href="./The-Third-Mushroom.md">Open full Markdown</a>
+        <a class="btn" href="../../index.html">Back to bookshelf</a>
       </div>
     </div>
   </header>
 
   <div class="layout">
     <aside class="side">
-      <h3>Navigation</h3>
-      <a href="#cover">Cover</a>
-      <a href="#plan">Summary + Reading Plan</a>
-      <a href="#characters">Character Map</a>
-      <a href="#day1">Day 1: The Mushroom War</a>
-      <a href="#day2">Day 2: Names and Clues</a>
-      <a href="#day3">Day 3: The Waiting Game</a>
-      <a href="#day4">Day 4: A Normal Night Out</a>
-      <a href="#day5">Day 5: No Prize, Still Science</a>
-      <a href="#day6">Day 6: An Interesting Result</a>
-      <a href="#quiz">Quick Quiz (10)</a>
-      <a href="#retell">Guided Retelling</a>
-      <a href="#answers">Answer Key</a>
+      <div class="side-title">Contents</div>
+      <nav id="toc"></nav>
+      <div class="side-tools">
+        <button id="expandAll" type="button">Expand all</button>
+        <button id="collapseAll" type="button">Collapse all</button>
+      </div>
+      <div class="side-tools">
+        <button id="toggleStudy" type="button">Hide study notes</button>
+      </div>
+      <label class="search-label" for="search">Search this page</label>
+      <input id="search" type="search" placeholder="Try: axolotl / penicillin / result" />
     </aside>
 
     <main>
-      <section id="cover" class="panel">
-        <div class="kicker">Cover</div>
-        <div class="cover-grid">
-          <img src="https://cdn-mineru.openxlab.org.cn/result/2026-12-16/5beef094-8c81-4dbb-a323-871228d39cfe/2e7a0e4798d3fcc4e5ce1ad319708bc5fc4d34f6bce844b1fecb8e39660d6846.jpg" alt="The Third Mushroom cover image" />
-          <div>
-            <h2 style="margin-bottom:8px;">The Third Mushroom</h2>
-            <p><span class="tag">English Novel</span><span class="tag warm">Science</span><span class="tag">Family &amp; Growing Up</span></p>
-            <p><b>Author:</b> Jennifer L. Holm</p>
-            <p><b>Good for:</b> Readers who like school stories, family stories, and science experiments.</p>
-            <p><b>One-line hook:</b> Ellie's grandpa Melvin is a famous scientist in the body of a 14-year-old boy. When a strange specimen shows up, Ellie learns that experiments, failures, and surprises are all part of real science.</p>
-            <p class="muted">Note: This page is for study use. It includes short excerpts, not the full book text.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="plan" class="panel">
-        <h2>Story Summary + Reading Plan</h2>
-        <p><b>Summary:</b> Seventh-grader Ellie is surprised when her grandfather Melvin comes back home. Melvin once used a rare jellyfish to reverse aging, so now he looks like a teenager. He brings a mysterious axolotl specimen, and Ellie suggests using it for a science fair project. They feed the specimen to fruit flies and wait for a change, but nothing seems to happen. The “boring” experiment teaches Ellie an important lesson: data matters, patience matters, and accidents can lead to discoveries like penicillin. In the end, Melvin and Ellie uncover an <i>interesting result</i> that changes everything.</p>
-
-        <pre class="mermaid">
-flowchart LR
-  A[Day 1<br/>Meet Ellie & Melvin] --> B[Day 2<br/>Name the specimen]
-  B --> C[Day 3<br/>Run the experiment]
-  C --> D[Day 4<br/>Science in real life]
-  D --> E[Day 5<br/>The science fair]
-  E --> F[Day 6<br/>The big result]
-  F --> G[Quiz + Retell]
-        </pre>
-
-        <table>
-          <thead><tr><th>Day</th><th>Reading Focus</th><th>Guiding Question</th></tr></thead>
-          <tbody>
-            <tr><td>Day 1</td><td>Meet the narrator and the family voice</td><td>What makes Ellie’s voice funny and real?</td></tr>
-            <tr><td>Day 2</td><td>Learn how scientists name and study living things</td><td>Why do names and evidence matter?</td></tr>
-            <tr><td>Day 3</td><td>Understand hypothesis, data, and patience</td><td>Can “nothing happened” still teach us something?</td></tr>
-            <tr><td>Day 4</td><td>See Melvin as a person, not just a scientist</td><td>How do small moments build character?</td></tr>
-            <tr><td>Day 5</td><td>Face disappointment at the science fair</td><td>Is a prize the only sign of success?</td></tr>
-            <tr><td>Day 6</td><td>Discover the meaning of the result</td><td>What does the experiment really show?</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="characters" class="panel">
-        <h2>Character Map</h2>
+      <section id="map" class="panel">
+        <h2>The whole book in one map</h2>
+        <p>Use this map first. The story is simple: a strange specimen, an experiment, a boring wait, and one surprising result.</p>
         <pre class="mermaid">
 flowchart TD
-  Ellie[Ellie<br/>7th grade narrator] --> Melvin[Melvin<br/>Grandpa scientist<br/>looks 14]
-  Ellie --> Mom[Mom<br/>Theater teacher]
-  Ellie --> Raj[Raj<br/>Best friend<br/>knows the secret]
-  Ellie --> Brianna[Brianna<br/>Old friend]
-  Melvin --> Ben[Ben<br/>Mom's boyfriend<br/>very into safety]
-  Ellie --> Ham[Mr. Ham<br/>Science teacher]
-  Melvin --> Specimen[Axolotl specimen<br/>mystery]
+    A["Ellie meets Melvin again"] --> B["A strange axolotl specimen"]
+    B --> C["Name it: genus and species"]
+    C --> D["Design a science fair experiment"]
+    D --> E["Feed the specimen to fruit flies"]
+    E --> F["Nothing exciting happens"]
+    F --> G["Learn from penicillin story"]
+    G --> H["An interesting result appears"]
+    H --> I["Ellie learns about data and patience"]
         </pre>
-        <table>
-          <thead><tr><th>Character</th><th>Who they are</th><th>Key traits</th><th>What to notice</th></tr></thead>
-          <tbody>
-            <tr><td>Ellie</td><td>Main character / narrator</td><td>Curious, observant, thoughtful</td><td>How does she ask science-like questions?</td></tr>
-            <tr><td>Melvin</td><td>Ellie’s grandfather</td><td>Brilliant, stubborn, funny, science-obsessed</td><td>Why does he care so much about data?</td></tr>
-            <tr><td>Mom</td><td>Ellie’s mother</td><td>Caring, dramatic, practical</td><td>How is she different from Melvin?</td></tr>
-            <tr><td>Raj</td><td>Ellie’s friend</td><td>Loyal, calm, supportive</td><td>Why is it important that he knows the secret?</td></tr>
-            <tr><td>Brianna</td><td>Ellie’s old friend</td><td>Friendly, observant</td><td>How do old friendships change over time?</td></tr>
-            <tr><td>Mr. Ham</td><td>Science teacher</td><td>Encouraging, playful</td><td>How does he push the story toward the science fair?</td></tr>
-          </tbody>
-        </table>
       </section>
 
-      <section id="day1" class="card">
-        <div class="day-head">
-          <div>
-            <div class="kicker">6-Day Reading · Day 1</div>
-            <h2>The Mushroom War: A funny beginning</h2>
-          </div>
-          <span class="pill">Guide + Excerpt + Vocab + Chat</span>
-        </div>
-        <details open>
-          <summary>Guide Page</summary>
-          <div class="box">
-            <p><b>Today's goal:</b> Meet Ellie and understand her voice.</p>
-            <p><b>Before reading:</b> Is there a food you really dislike? Did adults ever ask you to “just try it”?</p>
-            <p><b>Focus:</b> First-person narration (“I”), humor, and small details.</p>
-          </div>
-        </details>
-        <details open>
-          <summary>English Excerpt + Vocab Notes</summary>
-          <div class="box">
-            <div class="excerpt">
-              <div class="en">
-                <p><i>Excerpt from “Mushroom War”</i></p>
-                <p>Maybe it’s because I’m an only child, but my parents have always been a little obsessed with my eating. ... I’m a pretty good eater.</p>
-                <p>My parents agree that I’ve never been really picky except when it comes to one thing.</p>
-                <p>Mushrooms.</p>
-                <p>The first time I tried a mushroom ... there were weird brown chunks. It tasted awful. Like dirt.</p>
-                <p>Then and there I resolved never to eat another mushroom.</p>
-                <p>That’s when the Mushroom War started.</p>
-              </div>
-              <div class="note">Short excerpt for study use. Ellipses (...) show omitted lines.</div>
-            </div>
-            <div class="vocab">
-              <div class="v"><b>only child</b><span>独生子女</span><small>A child with no brothers or sisters.</small></div>
-              <div class="v"><b>obsessed with</b><span>过于执着</span><small>Thinking about something too much.</small></div>
-              <div class="v"><b>picky</b><span>挑食的</span><small>Hard to please about food.</small></div>
-              <div class="v"><b>texture</b><span>口感</span><small>How food feels in your mouth.</small></div>
-              <div class="v"><b>resolved</b><span>下定决心</span><small>Made a firm decision.</small></div>
-            </div>
-          </div>
-        </details>
-        <details open>
-          <summary>After-Reading Chat</summary>
-          <div class="box">
-            <ol class="q-list">
-              <li>Why does Ellie hate mushrooms? Is it the taste, the texture, or both?</li>
-              <li>Why is “Mushroom War” a funny title for a family disagreement?</li>
-              <li>What does this opening tell you about Ellie’s personality?</li>
-            </ol>
-          </div>
-        </details>
-      </section>
-
-      <section id="day2" class="card">
-        <div class="day-head">
-          <div>
-            <div class="kicker">6-Day Reading · Day 2</div>
-            <h2>Genus and Species: Naming helps us understand</h2>
-          </div>
-          <span class="pill">Guide + Excerpt + Vocab + Chat</span>
-        </div>
-        <details open>
-          <summary>Guide Page</summary>
-          <div class="box">
-            <p><b>Today's goal:</b> See how scientists investigate a mystery.</p>
-            <p><b>Before reading:</b> Why do animals and plants have scientific names?</p>
-            <p><b>Focus:</b> Evidence, classification, and asking better questions.</p>
-          </div>
-        </details>
-        <details open>
-          <summary>English Excerpt + Vocab Notes</summary>
-          <div class="box">
-            <div class="excerpt">
-              <div class="en">
-                <p><i>Excerpt from “Genus and Species”</i></p>
-                <p>“The internet is full of false information,” he insists. “Nothing is vetted. I trust books.”</p>
-                <p>“Genus and species are what scientists use to name living things. Genus is the category, and species is the classification. Naming is important. Without proper names, there’s no order in the universe.”</p>
-                <p>“In any event, I believe our specimen is, in fact, an axolotl.”</p>
-                <p>“But what about the extra legs?”</p>
-                <p>He shakes his head. “They could be either a genetic variation or an environmental variation.”</p>
-              </div>
-              <div class="note">Short excerpt for study use.</div>
-            </div>
-            <div class="vocab">
-              <div class="v"><b>vetted</b><span>经过核查</span><small>Checked carefully for accuracy.</small></div>
-              <div class="v"><b>genus</b><span>属</span><small>A larger biological group.</small></div>
-              <div class="v"><b>species</b><span>种</span><small>A more specific biological group.</small></div>
-              <div class="v"><b>specimen</b><span>标本</span><small>A sample used for study.</small></div>
-              <div class="v"><b>variation</b><span>变异/差异</span><small>A difference from what is usual.</small></div>
-            </div>
-          </div>
-        </details>
-        <details open>
-          <summary>After-Reading Chat</summary>
-          <div class="box">
-            <ol class="q-list">
-              <li>Why does Melvin trust books more than random internet information?</li>
-              <li>How could unclear names cause problems in science?</li>
-              <li>What are two possible explanations for the axolotl’s extra legs?</li>
-            </ol>
-          </div>
-        </details>
-      </section>
-
-      <section id="day3" class="card">
-        <div class="day-head">
-          <div>
-            <div class="kicker">6-Day Reading · Day 3</div>
-            <h2>Accidental Mold: Boring can still be important</h2>
-          </div>
-          <span class="pill">Guide + Excerpt + Vocab + Chat</span>
-        </div>
-        <details open>
-          <summary>Guide Page</summary>
-          <div class="box">
-            <p><b>Today's goal:</b> Learn the value of patience, data, and accidents in science.</p>
-            <p><b>Before reading:</b> If your experiment doesn’t “explode,” is it a failure?</p>
-            <p><b>Focus:</b> Hypothesis, data, conclusion, and the penicillin story.</p>
-          </div>
-        </details>
-        <details open>
-          <summary>English Excerpt + Vocab Notes</summary>
-          <div class="box">
-            <div class="excerpt">
-              <div class="en">
-                <p><i>Excerpt from “Accidental Mold”</i></p>
-                <p>“This is so boring.”</p>
-                <p>“Hollywood always gets science wrong,” he scoffs. “They want explosions and puffs of smoke!”</p>
-                <p>“The point of having a hypothesis is not to be right. It’s about the data. Sometimes the data takes you in a direction you never imagined, and you have an interesting result. Like with penicillin.”</p>
-                <p>“Alexander Fleming was growing bacteria in petri dishes and didn’t bother to clean them before he went on vacation. When he returned to his lab, the bacteria had been replaced by mold. The accidental mold—penicillin—had killed the bacteria.”</p>
-                <p>“Good scientists learn from their data.”</p>
-              </div>
-              <div class="note">Short excerpt for study use.</div>
-            </div>
-            <div class="vocab">
-              <div class="v"><b>hypothesis</b><span>假设</span><small>A guess you can test.</small></div>
-              <div class="v"><b>data</b><span>数据/证据</span><small>Information you observe and record.</small></div>
-              <div class="v"><b>bacteria</b><span>细菌</span><small>Tiny living organisms.</small></div>
-              <div class="v"><b>mold</b><span>霉菌</span><small>A kind of fungus.</small></div>
-              <div class="v"><b>accidental</b><span>意外的</span><small>Not planned.</small></div>
-            </div>
-          </div>
-        </details>
-        <details open>
-          <summary>After-Reading Chat</summary>
-          <div class="box">
-            <ol class="q-list">
-              <li>Why is Ellie disappointed by the experiment?</li>
-              <li>What makes Fleming’s discovery “accidental” but still scientific?</li>
-              <li>Can a wrong guess still be useful? Give an example from school or life.</li>
-            </ol>
-          </div>
-        </details>
-      </section>
-
-      <section id="day4" class="card">
-        <div class="day-head">
-          <div>
-            <div class="kicker">6-Day Reading · Day 4</div>
-            <h2>Burgers and Malteds: Scientists are human too</h2>
-          </div>
-          <span class="pill">Guide + Excerpt + Vocab + Chat</span>
-        </div>
-        <details open>
-          <summary>Guide Page</summary>
-          <div class="box">
-            <p><b>Today's goal:</b> Notice how dialogue shows character.</p>
-            <p><b>Before reading:</b> Can a serious scientist also be silly, nostalgic, or funny?</p>
-            <p><b>Focus:</b> Voice, humor, and relationships.</p>
-          </div>
-        </details>
-        <details open>
-          <summary>English Excerpt + Vocab Notes</summary>
-          <div class="box">
-            <div class="excerpt">
-              <div class="en">
-                <p><i>Excerpt from “Burgers and Malteds”</i></p>
-                <p>“What’s a malted?” I ask.</p>
-                <p>My grandfather perks up. “They have malteds? I haven’t had one in years! They’re delicious.”</p>
-                <p>...</p>
-                <p>My grandfather takes a sip of the malted, and a look of utter happiness crosses his face.</p>
-                <p>“What’s this picture about, anyway?” my grandfather asks.</p>
-                <p>“It’s an end-of-the-world apocalyptic thing. Everyone turns into zombies,” Raj says.</p>
-                <p>“Humph,” my grandfather says. “Sounds like middle school.”</p>
-              </div>
-              <div class="note">Short excerpt for study use.</div>
-            </div>
-            <div class="vocab">
-              <div class="v"><b>malted</b><span>麦芽奶昔</span><small>A thick milkshake-like drink.</small></div>
-              <div class="v"><b>perks up</b><span>来了精神</span><small>Suddenly becomes more lively.</small></div>
-              <div class="v"><b>utter happiness</b><span>完全的快乐</span><small>Total joy.</small></div>
-              <div class="v"><b>apocalyptic</b><span>末日般的</span><small>About the end of the world.</small></div>
-              <div class="v"><b>Humph</b><span>哼</span><small>A sound showing doubt or annoyance.</small></div>
-            </div>
-          </div>
-        </details>
-        <details open>
-          <summary>After-Reading Chat</summary>
-          <div class="box">
-            <ol class="q-list">
-              <li>What does the malted reveal about Melvin?</li>
-              <li>Why is “Sounds like middle school” funny?</li>
-              <li>Does this scene make Melvin feel more like a grandpa or more like a kid? Why?</li>
-            </ol>
-          </div>
-        </details>
-      </section>
-
-      <section id="day5" class="card">
-        <div class="day-head">
-          <div>
-            <div class="kicker">6-Day Reading · Day 5</div>
-            <h2>Prizes: Recognition can take time</h2>
-          </div>
-          <span class="pill">Guide + Excerpt + Vocab + Chat</span>
-        </div>
-        <details open>
-          <summary>Guide Page</summary>
-          <div class="box">
-            <p><b>Today's goal:</b> Think about effort, fairness, and long-term value.</p>
-            <p><b>Before reading:</b> Have you ever worked hard but not won a prize?</p>
-            <p><b>Focus:</b> Ellie’s disappointment and Melvin’s perspective.</p>
-          </div>
-        </details>
-        <details open>
-          <summary>English Excerpt + Vocab Notes</summary>
-          <div class="box">
-            <div class="excerpt">
-              <div class="en">
-                <p><i>Excerpt from “Prizes”</i></p>
-                <p>In the end, we don’t get a prize. We don’t even get an honorable mention. Some kid who made a battery using a potato wins. ...</p>
-                <p>“It’s not fair,” I say. “We grew an appendix.”</p>
-                <p>“Real scientists are never recognized in their time. Did you know that nobody paid much attention to Alexander Fleming when he first discovered penicillin?”</p>
-                <p>“Really?”</p>
-                <p>“It’s true,” he says. “And he wasn’t honored with a Nobel until seventeen years later.”</p>
-              </div>
-              <div class="note">Short excerpt for study use.</div>
-            </div>
-            <div class="vocab">
-              <div class="v"><b>honorable mention</b><span>荣誉提名</span><small>Special praise, but not a top prize.</small></div>
-              <div class="v"><b>recognized</b><span>被认可</span><small>Seen and appreciated by others.</small></div>
-              <div class="v"><b>appendix</b><span>阑尾</span><small>A small organ in the body.</small></div>
-              <div class="v"><b>fair</b><span>公平的</span><small>Just and reasonable.</small></div>
-              <div class="v"><b>Nobel</b><span>诺贝尔奖</span><small>A famous international prize.</small></div>
-            </div>
-          </div>
-        </details>
-        <details open>
-          <summary>After-Reading Chat</summary>
-          <div class="box">
-            <ol class="q-list">
-              <li>Why does Ellie feel the result is unfair?</li>
-              <li>What lesson is Melvin trying to teach her with Fleming’s story?</li>
-              <li>What matters more in this scene: the prize or the discovery? Why?</li>
-            </ol>
-          </div>
-        </details>
-      </section>
-
-      <section id="day6" class="card">
-        <div class="day-head">
-          <div>
-            <div class="kicker">6-Day Reading · Day 6</div>
-            <h2>Interesting Result: The truth comes out</h2>
-          </div>
-          <span class="pill">Guide + Excerpt + Vocab + Chat</span>
-        </div>
-        <details open>
-          <summary>Guide Page</summary>
-          <div class="box">
-            <p><b>Today's goal:</b> Follow the evidence to the final explanation.</p>
-            <p><b>Before reading:</b> If something makes fruit flies grow fast, what might happen over time?</p>
-            <p><b>Focus:</b> Cause and effect, evidence, and scientific thinking.</p>
-          </div>
-        </details>
-        <details open>
-          <summary>English Excerpt + Vocab Notes</summary>
-          <div class="box">
-            <div class="excerpt">
-              <div class="en">
-                <p><i>Excerpt from “25 / Interesting Result”</i></p>
-                <p>“I guess you could say this is an interesting result.”</p>
-                <p>“The fruit flies didn’t die from mold,” he says. “Our axolotl made everything grow faster.”</p>
-                <p>“The fruit flies died of old age,” I say slowly.</p>
-                <p>“Correct.”</p>
-                <p>“Because fruit flies don’t live very long to begin with. Losing a week for them is like losing twenty years for us.”</p>
-                <p>Science is weird. It can make you young. It can make you old. It can make you bald.</p>
-              </div>
-              <div class="note">Short excerpt for study use.</div>
-            </div>
-            <div class="vocab">
-              <div class="v"><b>result</b><span>结果</span><small>What happened at the end of a test.</small></div>
-              <div class="v"><b>grow faster</b><span>生长更快</span><small>Develop at a quicker speed.</small></div>
-              <div class="v"><b>old age</b><span>衰老</span><small>The condition of being old.</small></div>
-              <div class="v"><b>calculation</b><span>计算</span><small>A math-based estimate.</small></div>
-              <div class="v"><b>genetics</b><span>遗传</span><small>Traits passed through genes.</small></div>
-            </div>
-          </div>
-        </details>
-        <details open>
-          <summary>After-Reading Chat</summary>
-          <div class="box">
-            <ol class="q-list">
-              <li>What really happened to the fruit flies?</li>
-              <li>Why is this called an “interesting result” instead of just a failure?</li>
-              <li>What does the story suggest about trying again after mistakes?</li>
-            </ol>
-          </div>
-        </details>
-      </section>
-
-      <section id="quiz" class="panel">
-        <h2>Quick Quiz (10 Questions)</h2>
-        <p class="muted">Try first, then check the answer key. 1 point each.</p>
-        <ol class="q-list">
-          <li>What food does Ellie dislike most?<br />A. Sushi　B. Mushrooms　C. Pizza　D. Rice</li>
-          <li>Who is Melvin really?<br />A. Ellie’s cousin　B. Ellie’s teacher　C. Ellie’s grandfather　D. A police officer</li>
-          <li>What strange specimen do Ellie and Melvin study?<br />A. A jellyfish　B. An axolotl　C. A frog　D. A mouse</li>
-          <li>Why does Melvin trust books in the library?<br />A. They are cheaper　B. They are faster　C. He thinks online information may not be vetted　D. He likes the library chairs</li>
-          <li>What do they feed the specimen to?<br />A. Fruit flies　B. Cats　C. Fish　D. Plants</li>
-          <li>What famous discovery is called an “accidental mold”?<br />A. Penicillin　B. Electricity　C. Plastic　D. X-rays</li>
-          <li>Do Ellie and Melvin win a prize at the science fair?<br />A. Yes, first prize　B. No　C. They do not enter　D. The fair is canceled</li>
-          <li>Why does Melvin mention Alexander Fleming?<br />A. To say prizes are easy to get　B. To show discoveries may take time to be recognized　C. To explain potato batteries　D. To complain about books</li>
-          <li>Why did the fruit flies die?<br />A. Mold　B. Old age　C. Cold weather　D. Loud noise</li>
-          <li>Which idea fits the book best?<br />A. Never make mistakes　B. Science is only luck　C. Learn from data, be patient, and stay curious　D. Always trust the first answer</li>
+      <section class="panel">
+        <h2>How to use this page</h2>
+        <ol>
+          <li>Click a title in the left Contents to jump to that part.</li>
+          <li>Each card uses Markdown for the readable text and Mermaid for the thinking map.</li>
+          <li>Open <strong>Study notes</strong> for vocabulary, Chinese hints, and questions.</li>
+          <li>Try the quick quiz first; check the answer key only after you finish.</li>
+          <li>Use the search box to find <code>axolotl</code>, <code>penicillin</code>, or any word you remember.</li>
         </ol>
-        <button class="btn" style="color:#24543e;border-color:#93c5fd;background:#eff6ff" type="button" onclick="checkQuiz()">Show Quiz Tip</button>
-        <div id="quizResult" class="result" aria-live="polite"></div>
       </section>
 
-      <section id="retell" class="panel">
-        <h2>Guided Retelling</h2>
-        <p>Use these prompts to retell the story in 6–8 sentences. Speak or write your version.</p>
-        <div class="prompt">
-          <p><b>Beginning:</b> Ellie’s grandfather Melvin comes back home. He looks like a ________, but he is really a ________.</p>
-          <p><b>Problem:</b> They get a strange ________ and want to know why it has ________.</p>
-          <p><b>Experiment:</b> They feed it to ________, but at first ________.</p>
-          <p><b>Turning point:</b> Melvin secretly ________, and later they learn the fruit flies died of ________.</p>
-          <p><b>Ending:</b> This “interesting result” teaches Ellie that science needs ________, ________, and ________.</p>
-        </div>
-        <details>
-          <summary>Word Bank (open if needed)</summary>
-          <div class="box">
-            <p>teenager / scientist / axolotl specimen / extra legs / fruit flies / nothing happened / took the specimen / old age / patience / data / curiosity</p>
-          </div>
-        </details>
-      </section>
-
-      <section id="answers" class="panel">
-        <h2>Answer Key</h2>
-        <details>
-          <summary>Quiz Answers</summary>
-          <div class="box">
-            <table>
-              <thead><tr><th>Q</th><th>Answer</th><th>Why</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>B</td><td>Ellie says mushrooms are the one food she hates.</td></tr>
-                <tr><td>2</td><td>C</td><td>Melvin is her grandfather, even though he looks young.</td></tr>
-                <tr><td>3</td><td>B</td><td>The mystery specimen is an axolotl.</td></tr>
-                <tr><td>4</td><td>C</td><td>Melvin says online information may not be vetted.</td></tr>
-                <tr><td>5</td><td>A</td><td>They use the specimen as food for fruit flies.</td></tr>
-                <tr><td>6</td><td>A</td><td>Fleming accidentally discovered penicillin.</td></tr>
-                <tr><td>7</td><td>B</td><td>They do not win a prize.</td></tr>
-                <tr><td>8</td><td>B</td><td>He shows that real discoveries may be recognized much later.</td></tr>
-                <tr><td>9</td><td>B</td><td>The flies died of old age because growth was sped up.</td></tr>
-                <tr><td>10</td><td>C</td><td>The story values curiosity, patience, and learning from data.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-        <details>
-          <summary>Sample Retelling</summary>
-          <div class="box">
-            <p>Ellie’s grandfather Melvin comes back home. He looks like a teenager, but he is really a scientist and her grandpa. They get a strange axolotl specimen and want to know why it has extra legs. They feed it to fruit flies, but at first nothing happens. Melvin secretly takes the specimen, and later they learn the fruit flies died of old age because the specimen made them grow faster. This interesting result teaches Ellie that science needs patience, data, and curiosity.</p>
-          </div>
-        </details>
-      </section>
+      <div id="book"></div>
     </main>
   </div>
 
+  <button id="toTop" type="button" title="Back to top" hidden>↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
-    if (window.mermaid) mermaid.initialize({ startOnLoad: true, theme: 'default' });
-    function checkQuiz() {
-      document.getElementById('quizResult').textContent =
-        'Tip: Check the Answer Key below. Suggested answers: 1B 2C 3B 4C 5A 6A 7B 8B 9B 10C.';
-    }
+    (function () {
+      "use strict";
+
+      var cards = [
+        {
+          key: "cover",
+          title: "Cover",
+          tags: ["start"],
+          body: [
+            "![The Third Mushroom cover](https://cdn-mineru.openxlab.org.cn/result/2026-12-16/5beef094-8c81-4dbb-a323-871228d39cfe/2e7a0e4798d3fcc4e5ce1ad319708bc5fc4d34f6bce844b1fecb8e39660d6846.jpg)",
+            "",
+            "**Title:** The Third Mushroom  ",
+            "**Author:** Jennifer L. Holm  ",
+            "**Type:** Children's novel / science & family story",
+            "",
+            "> One-line hook: Ellie's grandfather Melvin is a brilliant scientist in the body of a 14-year-old. A strange specimen turns an ordinary school term into a real science adventure."
+          ].join("\n"),
+          notes: {
+            summary: "Start with the cover. The title sounds funny, but the book is really about science, family, patience, and growing up.",
+            words: [
+              { en: "mushroom", zh: "蘑菇", tip: "A fungi; the title is playful and a little mysterious." },
+              { en: "third", zh: "第三", tip: "It suggests this is not the first strange science event." },
+              { en: "specimen", zh: "标本", tip: "A sample used for study." }
+            ],
+            questions: [
+              "What do you think a 'third mushroom' might mean before reading?",
+              "Does the cover make the book feel funny, serious, or both?"
+            ]
+          }
+        },
+        {
+          key: "plan",
+          title: "Story Summary + Reading Plan",
+          tags: ["summary", "plan"],
+          body: [
+            "### Story summary",
+            "Seventh-grader Ellie is surprised when her grandfather Melvin comes back. Melvin once used a rare jellyfish to reverse aging, so now he looks like a teenager. He brings a mysterious axolotl specimen. Ellie suggests using it for a science fair project. They feed the specimen to fruit flies and wait for changes, but nothing seems to happen. The waiting teaches Ellie that science is not always explosions and prizes. It can be patient observation, careful names, data, and an unexpected 'interesting result.'",
+            "",
+            "### 6-day reading plan",
+            "",
+            "| Day | Read for | Guiding question |",
+            "| --- | --- | --- |",
+            "| Day 1 | Ellie's voice and the mushroom joke | Why is the opening funny? |",
+            "| Day 2 | Scientific names and evidence | Why do names matter in science? |",
+            "| Day 3 | Hypothesis, data, and penicillin | Can boring data be important? |",
+            "| Day 4 | Melvin as a person | What makes a scientist human? |",
+            "| Day 5 | Science fair disappointment | Is a prize the only success? |",
+            "| Day 6 | The final explanation | What does the result really show? |",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[Day 1<br/>Funny beginning] --> B[Day 2<br/>Name the specimen]",
+            "  B --> C[Day 3<br/>Run the experiment]",
+            "  C --> D[Day 4<br/>Daily life]",
+            "  D --> E[Day 5<br/>No prize]",
+            "  E --> F[Day 6<br/>Interesting result]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "Read one day at a time. Do not rush to the ending: the 'boring' middle is where the science lesson grows.",
+            words: [
+              { en: "science fair", zh: "科学展", tip: "A school event where students show experiments." },
+              { en: "specimen", zh: "标本", tip: "The thing they study." },
+              { en: "result", zh: "结果", tip: "What happens after an experiment." },
+              { en: "patient", zh: "有耐心的", tip: "Able to wait calmly." }
+            ],
+            questions: [
+              "Which day looks most interesting to you? Why?",
+              "What question do you want to answer before reading?"
+            ]
+          }
+        },
+        {
+          key: "characters",
+          title: "Character Map",
+          tags: ["characters"],
+          body: [
+            "```mermaid",
+            "flowchart TD",
+            "  Ellie[Ellie<br/>7th grade narrator] --> Melvin[Melvin<br/>Grandpa scientist<br/>looks 14]",
+            "  Ellie --> Mom[Mom<br/>theater teacher]",
+            "  Ellie --> Raj[Raj<br/>best friend<br/>knows the secret]",
+            "  Ellie --> Brianna[Brianna<br/>old friend]",
+            "  Melvin --> Ben[Ben<br/>Mom's boyfriend<br/>safety-minded]",
+            "  Ellie --> Ham[Mr. Ham<br/>science teacher]",
+            "  Melvin --> Specimen[Axolotl specimen<br/>mystery]",
+            "```",
+            "",
+            "| Character | Who they are | What to notice |",
+            "| --- | --- | --- |",
+            "| Ellie | Main character and narrator | Her curious, funny voice |",
+            "| Melvin | Ellie's grandfather | He looks young but thinks like an old scientist |",
+            "| Mom | Ellie's mother | Caring and practical |",
+            "| Raj | Ellie's best friend | Loyal and knows the secret |",
+            "| Mr. Ham | Science teacher | Encourages the science fair project |"
+          ].join("\n"),
+          notes: {
+            summary: "The most important relationship is Ellie + Melvin. She helps him connect with the world; he helps her think like a scientist.",
+            words: [
+              { en: "narrator", zh: "叙述者", tip: "The person who tells the story." },
+              { en: "curious", zh: "好奇的", tip: "Wanting to know or learn." },
+              { en: "loyal", zh: "忠诚的", tip: "Stays supportive to a friend." }
+            ],
+            questions: [
+              "Why does Ellie need a friend like Raj?",
+              "Which character would you most like to talk to? Why?"
+            ]
+          }
+        },
+        {
+          key: "day1",
+          title: "Day 1 · The Mushroom War",
+          tags: ["day 1", "opening"],
+          body: [
+            "### Guide",
+            "Meet Ellie. Notice her first-person voice and her joke about a 'war' over food.",
+            "",
+            "### English excerpt",
+            "> Maybe it's because I'm an only child, but my parents have always been a little obsessed with my eating. ... I'm a pretty good eater.",
+            ">",
+            "> My parents agree that I've never been really picky except when it comes to one thing.",
+            ">",
+            "> Mushrooms.",
+            ">",
+            "> The first time I tried a mushroom ... there were weird brown chunks. It tasted awful. Like dirt.",
+            ">",
+            "> That's when the Mushroom War started.",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[Parents want Ellie to try food] --> B[Ellie is usually a good eater]",
+            "  B --> C[But mushrooms are different]",
+            "  C --> D[Bad taste and weird texture]",
+            "  D --> E[The Mushroom War begins]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "The opening is funny because a small family disagreement is described like a big war.",
+            words: [
+              { en: "only child", zh: "独生子女", tip: "A child with no brothers or sisters." },
+              { en: "obsessed with", zh: "过于关注", tip: "Thinking about something too much." },
+              { en: "picky", zh: "挑食的", tip: "Hard to please about food." },
+              { en: "texture", zh: "口感", tip: "How food feels in your mouth." }
+            ],
+            questions: [
+              "Why does Ellie hate mushrooms?",
+              "What does the title tell you about Ellie's family?"
+            ]
+          }
+        },
+        {
+          key: "day2",
+          title: "Day 2 · Genus and Species",
+          tags: ["day 2", "evidence"],
+          body: [
+            "### Guide",
+            "Melvin does not guess quickly. He checks books, names the specimen, and asks about its extra legs.",
+            "",
+            "### English excerpt",
+            "> 'The internet is full of false information,' he insists. 'Nothing is vetted. I trust books.'",
+            ">",
+            "> 'Genus and species are what scientists use to name living things. Genus is the category, and species is the classification. Naming is important. Without proper names, there's no order in the universe.'",
+            ">",
+            "> 'I believe our specimen is, in fact, an axolotl.'",
+            ">",
+            "> 'But what about the extra legs?'",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[Find a strange specimen] --> B[Check reliable information]",
+            "  B --> C[Give it a scientific name]",
+            "  C --> D[Notice extra legs]",
+            "  D --> E[Ask: genetics or environment?]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "Naming is not busywork. scientists need shared names so everyone studies the same thing.",
+            words: [
+              { en: "vetted", zh: "经过核查的", tip: "Checked carefully." },
+              { en: "genus", zh: "属", tip: "A larger group in classification." },
+              { en: "species", zh: "种", tip: "A specific group in classification." },
+              { en: "specimen", zh: "标本", tip: "A sample for study." }
+            ],
+            questions: [
+              "Why does Melvin trust books more than random websites?",
+              "What two explanations are possible for the extra legs?"
+            ]
+          }
+        },
+        {
+          key: "day3",
+          title: "Day 3 · Accidental Mold",
+          tags: ["day 3", "data"],
+          body: [
+            "### Guide",
+            "Ellie wants explosions. Melvin teaches her that real science follows data, even when the data is quiet.",
+            "",
+            "### English excerpt",
+            "> 'This is so boring.'",
+            ">",
+            "> 'Hollywood always gets science wrong,' he scoffs. 'They want explosions and puffs of smoke!'",
+            ">",
+            "> 'The point of having a hypothesis is not to be right. It's about the data. Sometimes the data takes you in a direction you never imagined, and you have an interesting result. Like with penicillin.'",
+            ">",
+            "> 'Good scientists learn from their data.'",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[Make a hypothesis] --> B[Collect data]",
+            "  B --> C{Nothing exciting?}",
+            "  C -->|yes| D[Keep observing]",
+            "  C -->|no| E[Check the change]",
+            "  D --> F[An interesting result may appear]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "This is the theme of the book: a wrong or boring result can still teach something important.",
+            words: [
+              { en: "hypothesis", zh: "假设", tip: "A testable guess." },
+              { en: "data", zh: "数据", tip: "Information from observation." },
+              { en: "bacteria", zh: "细菌", tip: "Tiny living things." },
+              { en: "mold", zh: "霉菌", tip: "A kind of fungus." },
+              { en: "accidental", zh: "意外的", tip: "Not planned." }
+            ],
+            questions: [
+              "Why is Ellie disappointed?",
+              "Why was penicillin an accidental discovery?"
+            ]
+          }
+        },
+        {
+          key: "day4",
+          title: "Day 4 · Burgers and Malteds",
+          tags: ["day 4", "character"],
+          body: [
+            "### Guide",
+            "This day slows down. Melvin is not only a scientist: he is a grandfather with memories, likes, and jokes.",
+            "",
+            "### English excerpt",
+            "> 'What's a malted?' I ask.",
+            ">",
+            "> My grandfather perks up. 'They have malteds? I haven't had one in years! They're delicious.'",
+            ">",
+            "> My grandfather takes a sip of the malted, and a look of utter happiness crosses his face.",
+            ">",
+            "> 'It's an end-of-the-world apocalyptic thing. Everyone turns into zombies,' Raj says.",
+            ">",
+            "> 'Humph,' my grandfather says. 'Sounds like middle school.'",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[Restaurant scene] --> B[Melvin hears 'malted']",
+            "  B --> C[He becomes happy and nostalgic]",
+            "  C --> D[Raj describes a zombie movie]",
+            "  D --> E[Melvin jokes about middle school]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "Small daily moments help us understand characters. Melvin's 'Humph' feels like a grandpa's joke.",
+            words: [
+              { en: "malted", zh: "麦芽奶昔", tip: "A thick old-fashioned drink." },
+              { en: "perks up", zh: "来了精神", tip: "Becomes lively suddenly." },
+              { en: "utter happiness", zh: "非常快乐", tip: "Total happiness." },
+              { en: "apocalyptic", zh: "末日的", tip: "About the end of the world." }
+            ],
+            questions: [
+              "What does the malted show about Melvin?",
+              "Why is 'Sounds like middle school' funny?"
+            ]
+          }
+        },
+        {
+          key: "day5",
+          title: "Day 5 · Prizes",
+          tags: ["day 5", "prizes"],
+          body: [
+            "### Guide",
+            "The science fair brings disappointment. Melvin uses Fleming to show that recognition can take many years.",
+            "",
+            "### English excerpt",
+            "> In the end, we don't get a prize. We don't even get an honorable mention. Some kid who made a battery using a potato wins. ...",
+            ">",
+            "> 'It's not fair,' I say. 'We grew an appendix.'",
+            ">",
+            "> 'Real scientists are never recognized in their time. Did you know that nobody paid much attention to Alexander Fleming when he first discovered penicillin?'",
+            ">",
+            "> 'And he wasn't honored with a Nobel until seventeen years later.'",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[Science fair ends] --> B[No prize for Ellie and Melvin]",
+            "  B --> C[Ellie feels it is unfair]",
+            "  C --> D[Melvin tells Fleming's story]",
+            "  D --> E[Discovery matters more than immediate praise]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "This card asks a big question: what counts as success if nobody claps for you right away?",
+            words: [
+              { en: "honorable mention", zh: "荣誉提名", tip: "Praise, but not a top prize." },
+              { en: "recognized", zh: "被认可", tip: "Noticed and appreciated." },
+              { en: "Nobel", zh: "诺贝尔奖", tip: "A famous international prize." },
+              { en: "fair", zh: "公平的", tip: "Reasonable and just." }
+            ],
+            questions: [
+              "Why does Ellie feel the result is unfair?",
+              "What lesson does Fleming's story teach?"
+            ]
+          }
+        },
+        {
+          key: "day6",
+          title: "Day 6 · An Interesting Result",
+          tags: ["day 6", "result"],
+          body: [
+            "### Guide",
+            "The truth comes out: the specimen made things grow faster. The fruit flies died of old age, not mold.",
+            "",
+            "### English excerpt",
+            "> 'I guess you could say this is an interesting result.'",
+            ">",
+            "> 'The fruit flies didn't die from mold,' he says. 'Our axolotl made everything grow faster.'",
+            ">",
+            "> 'The fruit flies died of old age,' I say slowly.",
+            ">",
+            "> 'Correct.'",
+            ">",
+            "> 'Because fruit flies don't live very long to begin with. Losing a week for them is like losing twenty years for us.'",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[Specimen affects fruit flies] --> B[Growth becomes faster]",
+            "  B --> C[Life cycle speeds up]",
+            "  C --> D[Fruit flies die of old age]",
+            "  D --> E[Melvin explains the result]",
+            "  E --> F[Ellie learns science is weird and powerful]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "The ending connects the funny science with a serious warning: changing growth can change life itself.",
+            words: [
+              { en: "result", zh: "结果", tip: "What happens after a test." },
+              { en: "grow faster", zh: "长得更快", tip: "Develop more quickly." },
+              { en: "old age", zh: "衰老", tip: "The condition of being old." },
+              { en: "calculation", zh: "计算", tip: "A number-based estimate." }
+            ],
+            questions: [
+              "Why did the fruit flies die?",
+              "Why is this result dangerous as well as interesting?"
+            ]
+          }
+        },
+        {
+          key: "quiz",
+          title: "Quick Quiz · 10 Questions",
+          tags: ["quiz"],
+          body: [
+            "Try to answer first. Then open the answer key at the end.",
+            "",
+            "1. What food does Ellie dislike most?  ",
+            "   A. Sushi　B. Mushrooms　C. Pizza　D. Rice",
+            "2. Who is Melvin really?  ",
+            "   A. Ellie's cousin　B. Ellie's teacher　C. Ellie's grandfather　D. A police officer",
+            "3. What strange specimen do they study?  ",
+            "   A. A jellyfish　B. An axolotl　C. A frog　D. A mouse",
+            "4. Why does Melvin trust books in the library?  ",
+            "   A. They are cheaper　B. They are faster　C. Online information may not be vetted　D. He likes library chairs",
+            "5. What do they feed the specimen to?  ",
+            "   A. Fruit flies　B. Cats　C. Fish　D. Plants",
+            "6. Which discovery is called an accidental mold?  ",
+            "   A. Penicillin　B. Electricity　C. Plastic　D. X-rays",
+            "7. Do Ellie and Melvin win a prize?  ",
+            "   A. Yes, first prize　B. No　C. They do not enter　D. The fair is canceled",
+            "8. Why does Melvin mention Alexander Fleming?  ",
+            "   A. Prizes are easy　B. Discoveries may take time to be recognized　C. Potato batteries are best　D. Books are heavy",
+            "9. Why did the fruit flies die?  ",
+            "   A. Mold　B. Old age　C. Cold　D. Noise",
+            "10. Which idea fits the book best?  ",
+            "    A. Never make mistakes　B. Science is only luck　C. Learn from data, be patient, stay curious　D. Trust the first answer",
+            "",
+            "<button class=\"btn-inline\" id=\"quizTip\" type=\"button\">Show a small tip</button>",
+            "<div class=\"result\" id=\"quizResult\"></div>"
+          ].join("\n"),
+          notes: {
+            summary: "When you check answers, look for the reason, not only the letter. That is the science habit.",
+            words: [
+              { en: "quiz", zh: "小测", tip: "A short check of understanding." },
+              { en: "answer key", zh: "答案", tip: "The correct answers at the end." },
+              { en: "evidence", zh: "证据", tip: "Facts that support an answer." }
+            ],
+            questions: [
+              "Which question was hardest for you?",
+              "Can you explain one answer with evidence from the story?"
+            ]
+          }
+        },
+        {
+          key: "retell",
+          title: "Guided Retelling",
+          tags: ["retelling"],
+          body: [
+            "Use the prompts to retell the story in 6–8 sentences. You may look back at any day.",
+            "",
+            "> **Beginning:** Ellie's grandfather Melvin comes back. He looks like a ________, but he is really a ________.",
+            ">",
+            "> **Problem:** They get a strange ________ and want to know why it has ________.",
+            ">",
+            "> **Experiment:** They feed it to ________, but at first ________.",
+            ">",
+            "> **Turning point:** Melvin secretly ________, and later they learn the fruit flies died of ________.",
+            ">",
+            "> **Ending:** This 'interesting result' teaches Ellie that science needs ________, ________, and ________.",
+            "",
+            "**Word bank:** teenager / scientist / axolotl specimen / extra legs / fruit flies / nothing happened / took the specimen / old age / patience / data / curiosity",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[Beginning] --> B[Problem]",
+            "  B --> C[Experiment]",
+            "  C --> D[Turning point]",
+            "  D --> E[Ending and lesson]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "Retelling is not copying. It means choosing the important events and connecting them in order.",
+            words: [
+              { en: "retell", zh: "复述", tip: "Tell the story again in your own words." },
+              { en: "turning point", zh: "转折点", tip: "The moment the story changes direction." },
+              { en: "lesson", zh: "道理", tip: "What the story teaches." }
+            ],
+            questions: [
+              "Can you retell it without opening the answer key?",
+              "Which word from the word bank is most important?"
+            ]
+          }
+        },
+        {
+          key: "answers",
+          title: "Answer Key",
+          tags: ["answers"],
+          body: [
+            "<details class=\"study\" open>",
+            "<summary>Quiz answers</summary>",
+            "<div class=\"study-grid\">",
+            "<div class=\"study-block wide\">",
+            "",
+            "| Q | Answer | Why |",
+            "| --- | --- | --- |",
+            "| 1 | B | Ellie hates mushrooms. |",
+            "| 2 | C | Melvin is her grandfather. |",
+            "| 3 | B | The specimen is an axolotl. |",
+            "| 4 | C | Online information may not be vetted. |",
+            "| 5 | A | They feed it to fruit flies. |",
+            "| 6 | A | Fleming accidentally discovered penicillin. |",
+            "| 7 | B | They do not win a prize. |",
+            "| 8 | B | Discoveries may be recognized much later. |",
+            "| 9 | B | The flies die of old age. |",
+            "| 10 | C | The story values data, patience, and curiosity. |",
+            "",
+            "</div>",
+            "</div>",
+            "</details>",
+            "",
+            "<details class=\"study\" open>",
+            "<summary>Sample retelling</summary>",
+            "<div class=\"study-grid\"><div class=\"study-block wide\">",
+            "Ellie's grandfather Melvin comes back home. He looks like a teenager, but he is really a scientist and her grandpa. They get a strange axolotl specimen and want to know why it has extra legs. They feed it to fruit flies, but at first nothing happens. Melvin secretly takes the specimen, and later they learn the fruit flies died of old age because the specimen made them grow faster. This interesting result teaches Ellie that science needs patience, data, and curiosity.",
+            "</div></div>",
+            "</details>"
+          ].join("\n"),
+          notes: {
+            summary: "Use the answer key to check your thinking. If you missed one, go back to that day's card.",
+            words: [
+              { en: "check", zh: "检查", tip: "Look carefully to see if something is correct." },
+              { en: "explain", zh: "解释", tip: "Say why something is true." }
+            ],
+            questions: [
+              "Did any answer surprise you?",
+              "Which part of the sample retelling would you change?"
+            ]
+          }
+        }
+      ];
+
+      if (window.marked) {
+        marked.setOptions({ gfm: true, breaks: true });
+      }
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function buildNoteHtml(note) {
+        var wordHtml = (note.words || []).map(function (word) {
+          return '<div class="word"><b>' + esc(word.en) + '</b><span>' + esc(word.zh) + '</span><small>' + esc(word.tip) + '</small></div>';
+        }).join("");
+
+        var questionHtml = (note.questions || []).map(function (question) {
+          return "<li>" + esc(question) + "</li>";
+        }).join("");
+
+        return '<details class="study" open>' +
+          "<summary>Study notes · summary + vocabulary + questions</summary>" +
+          '<div class="study-grid">' +
+            (note.summary ? '<div class="study-block wide"><h4>Simple summary</h4><p>' + esc(note.summary) + "</p></div>" : "") +
+            (wordHtml ? '<div class="study-block"><h4>Vocabulary</h4><div class="words">' + wordHtml + "</div></div>" : "") +
+            (questionHtml ? '<div class="study-block wide"><h4>After-reading questions</h4><ol class="questions">' + questionHtml + "</ol></div>" : "") +
+          "</div>" +
+          "</details>";
+      }
+
+      var book = document.getElementById("book");
+      var toc = document.getElementById("toc");
+      var navButtons = [];
+
+      cards.forEach(function (cardData, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.dataset.target = "sec-" + cardData.key;
+        button.textContent = String(index + 1).padStart(2, "0") + " " + cardData.title;
+        button.addEventListener("click", function () {
+          var target = document.getElementById(button.dataset.target);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        toc.appendChild(button);
+        navButtons.push(button);
+
+        var card = document.createElement("section");
+        card.className = "card";
+        card.id = "sec-" + cardData.key;
+        var noteText = (cardData.notes.summary || "") + " " +
+          (cardData.notes.words || []).map(function (w) { return w.en + " " + w.zh + " " + w.tip; }).join(" ") + " " +
+          (cardData.notes.questions || []).join(" ");
+        card.dataset.text = (cardData.title + " " + cardData.tags.join(" ") + " " + cardData.body + " " + noteText).toLowerCase();
+
+        var bodyHtml = window.marked ? marked.parse(cardData.body) : "<pre>" + esc(cardData.body) + "</pre>";
+
+        card.innerHTML =
+          '<div class="card-head">' +
+            "<div>" +
+              '<div class="kicker">' +
+                String(index + 1).padStart(2, "0") +
+                " · " + cardData.tags.map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("") +
+              "</div>" +
+              "<h2>" + esc(cardData.title) + "</h2>" +
+            "</div>" +
+            '<button class="fold" type="button" aria-expanded="true">Collapse</button>' +
+          "</div>" +
+          '<div class="card-body markdown-body">' + bodyHtml + "</div>" +
+          buildNoteHtml(cardData.notes);
+
+        book.appendChild(card);
+      });
+
+      document.querySelectorAll(".fold").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var body = button.closest(".card").querySelector(".card-body");
+          var willHide = !body.hidden;
+          body.hidden = willHide;
+          button.textContent = willHide ? "Expand" : "Collapse";
+          button.setAttribute("aria-expanded", String(!willHide));
+        });
+      });
+
+      function setAll(hidden) {
+        document.querySelectorAll(".card-body").forEach(function (body) { body.hidden = hidden; });
+        document.querySelectorAll(".fold").forEach(function (button) {
+          button.textContent = hidden ? "Expand" : "Collapse";
+          button.setAttribute("aria-expanded", String(!hidden));
+        });
+      }
+
+      document.getElementById("expandAll").addEventListener("click", function () { setAll(false); });
+      document.getElementById("collapseAll").addEventListener("click", function () { setAll(true); });
+
+      var studyOpen = true;
+      document.getElementById("toggleStudy").addEventListener("click", function () {
+        studyOpen = !studyOpen;
+        document.querySelectorAll("details.study").forEach(function (detail) { detail.open = studyOpen; });
+        this.textContent = studyOpen ? "Hide study notes" : "Show study notes";
+      });
+
+      document.getElementById("search").addEventListener("input", function (event) {
+        var query = event.target.value.trim().toLowerCase();
+        document.querySelectorAll(".card").forEach(function (card) {
+          card.hidden = !!query && card.dataset.text.indexOf(query) === -1;
+        });
+      });
+
+      function activate(id) {
+        navButtons.forEach(function (button) {
+          button.classList.toggle("active", button.dataset.target === id);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) activate(entry.target.id);
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        document.querySelectorAll(".card").forEach(function (card) { observer.observe(card); });
+      }
+
+      var toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", function () { toTop.hidden = window.scrollY < 400; });
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      document.addEventListener("click", function (event) {
+        if (event.target && event.target.id === "quizTip") {
+          document.getElementById("quizResult").textContent = "Suggested answers: 1B 2C 3B 4C 5A 6A 7B 8B 9B 10C. Check the Answer Key for reasons.";
+        }
+      });
+
+      // Markdown fenced mermaid blocks become code.language-mermaid; convert them so Mermaid can render them.
+      document.querySelectorAll("code.language-mermaid").forEach(function (code) {
+        var wrap = code.closest("pre");
+        if (wrap) {
+          wrap.className = "mermaid";
+          wrap.textContent = code.textContent;
+        } else {
+          var pre = document.createElement("pre");
+          pre.className = "mermaid";
+          pre.textContent = code.textContent;
+          code.parentNode.replaceChild(pre, code);
+        }
+      });
+
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: "default" });
+      }
+    })();
   </script>
 </body>
 </html>
