@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>稻草人 · 互动动画</title>
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --brand: #2563eb;
+      --line: #e5e7eb;
+      --night: #0f2347;
+      --night2: #1e3a6d;
+      --field: #6b8e23;
+      --field2: #8aa63a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.7;
+    }
+    .hero {
+      background: linear-gradient(135deg, #7c2d12 0%, #d97706 100%);
+      color: #fff;
+      padding: 36px 20px;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .eyebrow { margin: 0 0 6px; font-size: 13px; letter-spacing: .1em; opacity: .85; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 44px); }
+    .sub { margin: 0; opacity: .92; }
+    .actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; padding: 9px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.55); color: #fff; text-decoration: none;
+      background: rgba(255,255,255,.08); font-size: 14px;
+    }
+    .btn.primary { background: #fff; color: #b45309; border-color: #fff; font-weight: 700; }
+
+    .main { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(15,23,42,.04);
+    }
+    .layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+    .stage-wrap {
+      background: #0b1a33; border-radius: 14px; overflow: hidden; border: 1px solid #dbe4f0;
+      position: relative;
+    }
+    svg { display: block; width: 100%; height: auto; }
+    .scene-badge {
+      position: absolute; left: 14px; top: 14px; background: rgba(255,255,255,.92);
+      color: #1e3a8a; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button.ctrl {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 14px;
+    }
+    button.ctrl:hover { border-color: var(--brand); color: var(--brand); }
+    button.ctrl.primary { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 700; }
+    .scene-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .scene-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      padding: 8px 10px; border-radius: 999px; cursor: pointer; font-size: 13px;
+    }
+    .scene-btn.active { background: #eff6ff; color: var(--brand); border-color: #93c5fd; font-weight: 700; }
+    .story h2 { margin: 0 0 8px; font-size: 22px; }
+    .story .tag {
+      display: inline-block; background: #fff7ed; color: #b45309; padding: 2px 8px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 8px;
+    }
+    .story p { margin: 0 0 10px; }
+    .think {
+      background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 14px;
+      border-radius: 0 10px 10px 0; margin-top: 14px;
+    }
+    .think b { color: #1e40af; }
+    .hint { color: var(--muted); font-size: 14px; margin-top: 10px; }
+    .progress { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 14px; }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #2563eb); transition: width .35s ease; }
+
+    /* Animations */
+    .star { animation: twinkle 2.4s ease-in-out infinite; transform-origin: center; }
+    .star.s2 { animation-delay: .6s; }
+    .star.s3 { animation-delay: 1.2s; }
+    .star.s4 { animation-delay: 1.8s; }
+    @keyframes twinkle { 0%,100%{opacity:.35} 50%{opacity:1} }
+
+    .firefly { opacity: 0; }
+    .firefly.on { opacity: 1; animation: fly 4s ease-in-out infinite; }
+    .firefly.f2 { animation-delay: .7s; }
+    .firefly.f3 { animation-delay: 1.4s; }
+    @keyframes fly {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(18px,-10px); }
+      50% { transform: translate(-8px,-22px); }
+      75% { transform: translate(14px,6px); }
+      100% { transform: translate(0,0); }
+    }
+
+    .moth { opacity: 0; }
+    .moth.on { opacity: 1; animation: moth 1.8s ease-in-out infinite; transform-origin: center; }
+    .moth.m2 { animation-delay: .3s; }
+    .moth.m3 { animation-delay: .8s; }
+    @keyframes moth {
+      0%,100% { transform: translate(0,0) scale(1); }
+      25% { transform: translate(10px,-8px) scale(1.05); }
+      50% { transform: translate(-6px,5px) scale(.96); }
+      75% { transform: translate(8px,10px) scale(1.02); }
+    }
+
+    .boat { transform-origin: 500px 360px; }
+    .boat.rock { animation: rock 2.6s ease-in-out infinite; }
+    @keyframes rock { 0%,100%{transform: rotate(-1.2deg)} 50%{transform: rotate(1.6deg)} }
+
+    .tear { opacity: 0; }
+    .tear.on { opacity: 1; animation: drip 1.8s ease-in infinite; }
+    .tear.t2 { animation-delay: .7s; }
+    @keyframes drip { 0%{transform: translateY(0); opacity:0} 20%{opacity:.9} 100%{transform: translateY(18px); opacity:0} }
+
+    .scarecrow { transform-origin: 260px 330px; transition: transform .8s ease; }
+    .scarecrow.fall { transform: rotate(78deg) translate(35px, 35px); }
+    .scarecrow.sad { transform: translateY(4px); }
+
+    .heart { opacity: 0; }
+    .heart.on { opacity: 1; animation: pulse 1.6s ease-in-out infinite; transform-origin: center; }
+    @keyframes pulse { 0%,100%{transform: scale(1); opacity:.7} 50%{transform: scale(1.18); opacity:1} }
+
+    .question-mark { opacity: 0; font-size: 28px; font-weight: 700; fill: #fde68a; }
+    .question-mark.on { opacity: 1; animation: bob 1.4s ease-in-out infinite; }
+    @keyframes bob { 0%,100%{transform: translateY(0)} 50%{transform: translateY(-8px)} }
+
+    .moon-glow { animation: glow 4s ease-in-out infinite; transform-origin: center; }
+    @keyframes glow { 0%,100%{opacity:.18} 50%{opacity:.32} }
+
+    .leaf { opacity: 0; }
+    .leaf.on { opacity: 1; animation: leaf 2.2s ease-in infinite; }
+    .leaf.l2 { animation-delay: .5s; }
+    .leaf.l3 { animation-delay: 1s; }
+    @keyframes leaf { 0%{transform: translate(0,0) rotate(0); opacity:0} 15%{opacity:1} 100%{transform: translate(20px,60px) rotate(60deg); opacity:0} }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">互动动画 · HTML + CSS + JavaScript</p>
+      <h1>稻草人</h1>
+      <p class="sub">点一幕，看一幕。跟着稻草人一起经历田野里的夜晚。</p>
+      <div class="actions">
+        <a class="btn primary" href="./index.html">回到拆书页</a>
+        <a class="btn" href="./稻草人.md">看原文 Markdown</a>
+        <a class="btn" href="../../index.html">返回书架</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="panel">
+      <div class="layout">
+        <div>
+          <div class="stage-wrap">
+            <div class="scene-badge" id="badge">第 1 / 5 幕</div>
+            <svg viewBox="0 0 760 430" role="img" aria-label="稻草人互动动画场景">
+              <defs>
+                <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#0b1a33" />
+                  <stop offset="100%" stop-color="#25457a" />
+                </linearGradient>
+                <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#3b82c4" />
+                  <stop offset="100%" stop-color="#1f5f9a" />
+                </linearGradient>
+              </defs>
+
+              <!-- sky -->
+              <rect x="0" y="0" width="760" height="430" fill="url(#sky)" />
+              <circle class="moon-glow" cx="620" cy="86" r="46" fill="#fde68a" />
+              <circle cx="620" cy="86" r="28" fill="#fef3c7" />
+              <circle cx="632" cy="78" r="24" fill="#10254f" opacity=".25" />
+
+              <!-- stars -->
+              <g fill="#fff7cc">
+                <circle class="star" cx="90" cy="60" r="2.5" />
+                <circle class="star s2" cx="170" cy="95" r="2" />
+                <circle class="star s3" cx="280" cy="52" r="2.4" />
+                <circle class="star s4" cx="430" cy="80" r="2" />
+                <circle class="star s2" cx="520" cy="42" r="2.8" />
+                <circle class="star s3" cx="700" cy="130" r="2.1" />
+              </g>
+
+              <!-- distant hills -->
+              <path d="M0 250 C90 210, 160 220, 250 245 C340 270, 430 210, 540 235 C620 252, 700 228, 760 245 L760 320 L0 320 Z" fill="#1f4f3a" opacity=".9" />
+
+              <!-- field -->
+              <path d="M0 285 L760 285 L760 430 L0 430 Z" fill="#6f8f2a" />
+              <path d="M0 340 C120 330, 220 350, 340 338 C470 325, 590 350, 760 332 L760 430 L0 430 Z" fill="#7ea233" />
+
+              <!-- rice rows -->
+              <g stroke="#d9e7a1" stroke-width="2" opacity=".75">
+                <line x1="30" y1="305" x2="30" y2="360" />
+                <line x1="70" y1="300" x2="70" y2="365" />
+                <line x1="110" y1="305" x2="110" y2="370" />
+                <line x1="150" y1="300" x2="150" y2="372" />
+                <line x1="190" y1="305" x2="190" y2="368" />
+                <line x1="330" y1="305" x2="330" y2="372" />
+                <line x1="370" y1="300" x2="370" y2="375" />
+                <line x1="410" y1="304" x2="410" y2="370" />
+                <line x1="450" y1="300" x2="450" y2="374" />
+              </g>
+
+              <!-- river -->
+              <path d="M470 305 C540 320, 590 345, 650 365 C700 380, 730 395, 760 400 L760 430 L430 430 C450 395, 470 360, 470 305 Z" fill="url(#water)" opacity=".95" />
+              <path d="M505 340 C560 350, 610 370, 700 392" fill="none" stroke="#bfdbfe" stroke-width="2" opacity=".6" />
+              <path d="M500 368 C560 378, 620 395, 730 412" fill="none" stroke="#bfdbfe" stroke-width="2" opacity=".45" />
+
+              <!-- scarecrow -->
+              <g id="scarecrow" class="scarecrow">
+                <line x1="260" y1="180" x2="260" y2="345" stroke="#8b5a2b" stroke-width="10" stroke-linecap="round" />
+                <line x1="205" y1="235" x2="315" y2="235" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round" />
+                <circle cx="260" cy="165" r="34" fill="#f3d7a3" stroke="#d7b97a" stroke-width="3" />
+                <path d="M220 150 L300 150 L292 130 L228 130 Z" fill="#8b6b43" />
+                <rect x="238" y="118" width="44" height="18" rx="4" fill="#7a5a35" />
+                <circle cx="248" cy="162" r="4" fill="#4b5563" />
+                <circle cx="272" cy="162" r="4" fill="#4b5563" />
+                <path d="M248 182 Q260 190 272 182" fill="none" stroke="#7c5a3a" stroke-width="2.5" />
+                <path d="M235 200 L285 200 L300 300 L220 300 Z" fill="#caa06a" />
+                <path d="M260 200 L260 300" stroke="#b68a52" stroke-width="2" />
+                <path d="M205 235 L170 265" stroke="#d8c08f" stroke-width="8" stroke-linecap="round" />
+                <path d="M315 235 L350 260" stroke="#d8c08f" stroke-width="8" stroke-linecap="round" />
+                <!-- fan -->
+                <g id="fan" transform="translate(346 255) rotate(-15)">
+                  <line x1="0" y1="0" x2="0" y2="34" stroke="#8b5a2b" stroke-width="3" />
+                  <path d="M0 0 L-24 -18 A28 28 0 0 1 24 -18 Z" fill="#fef3c7" stroke="#d6b25e" stroke-width="2" />
+                </g>
+              </g>
+
+              <!-- moths / leaves -->
+              <g id="moths">
+                <g class="moth m1" transform="translate(120 285)">
+                  <ellipse cx="0" cy="0" rx="8" ry="5" fill="#d6d3d1" />
+                  <ellipse cx="-8" cy="0" rx="6" ry="4" fill="#e7e5e4" />
+                  <ellipse cx="8" cy="0" rx="6" ry="4" fill="#e7e5e4" />
+                </g>
+                <g class="moth m2" transform="translate(165 320)">
+                  <ellipse cx="0" cy="0" rx="8" ry="5" fill="#d6d3d1" />
+                  <ellipse cx="-8" cy="0" rx="6" ry="4" fill="#e7e5e4" />
+                  <ellipse cx="8" cy="0" rx="6" ry="4" fill="#e7e5e4" />
+                </g>
+                <g class="moth m3" transform="translate(85 340)">
+                  <ellipse cx="0" cy="0" rx="8" ry="5" fill="#d6d3d1" />
+                  <ellipse cx="-8" cy="0" rx="6" ry="4" fill="#e7e5e4" />
+                  <ellipse cx="8" cy="0" rx="6" ry="4" fill="#e7e5e4" />
+                </g>
+                <g class="leaf l1" transform="translate(140 305)" fill="#b7d36a">
+                  <ellipse cx="0" cy="0" rx="5" ry="10" />
+                </g>
+                <g class="leaf l2" transform="translate(180 300)" fill="#b7d36a">
+                  <ellipse cx="0" cy="0" rx="5" ry="10" />
+                </g>
+                <g class="leaf l3" transform="translate(100 295)" fill="#b7d36a">
+                  <ellipse cx="0" cy="0" rx="5" ry="10" />
+                </g>
+              </g>
+
+              <!-- boat + woman + child -->
+              <g id="boatGroup" class="boat">
+                <path d="M520 360 C560 392, 650 392, 700 360 L680 360 C640 382, 575 382, 540 360 Z" fill="#8b5a2b" />
+                <line x1="610" y1="360" x2="610" y2="285" stroke="#a1623a" stroke-width="5" />
+                <path d="M610 290 L665 340 L610 340 Z" fill="#f8fafc" opacity=".9" />
+                <!-- woman -->
+                <circle cx="575" cy="330" r="12" fill="#f1d6b8" />
+                <path d="M560 342 C560 330, 590 330, 592 352 L592 372 L558 372 Z" fill="#7c6f64" />
+                <!-- child -->
+                <ellipse cx="610" cy="362" rx="26" ry="10" fill="#cbd5e1" />
+                <circle cx="592" cy="350" r="9" fill="#f1d6b8" />
+                <path d="M584 358 C588 350, 610 350, 622 360 L622 370 L585 370 Z" fill="#93c5fd" />
+                <path class="tear t1" d="M596 354 q2 4 0 8 q-2 -4 0 -8" fill="#93c5fd" />
+                <path class="tear t2" d="M588 356 q2 4 0 8 q-2 -4 0 -8" fill="#93c5fd" />
+              </g>
+
+              <!-- fireflies -->
+              <g id="fireflies">
+                <g class="firefly f1"><circle cx="360" cy="170" r="5" fill="#fde68a" /><circle cx="360" cy="170" r="10" fill="#fde68a" opacity=".25" /></g>
+                <g class="firefly f2"><circle cx="420" cy="220" r="4" fill="#fde68a" /><circle cx="420" cy="220" r="9" fill="#fde68a" opacity=".25" /></g>
+                <g class="firefly f3"><circle cx="320" cy="250" r="4" fill="#fde68a" /><circle cx="320" cy="250" r="9" fill="#fde68a" opacity=".25" /></g>
+              </g>
+
+              <!-- heart / thought -->
+              <g id="heart" class="heart">
+                <path d="M260 110
+                         c0-10 14-10 14 2
+                         c0 10-14 18-14 18
+                         c0 0-14-8-14-18
+                         c0-12 14-12 14-2z" fill="#fb7185" />
+              </g>
+              <text id="qmark" class="question-mark" x="300" y="120">?</text>
+
+              <!-- caption on stage -->
+              <text id="stageText" x="24" y="412" fill="#e2e8f0" font-size="16">夜晚的田野很安静，稻草人站在稻田中间。</text>
+            </svg>
+          </div>
+
+          <div class="controls">
+            <button class="ctrl" id="prevBtn" type="button">上一幕</button>
+            <button class="ctrl primary" id="playBtn" type="button">自动播放</button>
+            <button class="ctrl" id="nextBtn" type="button">下一幕</button>
+          </div>
+          <div class="scene-list" id="sceneList"></div>
+          <div class="progress" aria-label="播放进度"><div class="bar" id="bar"></div></div>
+          <p class="hint">小提示：可以点上面的幕次按钮，也可以用“自动播放”。</p>
+        </div>
+
+        <div class="story">
+          <span class="tag" id="sceneTag">开头</span>
+          <h2 id="sceneTitle">稻草人站在田野里</h2>
+          <p id="sceneText"></p>
+          <p id="sceneText2"></p>
+          <div class="think">
+            <b>想一想：</b><span id="sceneQuestion"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0;">这个动画在讲什么？</h2>
+      <p style="margin-bottom:0;">《稻草人》写的是一个不会动的稻草人，看见田野里发生的苦难：虫子咬稻子、孩子生病、渔妇伤心。他心里着急，却帮不上忙。这个动画把故事拆成 5 个小场景，帮助小学生先看懂“发生了什么”，再想“为什么让人难过”。</p>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var scenes = [
+        {
+          tag: "第 1 幕 · 开头",
+          title: "稻草人站在田野里",
+          text: "夜晚来了，田野安静下来。稻草人拿着破扇子，站在稻田中间，看守庄稼。",
+          text2: "他不会说话，也不会走动，只能看着周围发生的一切。",
+          question: "如果你是稻草人，夜里一个人在田野里，会害怕吗？",
+          stage: "夜晚的田野很安静，稻草人站在稻田中间。"
+        },
+        {
+          tag: "第 2 幕 · 危险",
+          title: "蛾子咬坏了稻子",
+          text: "小蛾子飞来了，一群一群落在稻叶上。稻叶被咬坏，稻草人心里很着急。",
+          text2: "他拼命想挥扇子赶虫子，可是他的手是木棍做的，怎么也动不了。",
+          question: "稻草人明明看见了危险，为什么还是帮不上忙？",
+          stage: "小蛾子飞来吃稻叶，稻草人急得想挥扇子。"
+        },
+        {
+          tag: "第 3 幕 · 看见",
+          title: "河边的渔船和生病孩子",
+          text: "稻草人看见河边的小船。船里，孩子发烧生病了，渔妇又累又伤心。",
+          text2: "孩子想喝茶、想找妈妈，可是渔妇还要撑船、还要劳作。",
+          question: "看到生病的孩子，你最想先帮他做什么？",
+          stage: "船在河上轻轻摇，孩子生病了，渔妇很难过。"
+        },
+        {
+          tag: "第 4 幕 · 心愿",
+          title: "稻草人想救人",
+          text: "稻草人看见一件件难过的事，心里越来越痛。他多想跳过去帮忙。",
+          text2: "可他只是一个稻草人，没有脚，没有力气，也不能离开田地。",
+          question: "如果稻草人突然能动了，你希望他先去帮谁？",
+          stage: "稻草人很想帮忙，可是他动不了。"
+        },
+        {
+          tag: "第 5 幕 · 结尾",
+          title: "稻草人倒下了",
+          text: "天快亮的时候，稻草人再也撑不住，慢慢倒在田里。",
+          text2: "他没能救下别人，但他的善良让读者记住了那些应该被看见的人。",
+          question: "读完这个故事，你觉得“看见别人难过”为什么很重要？",
+          stage: "天快亮了，稻草人倒在田里，故事留下了思考。"
+        }
+      ];
+
+      var index = 0;
+      var timer = null;
+
+      var badge = document.getElementById('badge');
+      var sceneTag = document.getElementById('sceneTag');
+      var sceneTitle = document.getElementById('sceneTitle');
+      var sceneText = document.getElementById('sceneText');
+      var sceneText2 = document.getElementById('sceneText2');
+      var sceneQuestion = document.getElementById('sceneQuestion');
+      var stageText = document.getElementById('stageText');
+      var bar = document.getElementById('bar');
+      var playBtn = document.getElementById('playBtn');
+      var sceneList = document.getElementById('sceneList');
+
+      var scarecrow = document.getElementById('scarecrow');
+      var moths = Array.prototype.slice.call(document.querySelectorAll('.moth'));
+      var leaves = Array.prototype.slice.call(document.querySelectorAll('.leaf'));
+      var tears = Array.prototype.slice.call(document.querySelectorAll('.tear'));
+      var fireflies = Array.prototype.slice.call(document.querySelectorAll('.firefly'));
+      var boat = document.getElementById('boatGroup');
+      var heart = document.getElementById('heart');
+      var qmark = document.getElementById('qmark');
+
+      function setOn(nodes, on) {
+        nodes.forEach(function (n) { n.classList.toggle('on', !!on); });
+      }
+
+      function render() {
+        var s = scenes[index];
+        badge.textContent = '第 ' + (index + 1) + ' / ' + scenes.length + ' 幕';
+        sceneTag.textContent = s.tag;
+        sceneTitle.textContent = s.title;
+        sceneText.textContent = s.text;
+        sceneText2.textContent = s.text2;
+        sceneQuestion.textContent = s.question;
+        stageText.textContent = s.stage;
+        bar.style.width = (((index + 1) / scenes.length) * 100) + '%';
+
+        Array.prototype.slice.call(sceneList.children).forEach(function (btn, i) {
+          btn.classList.toggle('active', i === index);
+        });
+
+        // reset states
+        setOn(moths, false);
+        setOn(leaves, false);
+        setOn(tears, false);
+        setOn(fireflies, false);
+        boat.classList.remove('rock');
+        scarecrow.classList.remove('fall', 'sad');
+        heart.classList.remove('on');
+        qmark.classList.remove('on');
+
+        // scene states
+        if (index === 0) {
+          setOn(fireflies, true);
+        } else if (index === 1) {
+          setOn(moths, true);
+          setOn(leaves, true);
+          qmark.classList.add('on');
+        } else if (index === 2) {
+          boat.classList.add('rock');
+          setOn(tears, true);
+          setOn(fireflies, true);
+          scarecrow.classList.add('sad');
+        } else if (index === 3) {
+          setOn(moths, true);
+          setOn(leaves, true);
+          boat.classList.add('rock');
+          setOn(tears, true);
+          scarecrow.classList.add('sad');
+          heart.classList.add('on');
+          qmark.classList.add('on');
+        } else if (index === 4) {
+          scarecrow.classList.add('fall');
+          setOn(fireflies, true);
+        }
+      }
+
+      function go(next) {
+        var total = scenes.length;
+        index = (next % total + total) % total;
+        render();
+      }
+
+      function stop() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        playBtn.textContent = '自动播放';
+        playBtn.classList.add('primary');
+      }
+
+      function play() {
+        if (timer) { stop(); return; }
+        playBtn.textContent = '暂停播放';
+        playBtn.classList.remove('primary');
+        timer = setInterval(function () {
+          go(index + 1);
+          if (index === scenes.length - 1) {
+            stop();
+          }
+        }, 2600);
+      }
+
+      scenes.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'scene-btn';
+        b.textContent = (i + 1) + '. ' + s.title;
+        b.addEventListener('click', function () { stop(); go(i); });
+        sceneList.appendChild(b);
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', function () { stop(); go(index - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { stop(); go(index + 1); });
+      playBtn.addEventListener('click', play);
+
+      render();
+    })();
+  </script>
+</body>
+</html>
