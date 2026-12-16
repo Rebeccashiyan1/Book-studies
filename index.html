@@ -241,6 +241,11 @@
       font-size: 12px;
     }
 
+    .page-chip {
+      color: #b45309;
+      font-weight: 700;
+    }
+
     .markdown-body p {
       margin: 10px 0;
     }
@@ -275,6 +280,89 @@
     }
 
     .card[hidden] { display: none; }
+
+    .study {
+      margin-top: 18px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #f8fbff;
+      overflow: hidden;
+    }
+
+    .study > summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      list-style: none;
+    }
+
+    .study > summary::-webkit-details-marker { display: none; }
+
+    .study > summary::before {
+      content: "▸ ";
+      display: inline-block;
+      transition: transform .15s ease;
+    }
+
+    .study[open] > summary::before { transform: rotate(90deg); }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .study-block {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .study-block.wide { grid-column: 1 / -1; }
+
+    .study-block h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #1e40af;
+    }
+
+    .study-block p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .zh-translation {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .words { display: grid; gap: 6px; }
+
+    .word {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 8px;
+      align-items: baseline;
+      font-size: 14px;
+    }
+
+    .word b { color: #111827; }
+    .word span { color: var(--brand); font-weight: 700; }
+    .word small { grid-column: 1 / -1; color: var(--muted); }
+
+    .questions {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .questions li { margin: 4px 0; }
 
     #toTop {
       position: fixed;
@@ -320,6 +408,9 @@
         <button id="expandAll" type="button">展开全部</button>
         <button id="collapseAll" type="button">收起全部</button>
       </div>
+      <div class="side-tools">
+        <button id="toggleStudy" type="button">隐藏学习包</button>
+      </div>
       <label class="search-label" for="search">搜索内容</label>
       <input id="search" type="search" placeholder="例如：polar bear / 保暖" />
     </aside>
@@ -356,7 +447,8 @@ flowchart TD
           <li>左侧目录可直接跳到任一动物。</li>
           <li>正文由 Markdown 渲染，图片来自 MinerU 解析结果。</li>
           <li>蓝色“小知识”对应原书中的 <code>fact</code> 段落。</li>
-          <li>搜索框可以同时搜中文标签和英文原文。</li>
+          <li>每张卡片下方都有学习包：中文大意、生词表、中文翻译和思考题。</li>
+          <li>搜索框可以同时搜中文标签、英文原文和生词。</li>
         </ol>
       </section>
 
@@ -719,8 +811,17 @@ cover: Shutterstock.
     (function () {
       "use strict";
 
-      var source = document.getElementById("book-markdown").textContent.replace(/<!--\s*page\s*\d+\s*-->/g, "").trim();
-      var lines = source.split(/\r?\n/);
+      var source = document.getElementById("book-markdown").textContent.trim();
+      var pendingPages = [];
+      var lines = [];
+      source.split(/\r?\n/).forEach(function (line) {
+        var pageMatch = line.match(/<!--\s*page\s*(\d+)\s*-->/);
+        if (pageMatch) {
+          pendingPages.push(parseInt(pageMatch[1], 10) + 1);
+          return;
+        }
+        lines.push(line);
+      });
 
       var display = {
         "polar bear": "北极熊 Polar Bear",
@@ -756,6 +857,218 @@ cover: Shutterstock.
         "photo credits": ["附录"]
       };
 
+      var notes = {
+        "intro": {
+          summary: "全书从一个想象问题开始：如果一觉醒来，你头上长出的是野生动物的毛发，会怎样？这本书随后用 10 种动物来回答。",
+          words: [
+            { en: "wild animal", zh: "野生动物", tip: "不是家养的动物，比如北极熊、斑马。" },
+            { en: "hair", zh: "毛发", tip: "动物身体表面细细长长的丝状物。" },
+            { en: "overnight", zh: "一夜之间", tip: "晚上发生变化，早上就看到了。" },
+            { en: "imagine", zh: "想象", tip: "在脑子里想出没有真实发生的画面。" }
+          ],
+          factZh: "",
+          questions: [
+            "如果你能拥有一种动物毛发，你最想拥有哪一种？为什么？",
+            "除了保暖，你觉得毛发还可能有什么本领？"
+          ]
+        },
+        "polar bear": {
+          summary: "北极熊有两层毛：贴近皮肤的绒毛保暖，外层又长又硬的毛发中空透明，看起来像雪一样白。",
+          words: [
+            { en: "double coat", zh: "双层毛", tip: "两层毛发叠在一起。" },
+            { en: "undercoat", zh: "内层绒毛", tip: "靠近皮肤的细软毛。" },
+            { en: "hollow", zh: "中空的", tip: "里面是空的，像小管子。" },
+            { en: "reflect", zh: "反射", tip: "把光弹回来，看起来更亮更白。" },
+            { en: "shed", zh: "脱落", tip: "旧毛掉下来，换上新毛。" }
+          ],
+          factZh: "每年五月或六月，北极熊会脱落毛发，并在不到一个月的时间里长出一身全新的毛。",
+          questions: [
+            "北极熊的毛看起来是白色，其实却是透明中空的，你觉得“白”是怎么来的？",
+            "如果你要在雪地里玩一整天，北极熊毛发的哪个本领最有用？"
+          ]
+        },
+        "reindeer": {
+          summary: "驯鹿也有双层毛。每平方英寸皮肤上可能有 5000 根外层长毛，这些中空的毛能留住空气，既保暖又帮助驯鹿在水里漂浮。",
+          words: [
+            { en: "hollow core", zh: "中空核心", tip: "毛发中间有一根小空管。" },
+            { en: "trap air", zh: "留住空气", tip: "把空气关在里面，不容易跑掉。" },
+            { en: "float", zh: "漂浮", tip: "停在水面上不下沉。" },
+            { en: "escape", zh: "散失", tip: "热量跑掉。" },
+            { en: "square inch", zh: "平方英寸", tip: "一个很小的面积单位。" }
+          ],
+          factZh: "驯鹿的中空毛发能防止身体热量散失。事实上，如果驯鹿躺在地上，它身下的雪都不会融化。",
+          questions: [
+            "为什么“中空”的毛既能保暖，又能帮驯鹿漂浮？",
+            "如果毛发能让你浮在水面上，你最想在哪里试一试？"
+          ]
+        },
+        "musk ox": {
+          summary: "麝牛拥有野生动物中最长的毛，有些长达两英尺。它的毛又厚又韧，像盔甲一样保护身体。",
+          words: [
+            { en: "shaggy", zh: "蓬乱的", tip: "毛发长而乱蓬蓬的。" },
+            { en: "hooves", zh: "蹄子", tip: "牛、马等动物脚底的硬壳。" },
+            { en: "tough", zh: "坚韧的", tip: "不容易破或断。" },
+            { en: "armor", zh: "盔甲", tip: "保护身体的坚硬外衣。" },
+            { en: "undercoat", zh: "内层绒毛", tip: "贴身的细软毛。" }
+          ],
+          factZh: "每年春天，麝牛会脱落绒毛般的内层毛，最多可达七磅。",
+          questions: [
+            "麝牛的长毛像盔甲，你觉得它还能帮你抵挡什么？",
+            "如果你有一件“毛发盔甲”，你想用它来做什么？"
+          ]
+        },
+        "oryx": {
+          summary: "剑羚生活在非洲沙漠。浅色毛发能反射阳光，短毛让凉风容易吹到皮肤，所以不容易过热，也不容易打结。",
+          words: [
+            { en: "desert", zh: "沙漠", tip: "又干又热、沙子很多的地方。" },
+            { en: "pale-colored", zh: "浅色的", tip: "颜色很淡，接近白色。" },
+            { en: "reflect sunlight", zh: "反射阳光", tip: "把阳光弹走，不让它全照进来。" },
+            { en: "overheat", zh: "过热", tip: "身体太热了。" },
+            { en: "tangle", zh: "打结", tip: "毛发缠在一起。" }
+          ],
+          factZh: "剑羚幼崽出生时全身是黄色的。随着长大，它们会长出独特的斑纹，以及浅白色和红色相间的毛色。",
+          questions: [
+            "为什么浅色、短短的毛发适合住在沙漠里？",
+            "如果头发永远不会打结，你能省下哪些麻烦？"
+          ]
+        },
+        "lion": {
+          summary: "雄狮有又长又厚的鬃毛。科学家发现，母狮更喜欢鬃毛大的雄狮，因为最健康的雄狮通常鬃毛最大。",
+          words: [
+            { en: "mane", zh: "鬃毛", tip: "狮子头颈部的长毛。" },
+            { en: "lioness", zh: "母狮", tip: "雌性的狮子。" },
+            { en: "groom", zh: "梳理", tip: "整理毛发，让它干净整齐。" },
+            { en: "pride", zh: "狮群", tip: "生活在一起的一群狮子。" },
+            { en: "rough tongue", zh: "粗糙的舌头", tip: "像梳子一样的舌头。" }
+          ],
+          factZh: "雄狮的鬃毛需要定期清洁和梳理。幸运的是，一群狮子（叫作狮群）会互相梳理毛发。这些大型猫科动物自带一把“梳子”——它们粗糙的舌头。",
+          questions: [
+            "为什么大鬃毛可能让雄狮看起来更健康？",
+            "你身边有谁会互相帮助、互相照顾？可以举个例子吗？"
+          ]
+        },
+        "zebra": {
+          summary: "斑马的黑白条纹能混淆狮子、鬣狗等捕食者。每只斑马的条纹都独一无二，就像自己的“身份证”。",
+          words: [
+            { en: "stripe", zh: "条纹", tip: "一条一条的花纹。" },
+            { en: "herd", zh: "兽群", tip: "一群生活在一起的同种动物。" },
+            { en: "confuse", zh: "使困惑", tip: "让对方看不清或想不明白。" },
+            { en: "predator", zh: "捕食者", tip: "捕杀其他动物的动物。" },
+            { en: "unique", zh: "独一无二的", tip: "非常特别，没有完全一样的。" }
+          ],
+          factZh: "斑马的黑白条纹会混淆狮子、鬣狗等捕食者；每只斑马的条纹都是独一无二的。",
+          questions: [
+            "如果你有斑马条纹，同学们会怎样认出你？",
+            "为什么“大家都长得很像”有时反而能保护自己？"
+          ]
+        },
+        "three-toed sloth": {
+          summary: "三趾树懒的毛发上常长着藻类，所以看起来是绿色的。绿色帮助它藏在树梢间，躲开美洲豹等捕食者。",
+          words: [
+            { en: "algae", zh: "藻类", tip: "很小的绿色植物，常长在潮湿地方。" },
+            { en: "damp", zh: "潮湿的", tip: "有点湿，但不全是水。" },
+            { en: "blend in", zh: "融入环境", tip: "颜色和周围很像，不容易被发现。" },
+            { en: "upside down", zh: "倒挂着", tip: "头朝下、脚朝上。" },
+            { en: "predator", zh: "捕食者", tip: "会捕捉其他动物的动物。" }
+          ],
+          factZh: "三趾树懒一生中大部分时间都倒挂着，所以它们的毛发和其他多毛动物长得不一样。当三趾树懒倒挂时，毛发会垂盖在身体上。因此即使倒挂着，下雨时毛发也能保持皮肤干燥。",
+          questions: [
+            "树懒的“绿头发”为什么反而是一种保护？",
+            "如果你身上能长一点点小植物，你愿意吗？为什么？"
+          ]
+        },
+        "arctic fox": {
+          summary: "北极狐冬天换上又白又厚的毛，夏天换成较薄的棕色毛。换毛既帮助它保暖或散热，也帮助它隐藏自己。",
+          words: [
+            { en: "season", zh: "季节", tip: "春、夏、秋、冬。" },
+            { en: "shed", zh: "换毛 / 脱落", tip: "旧毛掉下，长出新毛。" },
+            { en: "skinny", zh: "细的", tip: "很细很薄。" },
+            { en: "overheat", zh: "过热", tip: "身体太热。" },
+            { en: "sneak up", zh: "悄悄靠近", tip: "轻轻地接近，不让对方发现。" }
+          ],
+          factZh: "准备过冬时，北极狐还会在脚趾之间和脚掌上长出长毛。这些毛茸茸的脚帮助它们在冰面上奔跑而不打滑。",
+          questions: [
+            "如果毛发会随季节换颜色，你希望夏天和冬天分别是什么颜色？",
+            "为什么冬天脚掌上长毛很重要？"
+          ]
+        },
+        "giant pangolin": {
+          summary: "大穿山甲身体覆盖着鳞片。鳞片和毛发都由角蛋白构成，会从小长大、脱落后再长新的。",
+          words: [
+            { en: "scale", zh: "鳞片", tip: "像鱼鳞一样的硬片。" },
+            { en: "keratin", zh: "角蛋白", tip: "构成毛发、指甲和鳞片的坚硬物质。" },
+            { en: "razor-sharp", zh: "锋利如剃刀", tip: "像剃刀一样锋利。" },
+            { en: "curl up", zh: "蜷缩", tip: "把身体卷成一团。" },
+            { en: "helmet", zh: "头盔", tip: "保护头部的帽子。" }
+          ],
+          factZh: "大穿山甲鳞片状毛发的后缘像剃刀一样锋利。所以遇到攻击时，大穿山甲只需紧紧蜷成一团就能保护自己。",
+          questions: [
+            "鳞片和毛发有什么相同的地方？",
+            "遇到危险时，为什么把身体蜷起来会有用？"
+          ]
+        },
+        "porcupine": {
+          summary: "豪猪有特别的硬毛，叫作棘刺。棘刺末端有倒钩，刺进敌人皮肤后会牢牢留在那里。",
+          words: [
+            { en: "quill", zh: "棘刺", tip: "又硬又尖的长毛。" },
+            { en: "barb", zh: "倒钩", tip: "像小钩子一样，扎进去就不容易拔出。" },
+            { en: "stiff", zh: "坚硬的", tip: "不容易弯曲。" },
+            { en: "infection", zh: "感染", tip: "细菌进入身体引起生病。" },
+            { en: "bully", zh: "欺负人的人", tip: "总想吓唬或伤害别人的人。" }
+          ],
+          factZh: "豪猪的皮肤会分泌一种油脂，覆盖在每根棘刺上。这种油脂含有杀菌化学物质。所以即使豪猪不小心刺到自己，也不会感染。",
+          questions: [
+            "豪猪的棘刺和穿山甲的鳞片有什么不同？",
+            "如果完全不用担心被欺负，你会更敢做哪些事？"
+          ]
+        },
+        "star-nosed mole": {
+          summary: "星鼻鼹的毛发能向任何方向伏平，所以它能在地下隧道里前进或后退都很顺畅。它还会用梳子状的爪子把油脂梳到毛上，让毛发防水。",
+          words: [
+            { en: "tunnel", zh: "隧道", tip: "地下挖出来的通道。" },
+            { en: "lie flat", zh: "伏平", tip: "平平地贴着，不竖起来。" },
+            { en: "comblike", zh: "梳子状的", tip: "像梳子一样有一排齿。" },
+            { en: "waterproof", zh: "防水的", tip: "水不容易渗进去。" },
+            { en: "damp", zh: "潮湿的", tip: "有点湿。" }
+          ],
+          factZh: "星鼻鼹有像梳子一样的爪子，可以把油脂梳到毛发上，使毛发防水。这很重要，因为它住在潮湿的隧道里。",
+          questions: [
+            "为什么毛发向任何方向都能伏平很有用？",
+            "如果你能在地下隧道里自由前进后退，你想去哪里看看？"
+          ]
+        },
+        "how does hair grow?": {
+          summary: "头发从皮肤里的毛囊开始生长。毛根不断制造新细胞，把旧细胞推出来形成发干。头发每年约长 5 英寸，最长约 3 英尺；发干形状决定头发是直的、波浪的还是卷的。",
+          words: [
+            { en: "follicle", zh: "毛囊", tip: "皮肤里长出头发的小囊。" },
+            { en: "root", zh: "毛根", tip: "头发生长的底端。" },
+            { en: "shaft", zh: "发干", tip: "露在皮肤外面的那一段头发。" },
+            { en: "maximum", zh: "最大", tip: "最多能达到的数量或长度。" },
+            { en: "magnifying glass", zh: "放大镜", tip: "能把小东西放大的工具。" }
+          ],
+          factZh: "头发从毛囊里的毛根开始生长，每年大约长 5 英寸，最长约 3 英尺。每天自然会掉多达约 100 根头发，之后会有新头发长出来。直发、波浪发和卷发，取决于发干是圆形、椭圆形还是扁形。",
+          questions: [
+            "拔下一根头发会不会疼？为什么？",
+            "直发、波浪发、卷发和发干形状有什么关系？"
+          ]
+        },
+        "how do you take care of your hair?": {
+          summary: "健康头发需要吃得好：蛋白质、维生素 B、铁、铜和碘。还要定期清洗。动物也会互相梳理毛发；照顾好自己，头发就会更健康。",
+          words: [
+            { en: "protein", zh: "蛋白质", tip: "帮助身体生长的营养，比如肉、鱼、蛋、豆类里有。" },
+            { en: "vitamin", zh: "维生素", tip: "身体需要的一点点营养。" },
+            { en: "iron", zh: "铁", tip: "一种身体需要的矿物质。" },
+            { en: "copper", zh: "铜", tip: "一种身体需要的矿物质。" },
+            { en: "iodine", zh: "碘", tip: "一种身体需要的矿物质。" }
+          ],
+          factZh: "保持头发健康最好的办法是吃好：需要肉、鱼、奶、奶酪、豆类、坚果或蛋里的蛋白质，需要酸奶和全谷物里的维生素 B，也需要贝类和绿叶蔬菜里的铁、铜、碘。定期清洁也很重要。",
+          questions: [
+            "为什么“吃得好”也会影响头发？",
+            "你能想出三种照顾头发的好习惯吗？"
+          ]
+        }
+      };
+
       function esc(value) {
         return String(value).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -766,14 +1079,81 @@ cover: Shutterstock.
         return String(value).toLowerCase().replace(/[^\w\u4e00-\u9fff]+/g, "-").replace(/^-+|-+$/g, "") || "section";
       }
 
+      function noteFor(section) {
+        return notes[section.noteKey] || null;
+      }
+
+      function noteSearchText(section) {
+        var note = noteFor(section);
+        if (!note) return "";
+        return [
+          note.summary || "",
+          note.factZh || "",
+          (note.words || []).map(function (word) {
+            return word.en + " " + word.zh + " " + word.tip;
+          }).join(" "),
+          (note.questions || []).join(" ")
+        ].join(" ");
+      }
+
+      function buildNoteHtml(section) {
+        var note = noteFor(section);
+        if (!note) return "";
+
+        var wordHtml = (note.words || []).map(function (word) {
+          return '<div class="word"><b>' + esc(word.en) + "</b><span>" + esc(word.zh) + "</span><small>" + esc(word.tip) + "</small></div>";
+        }).join("");
+
+        var questionHtml = (note.questions || []).map(function (question) {
+          return "<li>" + esc(question) + "</li>";
+        }).join("");
+
+        var translationHtml = note.factZh
+          ? '<div class="study-block wide"><h4>' + (section.hasFact ? "小知识中文翻译" : "重点句中文翻译") + '</h4><p class="zh-translation">' + esc(note.factZh) + "</p></div>"
+          : "";
+
+        return '<details class="study" open>' +
+          "<summary>本页学习包：生词 · 中文翻译 · 思考题</summary>" +
+          '<div class="study-grid">' +
+            (note.summary ? '<div class="study-block wide"><h4>中文大意</h4><p>' + esc(note.summary) + "</p></div>" : "") +
+            (wordHtml ? '<div class="study-block"><h4>生词表</h4><div class="words">' + wordHtml + "</div></div>" : "") +
+            translationHtml +
+            (questionHtml ? '<div class="study-block wide"><h4>开放性思考题</h4><ol class="questions">' + questionHtml + "</ol></div>" : "") +
+          "</div>" +
+          "</details>";
+      }
+
       var sections = [];
-      var current = { title: "开篇：一个大胆的问题", key: "intro", tags: tagMap.intro, lines: [] };
+      var current = {
+        title: "开篇：一个大胆的问题",
+        key: "intro",
+        tags: tagMap.intro,
+        noteKey: "intro",
+        pages: [],
+        hasFact: false,
+        lines: []
+      };
       var inFact = false;
+
+      function adoptPages() {
+        pendingPages.forEach(function (page) {
+          if (current.pages.indexOf(page) === -1) current.pages.push(page);
+        });
+        pendingPages = [];
+      }
 
       function saveCurrent() {
         var text = current.lines.join("\n").trim();
         if (text) {
-          sections.push({ title: current.title, key: current.key, tags: current.tags, lines: [text] });
+          sections.push({
+            title: current.title,
+            key: current.key,
+            tags: current.tags,
+            noteKey: current.noteKey,
+            pages: current.pages.slice(),
+            hasFact: current.hasFact,
+            lines: [text]
+          });
         }
       }
 
@@ -786,14 +1166,20 @@ cover: Shutterstock.
           var h3Key = h3.toLowerCase();
           inFact = false;
 
-          if (/what if you had animal hair/i.test(h3)) continue;
+          if (/what if you had animal hair/i.test(h3)) {
+            adoptPages();
+            continue;
+          }
 
           if (/^with love/i.test(h3)) {
+            adoptPages();
             current.lines.push("*" + h3 + "*", "");
             continue;
           }
 
           if (h3Key === "fact") {
+            adoptPages();
+            current.hasFact = true;
             current.lines.push("> **🔎 小知识**", ">");
             inFact = true;
             continue;
@@ -804,8 +1190,12 @@ cover: Shutterstock.
             title: display[h3Key] || h3,
             key: slug(h3),
             tags: tagMap[h3Key] || ["知识点"],
+            noteKey: h3Key,
+            pages: pendingPages.slice(),
+            hasFact: false,
             lines: []
           };
+          pendingPages = [];
           continue;
         }
 
@@ -815,9 +1205,11 @@ cover: Shutterstock.
           inFact = false;
 
           if (current.title === "How Do You Take" && /^care of your hair/i.test(h2)) {
+            adoptPages();
             current.title = display["how do you take care of your hair?"];
             current.key = slug("How Do You Take Care of Your Hair?");
             current.tags = tagMap["how do you take care of your hair?"];
+            current.noteKey = "how do you take care of your hair?";
             continue;
           }
 
@@ -826,8 +1218,12 @@ cover: Shutterstock.
             title: display[h2Key] || h2,
             key: slug(h2),
             tags: tagMap[h2Key] || ["知识点"],
+            noteKey: h2Key,
+            pages: pendingPages.slice(),
+            hasFact: false,
             lines: []
           };
+          pendingPages = [];
           continue;
         }
 
@@ -835,7 +1231,16 @@ cover: Shutterstock.
 
         if (line === "PHOTO CREDITS") {
           saveCurrent();
-          current = { title: "图片版权", key: "photo-credits", tags: tagMap["photo credits"], lines: [] };
+          current = {
+            title: "图片版权",
+            key: "photo-credits",
+            tags: tagMap["photo credits"],
+            noteKey: "photo credits",
+            pages: pendingPages.slice(),
+            hasFact: false,
+            lines: []
+          };
+          pendingPages = [];
           continue;
         }
 
@@ -843,6 +1248,8 @@ cover: Shutterstock.
           current.lines.push(inFact ? ">" : "");
           continue;
         }
+
+        adoptPages();
 
         if (inFact && line.indexOf("![") !== 0) {
           current.lines.push("> " + line);
@@ -880,11 +1287,20 @@ cover: Shutterstock.
         var card = document.createElement("section");
         card.className = "card";
         card.id = "sec-" + section.key;
-        card.dataset.text = (section.title + " " + section.tags.join(" ") + " " + section.lines.join(" ")).toLowerCase();
+        card.dataset.text = (
+          section.title + " " +
+          section.tags.join(" ") + " " +
+          section.lines.join(" ") + " " +
+          noteSearchText(section)
+        ).toLowerCase();
 
         var bodyHtml = window.marked
           ? marked.parse(section.lines.join("\n"))
           : "<pre>" + esc(section.lines.join("\n")) + "</pre>";
+
+        var pageText = section.pages.length
+          ? "原书第 " + section.pages.join("、") + " 页"
+          : "";
 
         card.innerHTML =
           '<div class="card-head">' +
@@ -892,12 +1308,14 @@ cover: Shutterstock.
               '<div class="kicker">' +
                 String(index + 1).padStart(2, "0") +
                 ' · ' + section.tags.map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("") +
+                (pageText ? ' · <span class="page-chip">' + esc(pageText) + "</span>" : "") +
               "</div>" +
               "<h2>" + esc(section.title) + "</h2>" +
             "</div>" +
             '<button class="fold" type="button" aria-expanded="true">收起</button>' +
           "</div>" +
-          '<div class="card-body markdown-body">' + bodyHtml + "</div>";
+          '<div class="card-body markdown-body">' + bodyHtml + "</div>" +
+          buildNoteHtml(section);
 
         book.appendChild(card);
       });
@@ -922,6 +1340,13 @@ cover: Shutterstock.
 
       document.getElementById("expandAll").addEventListener("click", function () { setAll(false); });
       document.getElementById("collapseAll").addEventListener("click", function () { setAll(true); });
+
+      var studyOpen = true;
+      document.getElementById("toggleStudy").addEventListener("click", function () {
+        studyOpen = !studyOpen;
+        document.querySelectorAll(".study").forEach(function (detail) { detail.open = studyOpen; });
+        this.textContent = studyOpen ? "隐藏学习包" : "显示学习包";
+      });
 
       document.getElementById("search").addEventListener("input", function (event) {
         var query = event.target.value.trim().toLowerCase();
