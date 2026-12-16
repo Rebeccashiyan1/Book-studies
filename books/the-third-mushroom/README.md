@@ -1,29 +1,35 @@
 # The Third Mushroom
 
-《The Fourteenth Goldfish》续作，MinerU 解析得到的英文小说 Markdown。
+A study page for *The Third Mushroom* (sequel to *The Fourteenth Goldfish*), based on the MinerU Markdown source.
 
-## 基本信息
+## Book Info
 
-- **书名**：The Third Mushroom
-- **作者**：Jennifer L. Holm
-- **类型**：儿童小说 / 科幻校园
-- **原始文件**：`D:\MinerU下载\MinerU_markdown_The_Third_Mushroom_(Jennifer_L._Holm)_(z-library.sk,_1lib.sk,_z-lib.sk)_2133149972646965248.md`
-- **解析来源**：MinerU Markdown
+- **Title**: The Third Mushroom
+- **Author**: Jennifer L. Holm
+- **Genre**: Children's novel / science & school story
+- **Source file**: `D:\MinerU下载\MinerU_markdown_The_Third_Mushroom_(Jennifer_L._Holm)_(z-library.sk,_1lib.sk,_z-lib.sk)_2133149972646965248.md`
+- **Parsed by**: MinerU Markdown
 
-## 简介
+## Summary
 
-Ellie 的外公 Melvin 是世界知名科学家，但他通过实验把自己变成了 14 岁男孩的样子。这次他再次来到 Ellie 身边，继续用“科学家”的方式看待世界，也把 Ellie 卷进一连串关于失败、好奇心、家庭和成长的实验里。
+Ellie’s grandfather Melvin is a world-famous scientist who once turned himself into a 14-year-old. When he returns with a strange axolotl specimen, Ellie helps turn it into a science fair experiment. What starts as a “boring” project becomes a lesson about hypotheses, data, patience, accidents, and an unexpected result.
 
-这份 Markdown 保留了 MinerU 解析出的正文与图片链接，适合继续做拆书阅读、章节整理或网页展示。
+## Web Study Page
 
-## 网页展示
+Open [index.html](./index.html) for the English-first study page:
 
-打开 [index.html](./index.html) 可以查看这本书的拆书阅读页：
+- Cover + story summary + 6-day reading plan
+- Character map (Mermaid)
+- 6 days: guide page + English excerpt + vocab notes + after-reading chat
+- Quick quiz (10 questions) + guided retelling + answer key
 
-- 封面 + 故事梗概 + 6 天阅读计划
-- 人物表（Mermaid 关系图）
-- 6 天拆读：导读页 + 英文原文节选 + 词注 + 读后聊页
-- 读后小测（10 题）+ 半提示复述 + 参考答案
+## Files
+
+- `The-Third-Mushroom.md`: Full MinerU Markdown text
+- `index.html`: English-first study web page (HTML + Markdown + Mermaid)
+- `README.md`: This book note
+
+Back to: [Repository index](../../README.md)
 
 ## 仓库内容
 
