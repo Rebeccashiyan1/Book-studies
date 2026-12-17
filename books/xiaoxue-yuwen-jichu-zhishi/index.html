@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>拆书网页 · 小学语文基础知识</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --brand: #2563eb;
+      --brand-soft: #eff6ff;
+      --line: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: var(--brand); }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: #fff;
+      padding: 54px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: .12em;
+      opacity: .85;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.15;
+    }
+
+    .sub {
+      margin: 0 0 12px;
+      font-size: 18px;
+      opacity: .92;
+    }
+
+    .meta {
+      font-size: 14px;
+      opacity: .82;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.55);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .btn.primary {
+      background: #fff;
+      color: #1d4ed8;
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .side {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .side-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    #toc button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    #toc button:hover,
+    #toc button.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .side-tools {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .side-tools button,
+    .fold {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .side-tools button {
+      flex: 1;
+    }
+
+    .side-tools button:hover,
+    .fold:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .search-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .panel,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+    }
+
+    .panel h2,
+    .card h2 {
+      margin-top: 0;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .mermaid {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      overflow: auto;
+      font-size: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-head h2 {
+      margin: 5px 0 0;
+      font-size: 21px;
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    .page-chip {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .markdown-body p {
+      margin: 10px 0;
+    }
+
+    .markdown-body h3 {
+      color: #1e40af;
+      font-size: 18px;
+      margin: 18px 0 6px;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 14px auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--brand);
+      background: var(--brand-soft);
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .markdown-body th { background: #f8fafc; }
+
+    code {
+      background: #f1f5f9;
+      border-radius: 5px;
+      padding: 2px 5px;
+    }
+
+    .card[hidden] { display: none; }
+
+    .study {
+      margin-top: 18px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #f8fbff;
+      overflow: hidden;
+    }
+
+    .study > summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      list-style: none;
+    }
+
+    .study > summary::-webkit-details-marker { display: none; }
+
+    .study > summary::before {
+      content: "? ";
+      display: inline-block;
+      transition: transform .15s ease;
+    }
+
+    .study[open] > summary::before { transform: rotate(90deg); }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .study-block {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .study-block.wide { grid-column: 1 / -1; }
+
+    .study-block h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #1e40af;
+    }
+
+    .study-block p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .zh-translation {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .words { display: grid; gap: 6px; }
+
+    .word {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 8px;
+      align-items: baseline;
+      font-size: 14px;
+    }
+
+    .word b { color: #111827; }
+    .word span { color: var(--brand); font-weight: 700; }
+    .word small { grid-column: 1 / -1; color: var(--muted); }
+
+    .questions {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .questions li { margin: 4px 0; }
+
+    .btn-inline {
+      display: inline-block;
+      border: 1px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .result {
+      margin-top: 10px;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    #toTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--brand);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; max-height: none; }
+      .hero { padding: 36px 18px; }
+      .study-grid { grid-template-columns: 1fr; }
+      .study-block.wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">拆书网页 · HTML + Markdown + Mermaid</p>
+      <h1>小学语文基础知识</h1>
+      <p class="sub">把语文基础拆成七块：拼音、识字、词汇、句子、标点、阅读、写作。</p>
+      <div class="meta">蔡汉湘、梁浩霖、区秉亨 编写 · 广东人民出版社 · 简单易懂版</div>
+      <div class="actions">
+        <a class="btn primary" href="#map">看全书地图</a>
+        <a class="btn" href="./小学语文基础知识.md">打开 Markdown 全文</a>
+        <a class="btn" href="../../index.html">返回书架</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-title">目录</div>
+      <nav id="toc"></nav>
+      <div class="side-tools">
+        <button id="expandAll" type="button">展开全部</button>
+        <button id="collapseAll" type="button">收起全部</button>
+      </div>
+      <div class="side-tools">
+        <button id="toggleStudy" type="button">隐藏学习笔记</button>
+      </div>
+      <label class="search-label" for="search">在本页搜索</label>
+      <input id="search" type="search" placeholder="试试：拼音 / 偏旁 / 修辞 / 写作" />
+    </aside>
+
+    <main>
+      <section id="map" class="panel">
+        <h2>一图看懂全书</h2>
+        <p>先记住这条线：从读准拼音开始，最后落到能读文章、写文章。</p>
+        <pre class="mermaid">
+flowchart TD
+    A["拼音：读准字音"] --> B["识字：认清字形"]
+    B --> C["词汇：理解词义"]
+    C --> D["句子：说完整的话"]
+    D --> E["标点：用对符号"]
+    E --> F["阅读：读懂文章"]
+    F --> G["写作：写出文章"]
+    G --> H["练习：及时发现问题"]
+        </pre>
+      </section>
+
+      <section class="panel">
+        <h2>怎么用这个网页</h2>
+        <ol>
+          <li>点左边的目录标题，可以快速跳到那一部分。</li>
+          <li>每张卡片用 Markdown 写说明，用 Mermaid 画思路图。</li>
+          <li>展开 <strong>学习笔记</strong> 可以看重点词句和思考问题。</li>
+          <li>先自己做小自测，最后再去全文末尾对参考答案。</li>
+          <li>用搜索框找 <code>拼音</code>、<code>偏旁</code>、<code>修辞</code> 等词。</li>
+        </ol>
+      </section>
+
+      <div id="book"></div>
+    </main>
+  </div>
+
+  <button id="toTop" type="button" title="回到顶部" hidden>↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var cards = [
+        {
+          key: "cover",
+          title: "这本书是什么",
+          tags: ["开始", "认识全书"],
+          body: [
+            "![封面](https://cdn-mineru.openxlab.org.cn/result/2026-12-15/151e33f6-3f9d-4b2b-86bf-5fa9eebc79ff/0f3ac5b77ad1d5c88c976dc4172ed1537b6bf6c15e34e78162f5667e250b58eb.jpg)",
+            "",
+            "**书名：** 小学语文基础知识  ",
+            "**编写：** 蔡汉湘、梁浩霖、区秉亨  ",
+            "**出版社：** 广东人民出版社，1982 年  ",
+            "**类型：** 小学语文复习参考书",
+            "",
+            "> 一句话：这不是故事书，而是一本把语文基础分成七块的“工具书”。哪里不会，就先学哪一块。"
+          ].join("\n"),
+          notes: {
+            summary: "这本书依据小学语文教学大纲和通用教材编写，目的是帮助高年级学生系统复习语文基础知识。",
+            words: [
+              { en: "基础知识", zh: "最底子的知识", tip: "拼音、字、词、句这些最基础的内容。" },
+              { en: "复习", zh: "再学一遍", tip: "把学过的知识重新整理、巩固。" },
+              { en: "工具书", zh: "用来查的书", tip: "遇到问题可以翻开来找答案，不一定要从头读到尾。" }
+            ],
+            questions: [
+              "这本书和故事书最大的不同是什么？",
+              "你最想先复习哪一块？为什么？"
+            ]
+          }
+        },
+        {
+          key: "path",
+          title: "学习路线：从拼音到写作",
+          tags: ["路线", "七部分"],
+          body: [
+            "### 一条线记住全书",
+            "先读准，再认清；词语懂了，句子才顺；句子顺了，加上标点，就能读文章、写文章。",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[读准拼音] --> B[认清汉字]",
+            "  B --> C[理解词语]",
+            "  C --> D[写通顺句子]",
+            "  D --> E[用对标点]",
+            "  E --> F[读懂文章]",
+            "  F --> G[写出文章]",
+            "```",
+            "",
+            "### 七个部分",
+            "",
+            "| 顺序 | 部分 | 学会什么 |",
+            "| --- | --- | --- |",
+            "| 1 | 汉语拼音 | 读准字音 |",
+            "| 2 | 识字 | 认清字形、笔顺和偏旁 |",
+            "| 3 | 词汇 | 理解词义、会用词语 |",
+            "| 4 | 句子 | 把话说完整、说通顺 |",
+            "| 5 | 标点符号 | 知道哪里停、哪里问 |",
+            "| 6 | 阅读 | 读懂文章的中心和段落 |",
+            "| 7 | 写作 | 写人记事、写应用文 |"
+          ].join("\n"),
+          notes: {
+            summary: "七部分不是散的：前四部分打基础，后三部分才把基础用起来。",
+            words: [
+              { en: "汉语拼音", zh: "读字工具", tip: "帮我们读准汉字的音。" },
+              { en: "偏旁", zh: "字的部件", tip: "常常能提示字的意思或读音。" },
+              { en: "中心思想", zh: "文章想说什么", tip: "读完后知道作者主要想表达什么。" }
+            ],
+            questions: [
+              "为什么先学拼音和识字，再学阅读和写作？",
+              "你觉得哪一部分最难？哪一部分最有用？"
+            ]
+          }
+        },
+        {
+          key: "pinyin",
+          title: "01 汉语拼音",
+          tags: ["拼音", "读音"],
+          body: [
+            "### 这一部分学什么",
+            "声母、韵母、大小写字母、整体认读音节，还有拼音和声调。",
+            "",
+            "### 记三条就够用",
+            "1. 音节常常由 **声母 + 韵母 + 声调** 组成。",
+            "2. 整体认读音节要直接记住，不用一个一个拼。",
+            "3. 声调不同，意思可能不同，比如 mā / má / mǎ / mà。",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[音节] --> B[声母]",
+            "  A --> C[韵母]",
+            "  A --> D[声调]",
+            "  E[整体认读音节] --> F[直接认读]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "拼音的作用只有一个：把字音读准。先会读，才谈得上认字和朗读。",
+            words: [
+              { en: "声母", zh: "开头的音", tip: "如 b、p、m、f。" },
+              { en: "韵母", zh: "后面的音", tip: "如 a、o、e、ai、ei。" },
+              { en: "声调", zh: "高低升降", tip: "一声平，二声扬，三声拐弯，四声降。" },
+              { en: "整体认读", zh: "直接读", tip: "看到整个音节就直接读出来。" }
+            ],
+            questions: [
+              "一个普通音节通常有哪三部分？",
+              "整体认读音节为什么要单独记？"
+            ]
+          }
+        },
+        {
+          key: "hanzi",
+          title: "02 识字",
+          tags: ["识字", "汉字"],
+          body: [
+            "### 识字不是多抄几遍",
+            "真正记住一个字，要知道它怎么写、为什么这样写、和哪个字容易混。",
+            "",
+            "- **笔画和笔顺**：先写哪一笔，后写哪一笔。",
+            "- **偏旁和结构**：偏旁常常提示意思或读音。",
+            "- **形声字**：一半表意，一半表音。",
+            "- **同音字、形近字**：比一比音、形、义。",
+            "- **查字典**：部首查字法、音序查字法、数笔画查字法。",
+            "- **多音字**：同一个字在不同词里读不同音。",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[识字] --> B[笔画笔顺]",
+            "  A --> C[偏旁结构]",
+            "  A --> D[形声字]",
+            "  A --> E[同音字形近字]",
+            "  A --> F[查字典]",
+            "  A --> G[多音字]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "识字部分是全书最长的一块。它教的是方法：看见一个字，会拆、会比、会查。",
+            words: [
+              { en: "笔顺", zh: "写字顺序", tip: "先横后竖、先撇后捺等规则。" },
+              { en: "形声字", zh: "半意半音", tip: "形旁表意思，声旁提示读音。" },
+              { en: "部首", zh: "查字类别", tip: "字典里按偏旁归类，方便查找。" },
+              { en: "多音字", zh: "一个字多个音", tip: "比如“行”可以读 xíng，也可以读 háng。" }
+            ],
+            questions: [
+              "遇到不认识的字，你会用哪一种查字典方法？",
+              "形声字的形旁和声旁分别有什么作用？"
+            ]
+          }
+        },
+        {
+          key: "cihui",
+          title: "03 词汇",
+          tags: ["词语", "词义"],
+          body: [
+            "### 从“懂一个词”到“会用一个词”",
+            "词汇部分讲词义、同义词、反义词、成语和词类。",
+            "",
+            "- **词义**：本义、引申义、比喻义。",
+            "- **同义词、反义词**：意思相近或相反。",
+            "- **成语**：固定短语，要理解整体意思。",
+            "- **词类**：名词、动词、形容词、代词、量词等。",
+            "",
+            "### 的、地、得 小表",
+            "",
+            "| 用法 | 后面常接 | 例子 |",
+            "| --- | --- | --- |",
+            "| 的 | 名词 | 美丽的花 |",
+            "| 地 | 动词 | 认真地写 |",
+            "| 得 | 补充说明 | 写得好 |",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[一个词] --> B[懂意思]",
+            "  B --> C[找近义和反义]",
+            "  C --> D[学会成语]",
+            "  D --> E[放进句子]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "词是句子的零件。零件选对了，句子才准确、自然。",
+            words: [
+              { en: "本义", zh: "最初的意思", tip: "词最开始表示的意思。" },
+              { en: "引申义", zh: "延伸的意思", tip: "从本义发展出来的意思。" },
+              { en: "成语", zh: "固定短语", tip: "约定俗成，不能随便改字。" },
+              { en: "量词", zh: "表示单位", tip: "如个、只、条、本。" }
+            ],
+            questions: [
+              "“的、地、得”后面分别常接什么？",
+              "你见过哪个成语？它讲的是什么意思？"
+            ]
+          }
+        },
+        {
+          key: "juzi",
+          title: "04 句子",
+          tags: ["句子", "修辞"],
+          body: [
+            "### 把词连成完整的话",
+            "句子部分从句子成分讲起，再学扩句、缩句、造句、修辞和修改病句。",
+            "",
+            "- **句子成分**：谁、做什么、是什么、怎么样。",
+            "- **扩句**：加上修饰语，让句子更具体。",
+            "- **缩句**：去掉修饰语，只留主干。",
+            "- **修辞**：比喻、拟人、夸张、排比、设问、反问。",
+            "- **修改病句**：补成分、去重复、改搭配。",
+            "",
+            "> 例：小鸟飞。→ 一只漂亮的小鸟在天空中快乐地飞。→ 小鸟飞。",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[词] --> B[句子主干]",
+            "  B --> C[扩句：更具体]",
+            "  B --> D[缩句：留主干]",
+            "  C --> E[修辞：更生动]",
+            "  D --> F[修改：更通顺]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "扩句和缩句是一对反方向练习：一个让句子变丰富，一个让句子变干净。",
+            words: [
+              { en: "主干", zh: "句子骨架", tip: "谁 + 做什么，或什么 + 怎么样。" },
+              { en: "扩句", zh: "加修饰", tip: "加上时间、地点、样子等。" },
+              { en: "修辞", zh: "表达技巧", tip: "让句子更生动、更有力量。" },
+              { en: "病句", zh: "有问题的句子", tip: "不完整、重复、搭配不当都算病句。" }
+            ],
+            questions: [
+              "扩句和缩句有什么不同？",
+              "比喻和拟人分别是什么？各举一个例子。"
+            ]
+          }
+        },
+        {
+          key: "biaodian",
+          title: "05 标点符号",
+          tags: ["标点", "停顿"],
+          body: [
+            "### 标点像句子里的红绿灯",
+            "它告诉读者哪里停、哪里问、哪里是引用。",
+            "",
+            "| 标点 | 主要作用 | 简单例子 |",
+            "| --- | --- | --- |",
+            "| 。 | 一句话说完了 | 今天下雨。 |",
+            "| ？ | 提出问题 | 你去吗？ |",
+            "| ！ | 表示感叹 | 太好了！ |",
+            "| ， | 句中停顿 | 早上，我去学校。 |",
+            "| 、 | 并列词语 | 语文、数学、英语 |",
+            "| ： | 提示下文 | 他说：我来了。 |",
+            "| “ ” | 引用说话 | 妈妈说：“慢点。” |",
+            "| 《 》 | 书名篇名 | 我读《稻草人》。 |",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[标点符号] --> B[停顿]",
+            "  A --> C[语气]",
+            "  A --> D[引用]",
+            "  B --> E[逗号和句号]",
+            "  C --> F[问号和叹号]",
+            "  D --> G[引号和书名号]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "标点不只是“小符号”。用错了，句子的意思和语气都会变。",
+            words: [
+              { en: "句号", zh: "。", tip: "陈述句结束用。" },
+              { en: "问号", zh: "？", tip: "提出问题用。" },
+              { en: "引号", zh: "“ ”", tip: "引用别人说的话用。" },
+              { en: "书名号", zh: "《 》", tip: "书名、篇名、报刊名用。" }
+            ],
+            questions: [
+              "问号和叹号分别表示什么语气？",
+              "写作文时，引用别人说的话应该用什么符号？"
+            ]
+          }
+        },
+        {
+          key: "yuedu",
+          title: "06 阅读",
+          tags: ["阅读", "理解"],
+          body: [
+            "### 阅读就是把文章读“懂”",
+            "这一部分教四件事：找中心、分段落、概括段意、分析写法。",
+            "",
+            "1. **归纳中心思想**：这篇文章主要想说什么？",
+            "2. **划分段落**：看意思在哪里转换。",
+            "3. **概括段意**：用自己的话说这一段写了什么。",
+            "4. **分析文章**：看结构、写法和词语运用。",
+            "",
+            "> 小窍门：先回到原文找依据，再写自己的话，不要凭印象乱猜。",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[读文章] --> B[先懂大意]",
+            "  B --> C[分清段落]",
+            "  C --> D[概括段意]",
+            "  D --> E[找中心思想]",
+            "  E --> F[再看怎么写]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "阅读题不是把原文抄一遍，而是先理解，再用自己的话说清楚。",
+            words: [
+              { en: "段落", zh: "一层意思", tip: "一个相对完整的意思常常是一段。" },
+              { en: "段意", zh: "段落大意", tip: "这一段主要写了什么。" },
+              { en: "中心思想", zh: "主要意思", tip: "作者最想告诉读者的内容或道理。" },
+              { en: "写法", zh: "表达方式", tip: "文章怎样开头、怎样写具体。" }
+            ],
+            questions: [
+              "概括段意时，为什么要尽量用自己的话？",
+              "找中心思想时，可以从哪里找依据？"
+            ]
+          }
+        },
+        {
+          key: "xiezuo",
+          title: "07 写作",
+          tags: ["写作", "作文"],
+          body: [
+            "### 从写清楚开始",
+            "写作部分先学记叙文，再学书信、日记、读书笔记，最后练扩写、缩写、改写和看图作文。",
+            "",
+            "- **记叙文**：写人记事，交代时间、地点、人物和事情的经过。",
+            "- **应用文**：书信、日记、读书笔记，格式要对。",
+            "- **其他练习**：扩写、缩写、改写、看图作文。",
+            "",
+            "### 写记叙文的 5 步",
+            "1. 审题：题目要我写什么？",
+            "2. 选材：选一件真实、具体的事。",
+            "3. 排序：按时间或事情发展顺序写。",
+            "4. 详略：重要的多写，次要的少写。",
+            "5. 修改：改错别字和不通顺的句子。",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[审题] --> B[选材]",
+            "  B --> C[排序]",
+            "  C --> D[写具体]",
+            "  D --> E[修改誊清]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "好作文不是堆好词，而是把一件事写清楚、写具体、写出自己的感受。",
+            words: [
+              { en: "审题", zh: "看清题目", tip: "先弄清题目让写什么。" },
+              { en: "详略", zh: "多少安排", tip: "重点内容写详细，其他内容简略。" },
+              { en: "应用文", zh: "实用文章", tip: "书信、日记、读书笔记等。" },
+              { en: "改写", zh: "换个写法", tip: "保留主要内容，改变表达方式。" }
+            ],
+            questions: [
+              "写记叙文前，先要弄清楚哪三件事？",
+              "为什么作文写完后还要修改？"
+            ]
+          }
+        },
+        {
+          key: "lianxi",
+          title: "练习怎么用",
+          tags: ["练习", "自测"],
+          body: [
+            "### 每学一块，就练一块",
+            "本书每部分后面都有练习，书末还有“附：练习参考答案”。",
+            "",
+            "1. 先自己做，不要边看答案边写。",
+            "2. 做完再对答案。",
+            "3. 错了不要只改答案，要回到前面的知识点看一遍。",
+            "4. 把常错的词和句子记到一个小本子上。",
+            "",
+            "### 小自测",
+            "1. 一个普通音节通常有哪三部分？",
+            "2. 的、地、得 后面分别常接什么？",
+            "3. 概括段意时，最好用谁的话？",
+            "4. 书信属于哪一类作文？",
+            "5. 修改病句时，常见的问题有哪些？",
+            "",
+            "<button class=\"btn-inline\" id=\"quizTip\" type=\"button\">看提示</button>",
+            "<p class=\"result\" id=\"quizResult\"></p>",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[先自己做] --> B[再对答案]",
+            "  B --> C[找出原因]",
+            "  C --> D[回去复习]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "练习的目的不是打分，而是帮你发现哪一块还没学牢。",
+            words: [
+              { en: "自测", zh: "自己检查", tip: "先独立做，再核对。" },
+              { en: "参考答案", zh: "参考用的答案", tip: "思路可能不止一种，答案只是参考。" },
+              { en: "错题", zh: "做错的题", tip: "最有复习价值的地方。" }
+            ],
+            questions: [
+              "为什么对答案前要先自己做一遍？",
+              "你准备把哪些内容记进错题本？"
+            ]
+          }
+        }
+      ];
+
+      if (window.marked) {
+        marked.setOptions({ gfm: true, breaks: true });
+      }
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function buildNoteHtml(note) {
+        var wordHtml = (note.words || []).map(function (word) {
+          return '<div class="word"><b>' + esc(word.en) + '</b><span>' + esc(word.zh) + '</span><small>' + esc(word.tip) + '</small></div>';
+        }).join("");
+
+        var questionHtml = (note.questions || []).map(function (question) {
+          return "<li>" + esc(question) + "</li>";
+        }).join("");
+
+        return '<details class="study" open>' +
+          "<summary>学习笔记 · 小结 + 词句 + 问题</summary>" +
+          '<div class="study-grid">' +
+            (note.summary ? '<div class="study-block wide"><h4>一句话小结</h4><p>' + esc(note.summary) + "</p></div>" : "") +
+            (wordHtml ? '<div class="study-block"><h4>重点词句</h4><div class="words">' + wordHtml + "</div></div>" : "") +
+            (questionHtml ? '<div class="study-block wide"><h4>想一想</h4><ol class="questions">' + questionHtml + "</ol></div>" : "") +
+          "</div>" +
+          "</details>";
+      }
+
+      var book = document.getElementById("book");
+      var toc = document.getElementById("toc");
+      var navButtons = [];
+
+      cards.forEach(function (cardData, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.dataset.target = "sec-" + cardData.key;
+        button.textContent = String(index + 1).padStart(2, "0") + " " + cardData.title;
+        button.addEventListener("click", function () {
+          var target = document.getElementById(button.dataset.target);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        toc.appendChild(button);
+        navButtons.push(button);
+
+        var card = document.createElement("section");
+        card.className = "card";
+        card.id = "sec-" + cardData.key;
+        var noteText = (cardData.notes.summary || "") + " " +
+          (cardData.notes.words || []).map(function (w) { return w.en + " " + w.zh + " " + w.tip; }).join(" ") + " " +
+          (cardData.notes.questions || []).join(" ");
+        card.dataset.text = (cardData.title + " " + cardData.tags.join(" ") + " " + cardData.body + " " + noteText).toLowerCase();
+
+        var bodyHtml = window.marked ? marked.parse(cardData.body) : "<pre>" + esc(cardData.body) + "</pre>";
+
+        card.innerHTML =
+          '<div class="card-head">' +
+            "<div>" +
+              '<div class="kicker">' +
+                String(index + 1).padStart(2, "0") +
+                " · " + cardData.tags.map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("") +
+              "</div>" +
+              "<h2>" + esc(cardData.title) + "</h2>" +
+            "</div>" +
+            '<button class="fold" type="button" aria-expanded="true">收起</button>' +
+          "</div>" +
+          '<div class="card-body markdown-body">' + bodyHtml + "</div>" +
+          buildNoteHtml(cardData.notes);
+
+        book.appendChild(card);
+      });
+
+      document.querySelectorAll(".fold").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var body = button.closest(".card").querySelector(".card-body");
+          var willHide = !body.hidden;
+          body.hidden = willHide;
+          button.textContent = willHide ? "展开" : "收起";
+          button.setAttribute("aria-expanded", String(!willHide));
+        });
+      });
+
+      function setAll(hidden) {
+        document.querySelectorAll(".card-body").forEach(function (body) { body.hidden = hidden; });
+        document.querySelectorAll(".fold").forEach(function (button) {
+          button.textContent = hidden ? "展开" : "收起";
+          button.setAttribute("aria-expanded", String(!hidden));
+        });
+      }
+
+      document.getElementById("expandAll").addEventListener("click", function () { setAll(false); });
+      document.getElementById("collapseAll").addEventListener("click", function () { setAll(true); });
+
+      var studyOpen = true;
+      document.getElementById("toggleStudy").addEventListener("click", function () {
+        studyOpen = !studyOpen;
+        document.querySelectorAll("details.study").forEach(function (detail) { detail.open = studyOpen; });
+        this.textContent = studyOpen ? "隐藏学习笔记" : "显示学习笔记";
+      });
+
+      document.getElementById("search").addEventListener("input", function (event) {
+        var query = event.target.value.trim().toLowerCase();
+        document.querySelectorAll(".card").forEach(function (card) {
+          card.hidden = !!query && card.dataset.text.indexOf(query) === -1;
+        });
+      });
+
+      function activate(id) {
+        navButtons.forEach(function (button) {
+          button.classList.toggle("active", button.dataset.target === id);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) activate(entry.target.id);
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        document.querySelectorAll(".card").forEach(function (card) { observer.observe(card); });
+      }
+
+      var toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", function () { toTop.hidden = window.scrollY < 400; });
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      document.addEventListener("click", function (event) {
+        if (event.target && event.target.id === "quizTip") {
+          document.getElementById("quizResult").textContent = "参考：1. 声母+韵母+声调。2. 的+名词，地+动词，得+补充说明。3. 用自己的话。4. 应用文。5. 成分残缺、搭配不当、重复累赘、关联词用错、语序不当、意思含糊等。";
+        }
+      });
+
+      // Markdown fenced mermaid blocks become code.language-mermaid; convert them so Mermaid can render them.
+      document.querySelectorAll("code.language-mermaid").forEach(function (code) {
+        var wrap = code.closest("pre");
+        if (wrap) {
+          wrap.className = "mermaid";
+          wrap.textContent = code.textContent;
+        } else {
+          var pre = document.createElement("pre");
+          pre.className = "mermaid";
+          pre.textContent = code.textContent;
+          code.parentNode.replaceChild(pre, code);
+        }
+      });
+
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: "default" });
+      }
+    })();
+  </script>
+</body>
+</html>
