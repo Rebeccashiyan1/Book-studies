@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>拆书网页 · The One and Only Ivan</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --brand: #2563eb;
+      --brand-soft: #eff6ff;
+      --line: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif; line-height: 1.7; }
+    a { color: var(--brand); }
+    .hero { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: #fff; padding: 54px 20px; }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .eyebrow { margin: 0 0 8px; font-size: 13px; letter-spacing: .12em; opacity: .85; }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 52px); line-height: 1.15; }
+    .sub { margin: 0 0 12px; font-size: 18px; opacity: .92; }
+    .meta { font-size: 14px; opacity: .82; }
+    .actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); color: #fff; text-decoration: none; font-size: 14px; background: rgba(255,255,255,.08); }
+    .btn.primary { background: #fff; color: #1d4ed8; border-color: #fff; font-weight: 700; }
+    .layout { max-width: 1180px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 264px 1fr; gap: 24px; align-items: start; }
+    .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .side-title { font-weight: 800; margin-bottom: 10px; }
+    #toc button { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--muted); padding: 7px 9px; border-radius: 8px; cursor: pointer; font-size: 14px; line-height: 1.35; }
+    #toc button:hover, #toc button.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+    .side-tools { display: flex; gap: 8px; margin: 12px 0; }
+    .side-tools button, .fold { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+    .side-tools button { flex: 1; }
+    .side-tools button:hover, .fold:hover { border-color: var(--brand); color: var(--brand); }
+    .search-label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; }
+    input[type="search"] { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; font-size: 14px; outline: none; }
+    input[type="search"]:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59,130,246,.12); }
+    .panel, .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(15, 23, 42, .04); }
+    .panel h2, .card h2 { margin-top: 0; color: #1e3a8a; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .kicker { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: #4338ca; font-size: 12px; vertical-align: middle; }
+    .card-body { min-width: 0; }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 { color: #1e3a8a; margin-top: 1.1em; }
+    .markdown-body h3 { font-size: 18px; }
+    .markdown-body p { margin: 10px 0; }
+    .markdown-body ul, .markdown-body ol { padding-left: 22px; }
+    .markdown-body li { margin: 6px 0; }
+    .markdown-body blockquote { margin: 12px 0; padding: 10px 14px; border-left: 4px solid #93c5fd; background: #eff6ff; border-radius: 0 10px 10px 0; }
+    .markdown-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    .markdown-body th, .markdown-body td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+    .markdown-body th { background: #f8fafc; text-align: left; }
+    .markdown-body code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+    .markdown-body pre:not(.mermaid) { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow: auto; }
+    .markdown-body img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .mermaid { background: #f8fafc; border-radius: 12px; padding: 10px; margin: 14px 0; overflow: auto; }
+    .study { margin-top: 16px; border: 1px solid #dbeafe; background: #f8fbff; border-radius: 12px; }
+    .study > summary { cursor: pointer; padding: 12px 14px; font-weight: 800; color: #1d4ed8; list-style: none; user-select: none; }
+    .study > summary::-webkit-details-marker { display: none; }
+    .study > summary::before { content: "▸ "; display: inline-block; transition: transform .15s ease; }
+    .study[open] > summary::before { transform: rotate(90deg); }
+    .study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; }
+    .study-block { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .study-block.wide { grid-column: 1 / -1; }
+    .study-block h4 { margin: 0 0 6px; font-size: 14px; color: #1e40af; }
+    .study-block p { margin: 0; font-size: 14px; }
+    .words { display: grid; gap: 6px; }
+    .word { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; font-size: 14px; }
+    .word b { color: #111827; }
+    .word span { color: var(--brand); font-weight: 700; }
+    .word small { grid-column: 1 / -1; color: var(--muted); }
+    .questions { margin: 0; padding-left: 20px; font-size: 14px; }
+    .questions li { margin: 4px 0; }
+    .btn-inline { display: inline-block; border: 1px solid #93c5fd; background: #eff6ff; color: #1e40af; border-radius: 8px; padding: 7px 10px; cursor: pointer; font-size: 14px; }
+    .result { margin-top: 10px; color: #166534; font-weight: 700; }
+    #toTop { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; font-size: 22px; cursor: pointer; box-shadow: 0 8px 20px rgba(37, 99, 235, .35); }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; max-height: none; }
+      .hero { padding: 36px 18px; }
+      .study-grid { grid-template-columns: 1fr; }
+      .study-block.wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Book Study · HTML + Markdown + Mermaid</p>
+      <h1>The One and Only Ivan</h1>
+      <p class="sub">一个简单易懂的拆书页：用人物关系、故事路线和关键场景，看懂 Ivan 的承诺与勇气。</p>
+      <div class="meta">Katherine Applegate · Patricia Castelao 插图 · 儿童小说 · 简单易懂版</div>
+      <div class="actions">
+        <a class="btn primary" href="#map">看故事地图</a>
+        <a class="btn" href="./The-One-and-Only-Ivan.md">打开 Markdown 全文</a>
+        <a class="btn" href="../../index.html">返回书架</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-title">目录</div>
+      <nav id="toc"></nav>
+      <div class="side-tools">
+        <button id="expandAll" type="button">展开全部</button>
+        <button id="collapseAll" type="button">收起全部</button>
+      </div>
+      <div class="side-tools">
+        <button id="toggleStudy" type="button">隐藏学习笔记</button>
+      </div>
+      <label class="search-label" for="search">在本页搜索</label>
+      <input id="search" type="search" placeholder="试试：Ivan / Ruby / promise / zoo" />
+    </aside>
+
+    <main>
+      <section id="map" class="panel">
+        <h2>一图看懂故事</h2>
+        <p>先记住这条线：Ivan 生活在商场里，遇见 Ruby 后，决定为她争取更好的未来。</p>
+        <pre class="mermaid">
+flowchart TD
+    A["Ivan 住在商场"] --> B["和 Stella、Bob 做朋友"]
+    B --> C["小象 Ruby 来了"]
+    C --> D["Stella 生病去世"]
+    D --> E["Ivan 许下承诺"]
+    E --> F["用画画传达求助"]
+    F --> G["人们看见并行动"]
+    G --> H["Ivan 和 Ruby 去动物园"]
+        </pre>
+      </section>
+
+      <section class="panel">
+        <h2>怎么用这个网页</h2>
+        <ol>
+          <li>点左边目录，可以跳到任意一部分。</li>
+          <li>每张卡片用 Markdown 讲重点，用 Mermaid 画人物关系或故事路线。</li>
+          <li>展开 <strong>学习笔记</strong> 看重点词和思考题。</li>
+          <li>最后用 5 句话复述故事，检查自己是否真的看懂了。</li>
+          <li>可以搜索 <code>Ivan</code>、<code>Ruby</code>、<code>promise</code>、<code>zoo</code>。</li>
+        </ol>
+      </section>
+
+      <div id="book"></div>
+    </main>
+  </div>
+
+  <button id="toTop" type="button" title="回到顶部" hidden>↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var cards = [
+        {
+          key: "cover",
+          title: "这本书是什么",
+          tags: ["开始", "认识故事"],
+          body: [
+            "![The One and Only Ivan](https://cdn-mineru.openxlab.org.cn/result/2026-12-18/c61ac7e7-29cb-421b-8281-ddd7b59111da/3fb62577e6a00cc12955d3badf5a9789e74adb9c7dbd58bc6054886fb1ea607b.jpg)",
+            "",
+            "**书名：** The One and Only Ivan（独一无二的伊万）  ",
+            "**作者：** Katherine Applegate  ",
+            "**插图：** Patricia Castelao  ",
+            "**类型：** 儿童小说 / 成长与友谊",
+            "",
+            "> 一句话：大猩猩 Ivan 住在购物中心的笼子里。为了小象 Ruby，他学会用画和勇气守住一个承诺。"
+          ].join("\n"),
+          notes: {
+            summary: "这是一个从动物视角讲的故事，语言简单，但情绪很深。重点不是打怪冒险，而是友谊、希望和改变。",
+            words: [
+              { en: "gorilla", zh: "大猩猩", tip: "Ivan 的身份，他是银背大猩猩（silverback）。" },
+              { en: "domain", zh: "领地/笼子", tip: "Ivan 把自己住的地方叫 domain。" },
+              { en: "promise", zh: "承诺", tip: "承诺推动了整个故事。" }
+            ],
+            questions: [
+              "如果动物会讲故事，你觉得它会看到什么人类没注意到的事？",
+              "“笼子”和“家”有什么不同？"
+            ]
+          }
+        },
+        {
+          key: "ivan",
+          title: "01 Ivan 是谁",
+          tags: ["人物", "Ivan"],
+          body: [
+            "Ivan 是一只银背大猩猩，也是故事的讲述者。",
+            "",
+            "- 他住在 **Exit 8 Big Top Mall and Video Arcade**（8号出口大顶商场）。",
+            "- 他每天看电视、画画、观察人。",
+            "- 他常说自己“习惯了”，但其实很孤独。",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[Ivan] --> B[银背大猩猩]",
+            "  A --> C[会画画]",
+            "  A --> D[住在商场笼子里]",
+            "  A --> E[看起来平静其实孤独]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "Ivan 看起来安静，其实心里有很多没说出来的记忆和感受。",
+            words: [
+              { en: "silverback", zh: "银背大猩猩", tip: "成年雄性大猩猩，背上有银色毛发。" },
+              { en: "artist", zh: "艺术家", tip: "Ivan 喜欢画画，画画后来帮了大家。" },
+              { en: "lonely", zh: "孤独的", tip: "他很久没有真正的同类朋友。" }
+            ],
+            questions: [
+              "Ivan 为什么说自己“习惯了”？",
+              "画画对 Ivan 来说可能有什么意义？"
+            ]
+          }
+        },
+        {
+          key: "friends",
+          title: "02 朋友们",
+          tags: ["人物", "友谊"],
+          body: [
+            "### Ivan 身边的重要人物",
+            "",
+            "| 角色 | 身份 | 对 Ivan 的意义 |",
+            "| --- | --- | --- |",
+            "| Stella | 老象 | 像智慧的大姐姐，懂 Ivan |",
+            "| Bob | 流浪狗 | 幽默、直接，是好朋友 |",
+            "| Ruby | 小象 | 让 Ivan 重新看到希望 |",
+            "| Julia | 小女孩 | 看懂 Ivan 的画 |",
+            "| Mack | 商场老板 | 给他们吃住，但也把他们关起来 |",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  Ivan((Ivan)) --- Stella[Stella 老象]",
+            "  Ivan --- Bob[Bob 小狗]",
+            "  Ivan --- Ruby[Ruby 小象]",
+            "  Ivan --- Julia[Julia 小女孩]",
+            "  Ivan --- Mack[Mack 老板]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "每个角色都推动了 Ivan：有人给温暖，有人带来问题，有人帮他行动。",
+            words: [
+              { en: "Stella", zh: "史黛拉", tip: "年长的大象，温柔又坚定。" },
+              { en: "Ruby", zh: "露比", tip: "新来的小象，天真但敏感。" },
+              { en: "Bob", zh: "鲍勃", tip: "流浪狗，说话直接，心地很好。" }
+            ],
+            questions: [
+              "你最喜欢哪个角色？为什么？",
+              "Julia 为什么对故事很重要？"
+            ]
+          }
+        },
+        {
+          key: "mall",
+          title: "03 笼子里的生活",
+          tags: ["环境", "问题"],
+          body: [
+            "Ivan 生活的地方叫 Big Top Mall，听起来热闹，其实很小。",
+            "",
+            "- 动物被关在狭小的 domain 里。",
+            "- 人们来看表演、买票。",
+            "- Mack 不是完全坏人，但他把动物当成生意。",
+            "",
+            "> 这本书让我们看到：有人给你食物，不等于给了你真正的生活。",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[商场想要客人] --> B[动物表演]",
+            "  B --> C[赚钱]",
+            "  C --> D[动物继续被关着]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "故事的冲突不是打怪兽，而是“习惯了不好的生活”。",
+            words: [
+              { en: "cage", zh: "笼子", tip: "限制自由的地方。" },
+              { en: "show", zh: "表演", tip: "动物被要求给人看。" },
+              { en: "owner", zh: "主人/老板", tip: "Mack 管理商场和动物。" }
+            ],
+            questions: [
+              "Mack 为什么会这样对动物？",
+              "如果你是观众，你会怎么看这个表演？"
+            ]
+          }
+        },
+        {
+          key: "promise",
+          title: "04 Stella 的承诺",
+          tags: ["转折", "承诺"],
+          body: [
+            "Ruby 来了以后，Stella 的身体越来越差。她不希望 Ruby 一辈子被关在笼子里。",
+            "",
+            "Stella 让 Ivan 答应一件事：**照顾 Ruby，让她去更好的地方。**",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[Stella 生病] --> B[担心 Ruby 的未来]",
+            "  B --> C[请求 Ivan 帮忙]",
+            "  C --> D[Ivan 说出承诺]",
+            "  D --> E[故事开始改变]",
+            "```",
+            "",
+            "这是一句很重的“yes”。因为 Ivan 还不知道怎么做到。"
+          ].join("\n"),
+          notes: {
+            summary: "承诺是全书的发动机。Ivan 从“看着”变成“负责”。",
+            words: [
+              { en: "take care of", zh: "照顾", tip: "不只是陪着，还要为对方想办法。" },
+              { en: "hope", zh: "希望", tip: "Stella 把希望交给了 Ivan。" },
+              { en: "brave", zh: "勇敢的", tip: "勇敢不是不害怕，而是害怕也去做。" }
+            ],
+            questions: [
+              "Ivan 为什么会答应 Stella？",
+              "你做过很难实现的承诺吗？"
+            ]
+          }
+        },
+        {
+          key: "art",
+          title: "05 用画画说话",
+          tags: ["行动", "画画"],
+          body: [
+            "Ivan 不会像人一样说话，但他会画画。",
+            "",
+            "他把颜料、纸和记忆拼起来，画出 Ruby 和动物园的样子，想让人类明白：**Ruby 需要自由。**",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[Ivan 的记忆] --> B[画画]",
+            "  B --> C[Julia 看懂了]",
+            "  C --> D[大人注意到]",
+            "  D --> E[事情开始改变]",
+            "```",
+            "",
+            "这说明：表达不只有说话一种方式。"
+          ].join("\n"),
+          notes: {
+            summary: "画画是 Ivan 的语言。真正的沟通，是让别人看见你想表达的意思。",
+            words: [
+              { en: "painting", zh: "画作", tip: "Ivan 用画传达信息。" },
+              { en: "message", zh: "信息", tip: "画里藏着求助的信息。" },
+              { en: "understand", zh: "理解", tip: "Julia 愿意认真看，所以她理解了。" }
+            ],
+            questions: [
+              "如果你不能说话，你会怎么求助？",
+              "为什么 Julia 能看懂 Ivan 的画？"
+            ]
+          }
+        },
+        {
+          key: "ending",
+          title: "06 新的生活",
+          tags: ["结局", "改变"],
+          body: [
+            "人们终于注意到动物们的处境。Ruby 和 Ivan 离开了商场，去了动物园。",
+            "",
+            "动物园不是完美的野外，但比笼子更接近动物需要的生活：",
+            "",
+            "- 更大的空间",
+            "- 更自然的环境",
+            "- 可以遇见同类",
+            "",
+            "```mermaid",
+            "flowchart TD",
+            "  A[商场笼子] -->|被看见| B[离开商场]",
+            "  B --> C[来到动物园]",
+            "  C --> D[Ruby 有象群]",
+            "  C --> E[Ivan 学会做真正的大猩猩]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "结局不是“回到过去”，而是“走向更好的未来”。",
+            words: [
+              { en: "freedom", zh: "自由", tip: "能更像自己地生活。" },
+              { en: "safe place", zh: "安全的地方", tip: "Stella 希望 Ruby 去的地方。" },
+              { en: "family", zh: "群体/家人", tip: "动物也需要同类陪伴。" }
+            ],
+            questions: [
+              "为什么动物园比商场更适合 Ivan 和 Ruby？",
+              "这个结局让你觉得安心，还是还有点难过？"
+            ]
+          }
+        },
+        {
+          key: "themes",
+          title: "07 这本书想告诉我们什么",
+          tags: ["主题", "思考"],
+          body: [
+            "### 三个最重要的主题",
+            "",
+            "| 主题 | 书里的例子 | 一句话理解 |",
+            "| --- | --- | --- |",
+            "| 友谊 | Ivan、Stella、Bob、Ruby 互相陪伴 | 真正的朋友会互相照顾 |",
+            "| 承诺 | Ivan 答应 Stella | 说到就要想办法做到 |",
+            "| 勇气 | Ivan 用画画求助 | 小小行动也能改变大事 |",
+            "",
+            "```mermaid",
+            "mindmap",
+            "  root((The One and Only Ivan))",
+            "    友谊",
+            "      陪伴",
+            "      信任",
+            "    承诺",
+            "      责任",
+            "      行动",
+            "    勇气",
+            "      表达",
+            "      改变",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "这本书很温柔，也很有力量：它让人看见被关住的动物，也看见改变的可能。",
+            words: [
+              { en: "friendship", zh: "友谊", tip: "朋友之间的支持和信任。" },
+              { en: "courage", zh: "勇气", tip: "敢于行动。" },
+              { en: "responsibility", zh: "责任", tip: "答应了就要尽力。" }
+            ],
+            questions: [
+              "你觉得 Ivan 最勇敢的一刻是什么？",
+              "这本书最打动你的地方是什么？"
+            ]
+          }
+        },
+        {
+          key: "practice",
+          title: "读后小练习",
+          tags: ["练习", "复述"],
+          body: [
+            "### 用 5 句话复述故事",
+            "1. Ivan 住在哪里？和谁在一起？",
+            "2. Ruby 来了以后发生了什么？",
+            "3. Stella 让 Ivan 答应了什么？",
+            "4. Ivan 怎么求助？",
+            "5. 最后 Ruby 和 Ivan 去了哪里？",
+            "",
+            "### 小自测",
+            "- Ivan 是什么动物？",
+            "- 他最好的朋友有哪些？",
+            "- 他为什么开始画画？",
+            "- “promise” 在故事里为什么重要？",
+            "",
+            "<button class=\"btn-inline\" id=\"quizTip\" type=\"button\">看参考答案</button>",
+            "<p class=\"result\" id=\"quizResult\"></p>",
+            "",
+            "```mermaid",
+            "flowchart LR",
+            "  A[人物] --> B[问题]",
+            "  B --> C[承诺]",
+            "  C --> D[行动]",
+            "  D --> E[结果]",
+            "```"
+          ].join("\n"),
+          notes: {
+            summary: "复述时抓“人物—问题—承诺—行动—结果”五个点，就不会乱。",
+            words: [
+              { en: "retell", zh: "复述", tip: "用自己的话把故事讲出来。" },
+              { en: "problem", zh: "问题", tip: "动物被关在商场里。" },
+              { en: "solution", zh: "解决办法", tip: "Ivan 用画画传达信息。" }
+            ],
+            questions: [
+              "如果只用一句话介绍这本书，你会怎么说？",
+              "你会把这本书推荐给谁？为什么？"
+            ]
+          }
+        }
+      ];
+
+      if (window.marked) {
+        marked.setOptions({ gfm: true, breaks: true });
+      }
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function buildNoteHtml(note) {
+        var wordHtml = (note.words || []).map(function (word) {
+          return '<div class="word"><b>' + esc(word.en) + '</b><span>' + esc(word.zh) + '</span><small>' + esc(word.tip) + '</small></div>';
+        }).join("");
+
+        var questionHtml = (note.questions || []).map(function (question) {
+          return "<li>" + esc(question) + "</li>";
+        }).join("");
+
+        return '<details class="study" open>' +
+          "<summary>学习笔记 · 小结 + 词句 + 问题</summary>" +
+          '<div class="study-grid">' +
+            (note.summary ? '<div class="study-block wide"><h4>一句话小结</h4><p>' + esc(note.summary) + "</p></div>" : "") +
+            (wordHtml ? '<div class="study-block"><h4>重点词句</h4><div class="words">' + wordHtml + "</div></div>" : "") +
+            (questionHtml ? '<div class="study-block wide"><h4>想一想</h4><ol class="questions">' + questionHtml + "</ol></div>" : "") +
+          "</div>" +
+          "</details>";
+      }
+
+      var book = document.getElementById("book");
+      var toc = document.getElementById("toc");
+      var navButtons = [];
+
+      cards.forEach(function (cardData, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.dataset.target = "sec-" + cardData.key;
+        button.textContent = String(index + 1).padStart(2, "0") + " " + cardData.title;
+        button.addEventListener("click", function () {
+          var target = document.getElementById(button.dataset.target);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        toc.appendChild(button);
+        navButtons.push(button);
+
+        var card = document.createElement("section");
+        card.className = "card";
+        card.id = "sec-" + cardData.key;
+        var noteText = (cardData.notes.summary || "") + " " +
+          (cardData.notes.words || []).map(function (w) { return w.en + " " + w.zh + " " + w.tip; }).join(" ") + " " +
+          (cardData.notes.questions || []).join(" ");
+        card.dataset.text = (cardData.title + " " + cardData.tags.join(" ") + " " + cardData.body + " " + noteText).toLowerCase();
+
+        var bodyHtml = window.marked ? marked.parse(cardData.body) : "<pre>" + esc(cardData.body) + "</pre>";
+
+        card.innerHTML =
+          '<div class="card-head">' +
+            "<div>" +
+              '<div class="kicker">' +
+                String(index + 1).padStart(2, "0") +
+                " · " + cardData.tags.map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("") +
+              "</div>" +
+              "<h2>" + esc(cardData.title) + "</h2>" +
+            "</div>" +
+            '<button class="fold" type="button" aria-expanded="true">收起</button>' +
+          "</div>" +
+          '<div class="card-body markdown-body">' + bodyHtml + "</div>" +
+          buildNoteHtml(cardData.notes);
+
+        book.appendChild(card);
+      });
+
+      document.querySelectorAll(".fold").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var body = button.closest(".card").querySelector(".card-body");
+          var willHide = !body.hidden;
+          body.hidden = willHide;
+          button.textContent = willHide ? "展开" : "收起";
+          button.setAttribute("aria-expanded", String(!willHide));
+        });
+      });
+
+      function setAll(hidden) {
+        document.querySelectorAll(".card-body").forEach(function (body) { body.hidden = hidden; });
+        document.querySelectorAll(".fold").forEach(function (button) {
+          button.textContent = hidden ? "展开" : "收起";
+          button.setAttribute("aria-expanded", String(!hidden));
+        });
+      }
+
+      document.getElementById("expandAll").addEventListener("click", function () { setAll(false); });
+      document.getElementById("collapseAll").addEventListener("click", function () { setAll(true); });
+
+      var studyOpen = true;
+      document.getElementById("toggleStudy").addEventListener("click", function () {
+        studyOpen = !studyOpen;
+        document.querySelectorAll("details.study").forEach(function (detail) { detail.open = studyOpen; });
+        this.textContent = studyOpen ? "隐藏学习笔记" : "显示学习笔记";
+      });
+
+      document.getElementById("search").addEventListener("input", function (event) {
+        var query = event.target.value.trim().toLowerCase();
+        document.querySelectorAll(".card").forEach(function (card) {
+          card.hidden = !!query && card.dataset.text.indexOf(query) === -1;
+        });
+      });
+
+      function activate(id) {
+        navButtons.forEach(function (button) {
+          button.classList.toggle("active", button.dataset.target === id);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) activate(entry.target.id);
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        document.querySelectorAll(".card").forEach(function (card) { observer.observe(card); });
+      }
+
+      var toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", function () { toTop.hidden = window.scrollY < 400; });
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      document.addEventListener("click", function (event) {
+        if (event.target && event.target.id === "quizTip") {
+          document.getElementById("quizResult").textContent = "参考：Ivan 是银背大猩猩；朋友有 Stella、Bob、Ruby、Julia（还有老板 Mack）；他画画是为了让人类明白 Ruby 需要更好的地方；promise 是推动他行动的关键；最后 Ivan 和 Ruby 去了动物园（zoo）。";
+        }
+      });
+
+      // Markdown fenced mermaid blocks become code.language-mermaid; convert them so Mermaid can render them.
+      document.querySelectorAll("code.language-mermaid").forEach(function (code) {
+        var wrap = code.closest("pre");
+        if (wrap) {
+          wrap.className = "mermaid";
+          wrap.textContent = code.textContent;
+        } else {
+          var pre = document.createElement("pre");
+          pre.className = "mermaid";
+          pre.textContent = code.textContent;
+          code.parentNode.replaceChild(pre, code);
+        }
+      });
+
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: "default" });
+      }
+    })();
+  </script>
+</body>
+</html>
