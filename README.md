@@ -10,6 +10,7 @@
 | [稻草人](books/daocaoren/README.md) | 叶圣陶 | 中国童话 | [Markdown](books/daocaoren/稻草人.md) · [网页展示](books/daocaoren/index.html) |
 | [The Third Mushroom](books/the-third-mushroom/README.md) | Jennifer L. Holm | 儿童小说 | [Markdown](books/the-third-mushroom/The-Third-Mushroom.md) · [网页展示](books/the-third-mushroom/index.html) |
 | [小学语文基础知识](books/xiaoxue-yuwen-jichu-zhishi/README.md) | 蔡汉湘、梁浩霖、区秉亨 | 小学语文 / 复习参考 | [Markdown](books/xiaoxue-yuwen-jichu-zhishi/小学语文基础知识.md) · [网页展示](books/xiaoxue-yuwen-jichu-zhishi/index.html) |
+| [The One and Only Ivan](books/the-one-and-only-ivan/README.md) | Katherine Applegate | 儿童小说 | [Markdown](books/the-one-and-only-ivan/The-One-and-Only-Ivan.md) |
 
 ## 目录结构
 
@@ -30,10 +31,13 @@ books/
 │   ├── README.md
 │   ├── The-Third-Mushroom.md
 │   └── index.html
-└── xiaoxue-yuwen-jichu-zhishi/
+├── xiaoxue-yuwen-jichu-zhishi/
+│   ├── README.md
+│   ├── 小学语文基础知识.md
+│   └── index.html
+└── the-one-and-only-ivan/
     ├── README.md
-    ├── 小学语文基础知识.md
-    └── index.html
+    └── The-One-and-Only-Ivan.md
 ```
 
 ## 网页展示
